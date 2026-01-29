@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# Next.js build output
+portfolio-next/.next/
+portfolio-next/out/
+
+# Dependencies
+portfolio-next/node_modules/
+portfolio/.dart_tool/
+portfolio/build/
+
+# Environment / IDE
+.env
+.env.local
+*.iml
+.idea/
