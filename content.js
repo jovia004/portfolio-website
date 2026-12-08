@@ -225,17 +225,17 @@ window.SITE = {
     items: [
       {
         quote: "John's dedication and proactive approach make him a valuable team member. He consistently goes above and beyond to deliver high-quality results.",
-        name: "Santhoshkumar Kothandaraman",
+        name: "Santhoshkumar K",
         jobTitle: "Senior Solution Architect, KaarTech"
       },
       {
         quote: "I've had the pleasure of working alongside John for last 2 years and I can confidently say that he is an exceptional QA Engineer with a deep understanding of testing methodologies and also consistently delivers high quality result.",
-        name: "Pravinraj Arumugam",
+        name: "Pravinraj A",
         jobTitle: "Project Development Manager, Vaken Technologies"
       },
       {
         quote: "John has a deep understanding of QA processes, and his commitment to excellence always stood out. His analytical skills and technical expertise in testing allowed him to quickly take on key responsibilities within the team.",
-        name: "DakshnaPrasanth Natarajan",
+        name: "DakshnaPrasanth N",
         jobTitle: "QA Lead, Vaken Technologies"
       }
     ]
