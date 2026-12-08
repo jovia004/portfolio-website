@@ -21,7 +21,7 @@ window.SITE = {
     email: "jovia004@gmail.com",
     linkedin: "https://www.linkedin.com/in/johnvianny4",
     github: "https://github.com/jovia004",
-    location: "Tiruchirappalli, Tamil Nadu, India",
+    location: "Chennai, Tamil Nadu, India",
     resume: "[resume.pdf]"
   },
 
@@ -34,7 +34,7 @@ window.SITE = {
   ],
 
   hero: {
-    eyebrow: "John Vianny · QA Lead",
+    eyebrow: "John Vianny",
     titleStart: "AI-Powered ",
     titleHighlight: "QA Engineer",
     lead: "I lead quality for product and microservices teams. I build the automation, performance and CI/CD safety nets that let teams ship faster, with fewer surprises in production.",
@@ -95,35 +95,63 @@ window.SITE = {
         ]
       },
       {
-        tag: "In progress",
-        title: "Playwright suite with CI",
-        text: "A public suite against a demo store: page objects, happy paths and error states, a GitHub Actions run on every push, and a published report.",
-        bullets: [],
+        tag: "UI automation · CI",
+        title: "Playwright UI suite",
+        text: "A TypeScript suite for a public demo store, built with page objects and custom fixtures. It runs in GitHub Actions on every push and keeps the HTML report, with traces and videos on failure.",
+        bullets: [
+          "32 tests covering happy paths and error states",
+          "Known-defect tests assert correct behaviour and go red if a bug is ever fixed"
+        ],
         links: [
-          { pending: "Repository: [link when ready]" }
+          { label: "Repository", href: "https://github.com/jovia004/playwright-ui-suite" }
         ],
         code: [
-          "{c|// CI: on every push}",
-          "test({s|\"rejects invalid card\"}, {k|async} ({page}) => {",
-          "  {k|await} checkout.pay(badCard)",
-          "  {k|await} expect(page.error).toBeVisible()",
+          "{c|// log in once, seed the cart, test checkout}",
+          "test.use({ user: {s|'standard'} })",
+          "test({s|'rejects a missing postal code'}, {k|async} () => {",
+          "  {k|await} seedCart(page, [{s|'bolt-t-shirt'}])",
+          "  {k|await} checkout.continueWith(noPostalCode)",
+          "  {k|await} expect(checkout.error).toBeVisible()",
           "})"
         ]
       },
       {
-        tag: "In progress",
-        title: "LLM evaluation harness",
-        text: "A small harness that scores an LLM feature on clear pass/fail criteria, with notes on how the criteria were chosen and what a production version would need.",
-        bullets: [],
+        tag: "API automation · CI",
+        title: "Playwright API suite with contract checks",
+        text: "API tests against four public services, with every response validated against a schema so contract drift fails with the exact field. Each test gets its own request context and cleans up the data it creates.",
+        bullets: [
+          "39 tests in 9 files; a smoke subset runs on every pull request",
+          "Root-caused a flaky test to a shared cookie jar, then made the CI summary report flakes instead of hiding them"
+        ],
         links: [
-          { pending: "Repository: [link when ready]" }
+          { label: "Repository", href: "https://github.com/jovia004/playwright-api-suite" }
+        ],
+        code: [
+          "{c|// every body is checked against a schema}",
+          "{k|const} res = {k|await} bookings.create(booking)",
+          "expectStatus(res, {a|200})",
+          "BookingSchema.parse({k|await} res.json())",
+          "{c|// teardown deletes what the test made}"
+        ]
+      },
+      {
+        tag: "AI · Evaluation",
+        title: "LLM evaluation harness",
+        text: "A pytest harness that scores an LLM feature on 40 written cases across instruction following, hallucination, tone and refusal behaviour, then reports pass rates and a release-gate verdict for CI.",
+        bullets: [
+          "Catches both under-refusal and over-refusal",
+          "Runs offline on recorded demo responses, or live against the model API"
+        ],
+        links: [
+          { label: "Repository", href: "https://github.com/jovia004/llm-eval-harness" }
         ],
         code: [
           "cases: {a|40}",
           " - instruction following",
           " - hallucination checks",
+          " - tone consistency",
           " - refusal behaviour",
-          "{a|report: pass-rate by category}"
+          "{a|gate: pass-rate >= 90%}"
         ]
       }
     ]

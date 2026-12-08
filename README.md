@@ -24,8 +24,9 @@ I lead quality for product and microservices teams. I build the automation, perf
 |---|---|
 | [Cross-DB data validation](https://github.com/jovia004/cross-db-data-validation) | Compares records between two databases during a service migration and produces HTML and PDF diff reports. |
 | AI test-case assistant | Checks ticket readiness with an LLM, drafts test cases from acceptance criteria, and keeps a human approving every case. Case study coming soon. |
-| Playwright suite with CI | In progress: a public suite against a demo store with GitHub Actions and a published report. |
-| LLM evaluation harness | In progress: scores an LLM feature on clear pass/fail criteria. |
+| [Playwright UI suite](https://github.com/jovia004/playwright-ui-suite) | 32 TypeScript tests with page objects and fixtures, running in GitHub Actions on every push. |
+| [Playwright API suite](https://github.com/jovia004/playwright-api-suite) | 39 API tests against four public services with schema contract checks, and a CI summary that reports flaky tests. |
+| [LLM evaluation harness](https://github.com/jovia004/llm-eval-harness) | 40 pytest cases scoring instruction following, hallucination, tone and refusal behaviour, with a release gate for CI. |
 
 ## Experience
 
