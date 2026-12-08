@@ -214,11 +214,23 @@ window.SITE = {
 
   testimonials: {
     title: "What colleagues say",
-    sub: "[Add 3 short, approved testimonials with name and job title.]",
+    sub: "Recommendations from my LinkedIn profile, shared with permission.",
     items: [
-      { quote: "[Quote about reliability and release confidence.]", name: "[Full name]", jobTitle: "[Job title]" },
-      { quote: "[Quote about automation or AI tooling impact.]",    name: "[Full name]", jobTitle: "[Job title]" },
-      { quote: "[Quote about mentoring or collaboration.]",         name: "[Full name]", jobTitle: "[Job title]" }
+      {
+        quote: "John's dedication and proactive approach make him a valuable team member. He consistently goes above and beyond to deliver high-quality results.",
+        name: "Santhoshkumar Kothandaraman",
+        jobTitle: "Senior Solution Architect"
+      },
+      {
+        quote: "I've had the pleasure of working alongside John for last 2 years and I can confidently say that he is an exceptional QA Engineer with a deep understanding of testing methodologies and also consistently delivers high quality result.",
+        name: "Pravinraj Arumugam",
+        jobTitle: "Project Development Manager, Vaken Technologies"
+      },
+      {
+        quote: "John has a deep understanding of QA processes, and his commitment to excellence always stood out. His analytical skills and technical expertise in testing allowed him to quickly take on key responsibilities within the team.",
+        name: "DakshnaPrasanth Natarajan",
+        jobTitle: "QA Lead"
+      }
     ]
   },
 
