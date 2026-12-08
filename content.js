@@ -1,0 +1,201 @@
+/*
+  ALL SITE CONTENT LIVES HERE.
+  Edit the text, links and lists below. You never need to touch index.html.
+
+  - Anything in [square brackets] is a placeholder still to be filled in.
+  - Code panels: each line is a string. Colour a part with {k|text} (keyword),
+    {s|text} (string), {c|text} (comment) or {a|text} (highlight).
+  - To add or remove a project, job, skill group or testimonial, copy or delete
+    one whole { ... } block inside its list.
+*/
+window.SITE = {
+
+  meta: {
+    title: "John Vianny | AI-Powered QA Engineer",
+    description: "John Vianny, AI-Powered QA Engineer. Test automation, quality leadership and agentic QA workflows for reliable, faster releases."
+  },
+
+  person: {
+    name: "John Vianny",
+    role: "QA Lead",
+    email: "jovia004@gmail.com",
+    linkedin: "https://www.linkedin.com/in/johnvianny4",
+    github: "https://github.com/jovia004",
+    location: "Tiruchirappalli, Tamil Nadu, India",
+    resume: "[resume.pdf]"
+  },
+
+  nav: [
+    { label: "Projects",   href: "#projects" },
+    { label: "AI in QA",   href: "#approach" },
+    { label: "Experience", href: "#experience" },
+    { label: "Skills",     href: "#skills" },
+    { label: "Contact",    href: "#contact" }
+  ],
+
+  hero: {
+    eyebrow: "John Vianny · QA Lead",
+    titleStart: "AI-Powered ",
+    titleHighlight: "QA Engineer",
+    lead: "I lead quality for product and microservices teams. I build the automation, performance and CI/CD safety nets that let teams ship faster, with fewer surprises in production.",
+    primaryButton:   { label: "View projects", href: "#projects" },
+    secondaryButton: { label: "Get in touch",  href: "#contact" },
+    code: [
+      "{c|// every release, automatically}",
+      "{k|const} pipeline = {",
+      "  api:    {s|\"contract + regression\"},",
+      "  ui:     {s|\"Playwright on every push\"},",
+      "  perf:   {s|\"load thresholds gated\"},",
+      "  agents: {s|\"AI drafts & triages tests\"},",
+      "  human:  {a|\"I review and decide\"},",
+      "};"
+    ]
+  },
+
+  projects: {
+    title: "Selected work",
+    sub: "Each project covers what I built, the decisions behind it, and what I would change next.",
+    items: [
+      {
+        tag: "AI · Test design",
+        title: "AI test-case assistant for sprint QA",
+        text: "I built a dashboard that checks ticket readiness with an LLM, drafts test cases from acceptance criteria, and keeps a human approving every case before a structured plan is posted back to the tracker.",
+        bullets: [
+          "Cut test-design time by [X%]",
+          "AC coverage shown per plan; exports to a test-management CSV"
+        ],
+        links: [
+          { pending: "Case study and clean public repo: [coming soon]" }
+        ],
+        code: [
+          "{c|// ticket -> reviewed test plan}",
+          "readiness = {k|await} llm.check(ticket)",
+          "cases     = {k|await} llm.generate(acs)",
+          "{k|for} (c {k|of} cases) human.review(c)",
+          "{a|coverage: 6/6 ACs}"
+        ]
+      },
+      {
+        tag: "Data · Migration",
+        title: "Cross-database data validation",
+        text: "I automated record-by-record comparison between two databases during a service migration, sampling recent data daily and producing HTML and PDF diff reports so mismatches were caught early.",
+        bullets: [
+          "Replaced manual spot-checks with a repeatable daily run",
+          "Configurable column mapping and skip rules"
+        ],
+        links: [
+          { label: "Repository", href: "https://github.com/jovia004/cross-db-data-validation" }
+        ],
+        code: [
+          "{c|# primary vs. shadow store}",
+          "sample = pick_recent(n={a|10})",
+          "{k|for} inv {k|in} sample:",
+          "    diff = compare(primary, shadow)",
+          "report(diff, fmt=[{s|\"html\"}, {s|\"pdf\"}])"
+        ]
+      },
+      {
+        tag: "In progress",
+        title: "Playwright suite with CI",
+        text: "A public suite against a demo store: page objects, happy paths and error states, a GitHub Actions run on every push, and a published report.",
+        bullets: [],
+        links: [
+          { pending: "Repository: [link when ready]" }
+        ],
+        code: [
+          "{c|// CI: on every push}",
+          "test({s|\"rejects invalid card\"}, {k|async} ({page}) => {",
+          "  {k|await} checkout.pay(badCard)",
+          "  {k|await} expect(page.error).toBeVisible()",
+          "})"
+        ]
+      },
+      {
+        tag: "In progress",
+        title: "LLM evaluation harness",
+        text: "A small harness that scores an LLM feature on clear pass/fail criteria, with notes on how the criteria were chosen and what a production version would need.",
+        bullets: [],
+        links: [
+          { pending: "Repository: [link when ready]" }
+        ],
+        code: [
+          "cases: {a|40}",
+          " - instruction following",
+          " - hallucination checks",
+          " - refusal behaviour",
+          "{a|report: pass-rate by category}"
+        ]
+      }
+    ]
+  },
+
+  approach: {
+    title: "How I use AI in QA",
+    sub: "AI takes the repetitive work. I keep the judgement, the risk calls and the sign-off.",
+    steps: [
+      { title: "Understand", text: "Agents read requirements and flag gaps before testing starts." },
+      { title: "Design",     text: "Draft test cases from acceptance criteria; I review every one." },
+      { title: "Automate",   text: "Generate and maintain API and UI tests wired into CI." },
+      { title: "Triage",     text: "Summarise failures and logs so root causes surface faster." }
+    ]
+  },
+
+  experience: {
+    title: "Experience",
+    sub: "10+ years across web, API and microservices platforms.",
+    jobs: [
+      {
+        role: "Quality Assurance Lead",
+        company: "Nomni (previously Liven)",
+        period: "2024 – Present",
+        text: "Own end-to-end quality for a microservices team and lead QA process improvement. I built API automation frameworks, performance testing with JMeter and k6, CI/CD quality gates, and custom AI agents that remove repetitive QA work."
+      },
+      {
+        role: "Senior QA Engineer",
+        company: "Vaken Technologies",
+        period: "2020 – 2024",
+        text: "Led a four-person team across the full testing lifecycle. I built Selenium automation that reduced manual regression effort by [X%] and added automated suites to the CI/CD pipeline."
+      },
+      {
+        role: "Junior Engineer, QA",
+        company: "Infoview Technologies",
+        period: "2018 – 2020",
+        text: "Test planning, execution and process improvement on enterprise and mobile device-management projects."
+      },
+      {
+        role: "Engineering Trainee, QA",
+        company: "Infoview Technologies",
+        period: "2016 – 2018",
+        text: "Functional, regression and cross-browser testing while a desktop product moved to the web."
+      }
+    ]
+  },
+
+  skills: {
+    title: "Skills",
+    sub: "Automation and leadership first.",
+    groups: [
+      { title: "Test automation",      items: ["Playwright", "Selenium", "Cypress", "API frameworks"] },
+      { title: "Performance & CI/CD",  items: ["JMeter", "k6", "GitLab", "Jenkins", "GCP logs"] },
+      { title: "AI-assisted QA",       items: ["LLM test design", "Custom MCP agents", "Eval harnesses"] },
+      { title: "Quality leadership",   items: ["Test strategy", "Mentoring", "Release validation", "Defect triage"] },
+      { title: "Process",              items: ["Agile / Scrum", "Jira", "Reporting & metrics"] },
+      { title: "Languages",            items: ["JavaScript", "Python", "Java"] }
+    ]
+  },
+
+  testimonials: {
+    title: "What colleagues say",
+    sub: "[Add 3 short, approved testimonials with name and job title.]",
+    items: [
+      { quote: "[Quote about reliability and release confidence.]", name: "[Full name]", jobTitle: "[Job title]" },
+      { quote: "[Quote about automation or AI tooling impact.]",    name: "[Full name]", jobTitle: "[Job title]" },
+      { quote: "[Quote about mentoring or collaboration.]",         name: "[Full name]", jobTitle: "[Job title]" }
+    ]
+  },
+
+  contact: {
+    title: "Let's build quality in",
+    sub: "Hiring, or need a QA lead for automation and AI-assisted testing? Email me."
+  }
+};
