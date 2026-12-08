@@ -227,8 +227,7 @@
     el('span', null, '© ' + new Date().getFullYear() + ' ' + P.name),
     el('span', null,
       el('a', { href: 'mailto:' + P.email }, 'Email'),
-      el('a', { href: P.linkedin }, 'LinkedIn'),
-      el('a', { href: P.github }, 'GitHub'))));
+      el('a', { href: P.linkedin }, 'LinkedIn'))));
 
   /* back-to-top button, bottom right, shown once the page is scrolled */
   var toTop = el('button', { class: 'totop', type: 'button', 'aria-label': 'Back to top', title: 'Back to top' });
