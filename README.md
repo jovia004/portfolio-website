@@ -1,1 +1,63 @@
-# portfolio-website
+# John Vianny
+
+**AI-Powered QA Engineer** · QA Lead · Tiruchirappalli, Tamil Nadu, India
+
+I lead quality for product and microservices teams. I build the automation, performance and CI/CD safety nets that let teams ship faster, with fewer surprises in production. I have 10+ years across web, API and microservices platforms, and I use AI agents to take on repetitive QA work while I keep the judgement, the risk calls and the sign-off.
+
+## What I do
+
+- **Test automation:** UI and API frameworks with Playwright, Selenium and Cypress, wired into CI.
+- **Performance testing:** load and stress testing with JMeter and k6, with thresholds that gate releases.
+- **Quality leadership:** test strategy, release validation, defect triage, and mentoring QA teams.
+- **AI-assisted QA:** LLM-driven test design, custom MCP agents, and evaluation harnesses for AI features.
+
+## How I use AI in QA
+
+1. **Understand:** agents read requirements and flag gaps before testing starts.
+2. **Design:** draft test cases from acceptance criteria; I review every one.
+3. **Automate:** generate and maintain API and UI tests wired into CI.
+4. **Triage:** summarise failures and logs so root causes surface faster.
+
+## Selected work
+
+| Project | What it is |
+|---|---|
+| [Cross-DB data validation](https://github.com/jovia004/cross-db-data-validation) | Compares records between two databases during a service migration and produces HTML and PDF diff reports. |
+| AI test-case assistant | Checks ticket readiness with an LLM, drafts test cases from acceptance criteria, and keeps a human approving every case. Case study coming soon. |
+| Playwright suite with CI | In progress: a public suite against a demo store with GitHub Actions and a published report. |
+| LLM evaluation harness | In progress: scores an LLM feature on clear pass/fail criteria. |
+
+## Experience
+
+- **Quality Assurance Lead**, Nomni (previously Liven), 2024 to present
+- **Senior QA Engineer**, Vaken Technologies, 2020 to 2024
+- **Junior Engineer, QA**, Infoview Technologies, 2018 to 2020
+- **Engineering Trainee, QA**, Infoview Technologies, 2016 to 2018
+
+## Get in touch
+
+- Email: [jovia004@gmail.com](mailto:jovia004@gmail.com)
+- LinkedIn: [linkedin.com/in/johnvianny4](https://www.linkedin.com/in/johnvianny4)
+- GitHub: [github.com/jovia004](https://github.com/jovia004)
+
+---
+
+## About this repository
+
+This repo is the source of my portfolio website. It is a plain static site with no build step.
+
+| File | Purpose |
+|---|---|
+| `content.js` | All text and links. This is the only file I edit to update the site. |
+| `style.css` | Colours, fonts and layout. The palette is the variables at the top. |
+| `index.html` | The page skeleton and the small script that builds the page from `content.js`. |
+
+**Run it locally**
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open <http://localhost:8000>.
+
+Anything in `[square brackets]` in `content.js` is a placeholder I have not filled in yet.
