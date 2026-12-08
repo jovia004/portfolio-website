@@ -219,8 +219,7 @@
   main.appendChild(section('contact', 'final', [
     heading(S.contact.title, S.contact.sub),
     el('div', { class: 'contact rv' }, contactRow('mail', 'Email', 'mailto:' + P.email, P.email, true),
-      contactRow('linkedin', 'LinkedIn', P.linkedin, P.linkedin.replace(/^https?:\/\/(www\.)?/, ''))),
-    el('p', { class: 'sub', style: 'margin:22px auto 0' }, P.location)
+      contactRow('linkedin', 'LinkedIn', P.linkedin, P.linkedin.replace(/^https?:\/\/(www\.)?/, '')))
   ]));
 
   /* footer */
