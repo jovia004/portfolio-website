@@ -104,9 +104,6 @@
   S.nav.forEach(function (n) {
     ul.appendChild(el('li', null, el('a', { href: n.href, 'aria-label': n.label }, icon(n.icon), el('span', { class: 'lbl' }, n.label))));
   });
-  var nameParts = P.name.split(' ');
-  var logoText = P.logo || nameParts.map(function (w) { return w.charAt(0); }).join('');
-  nav.appendChild(el('a', { class: 'logo', href: '#top', 'aria-label': P.name + ', home' }, logoText.charAt(0), el('span', null, logoText.slice(1))));
   nav.appendChild(ul);
 
   /* Resume: download the PDF straight from its file URL (no GitHub page in between) */
@@ -213,6 +210,12 @@
       el('a', { href: P.linkedin }, 'LinkedIn'),
       el('a', { href: P.github }, 'GitHub'))));
 
+  /* back-to-top button, bottom right, shown once the page is scrolled */
+  var toTop = el('button', { class: 'totop', type: 'button', 'aria-label': 'Back to top', title: 'Back to top' });
+  toTop.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>';
+  toTop.addEventListener('click', function () { window.scrollTo({ top: 0 }); toTop.blur(); });
+  document.body.appendChild(toTop);
+
   /* scroll spy: highlight the nav item for the section currently in view */
   var links = [].slice.call(nav.querySelectorAll('ul a'));
   var spy = links.map(function (a) { return { a: a, s: document.getElementById(a.getAttribute('href').slice(1)) }; })
@@ -223,6 +226,7 @@
     var line = window.innerHeight * 0.35, cur = spy[0];
     spy.forEach(function (x) { if (x.s.getBoundingClientRect().top <= line) cur = x; });
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = spy[spy.length - 1];
+    toTop.classList.toggle('show', window.scrollY > 500);
     spy.forEach(function (x) {
       var on = x === cur;
       x.a.classList.toggle('active', on);

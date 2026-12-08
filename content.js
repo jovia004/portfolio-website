@@ -19,7 +19,6 @@ window.SITE = {
 
   person: {
     name: "John Vianny",
-    logo: "JV",                 // shown top-left in the header
     role: "QA Lead",
     email: "jovia004@gmail.com",
     linkedin: "https://www.linkedin.com/in/johnvianny4",
@@ -31,7 +30,7 @@ window.SITE = {
 
   // icon names: person, projects, approach, experience, skills, thumbsup, send (also: home, reviews, contact, star)
   nav: [
-    { label: "JV",         href: "#top",          icon: "person" },
+    { label: "Intro",      href: "#top",          icon: "person" },
     { label: "Projects",   href: "#projects",     icon: "projects" },
     { label: "AI in QA",   href: "#approach",     icon: "approach" },
     { label: "Experience", href: "#experience",   icon: "experience" },
