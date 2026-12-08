@@ -31,12 +31,12 @@ window.SITE = {
 
   // icon names: home, projects, approach, experience, skills, reviews, contact
   nav: [
-    { label: "Home",       href: "#top",          icon: "home" },
+    { label: "Intro",      href: "#top",          icon: "home" },
     { label: "Projects",   href: "#projects",     icon: "projects" },
     { label: "AI in QA",   href: "#approach",     icon: "approach" },
     { label: "Experience", href: "#experience",   icon: "experience" },
     { label: "Skills",     href: "#skills",       icon: "skills" },
-    { label: "Reviews",    href: "#testimonials", icon: "reviews" },
+    { label: "Recommendations", href: "#testimonials", icon: "reviews" },
     { label: "Contact",    href: "#contact",      icon: "contact" }
   ],
 

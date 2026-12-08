@@ -75,30 +75,34 @@ nav::before,.skill::before,blockquote::before,.project>div:not(.code)::before,
     background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 
-/* ---------- nav: vertical glass rail on the left ---------- */
-header{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:50;
-  max-height:calc(100vh - 20px);pointer-events:none}
-nav{pointer-events:auto;display:flex;flex-direction:column;align-items:stretch;gap:10px;
-  width:84px;max-height:calc(100vh - 20px);overflow-y:auto;scrollbar-width:none;
-  padding:14px 8px;border-radius:32px}
-nav::-webkit-scrollbar{display:none}
-.logo{font-weight:800;font-size:22px;letter-spacing:.06em;color:var(--text);text-decoration:none;text-align:center;padding-bottom:2px}
+/* ---------- nav: slim vertical glass rail (icons only) ---------- */
+header{position:fixed;left:12px;top:50%;transform:translateY(-50%);z-index:50;pointer-events:none}
+nav{pointer-events:auto;display:flex;flex-direction:column;align-items:stretch;gap:8px;
+  width:54px;padding:12px 5px;border-radius:27px}
+.logo{font-weight:800;font-size:17px;letter-spacing:.04em;color:var(--text);text-decoration:none;text-align:center}
 .logo span{color:var(--accent)}
 nav ul{display:flex;flex-direction:column;gap:4px;list-style:none;margin:0;padding:0}
-nav ul a,.nav-resume{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none}
-nav ul a{position:relative;padding:8px 2px 7px;border-radius:18px;color:var(--muted);
-  font-size:11px;font-weight:600;line-height:1.15;text-align:center;border:1px solid transparent;
-  transition:background .2s,color .2s,box-shadow .2s}
+nav ul a,.btn.nav-resume{position:relative;display:flex;align-items:center;justify-content:center;
+  width:42px;height:42px;padding:0;border-radius:50%;text-decoration:none}
+nav ul a{color:var(--muted);border:1px solid transparent;transition:background .2s,color .2s,box-shadow .2s}
 nav ul a:hover{color:var(--text);background:rgba(255,255,255,.45)}
-/* live section: frosted-teal glass pill */
-nav ul a.active{color:var(--text);border-color:rgba(255,255,255,.9);
+/* live section: frosted-teal glass circle */
+nav ul a.active{color:var(--accent);border-color:rgba(255,255,255,.9);
   background:linear-gradient(135deg,rgba(96,196,212,.50),rgba(168,218,220,.30) 65%,rgba(69,123,157,.18));
   box-shadow:0 6px 16px rgba(47,100,131,.20),inset 0 1px 0 rgba(255,255,255,.95)}
-nav ul a.active .ico{color:var(--accent)}
 .ico{display:inline-flex}
-.btn.nav-resume{padding:9px 2px 8px;font-size:11px;line-height:1.15;border-radius:18px;text-align:center}
 .nav-resume .ico{color:var(--accent)}
-body{padding-left:112px}
+/* section name: a glass tag beside the icon, only while scrolling (current section only) */
+.lbl{position:absolute;left:calc(100% + 12px);top:50%;transform:translate(-6px,-50%);white-space:nowrap;
+  padding:6px 14px;border-radius:99px;font-size:13px;font-weight:700;line-height:1.2;color:var(--text);
+  background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,255,255,.72));
+  border:1px solid var(--glass-edge);box-shadow:0 6px 18px rgba(29,53,87,.14);
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,transform .25s,visibility .25s}
+nav.scrolling a.active .lbl{opacity:1;visibility:visible;transform:translate(0,-50%)}
+.nav-resume .lbl{display:none}
+body{padding-left:84px}
+@media (max-height:560px){nav{gap:4px;padding:8px 5px}nav ul{gap:2px}nav ul a,.btn.nav-resume{width:36px;height:36px}}
 
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 24px;border-radius:99px;
@@ -223,12 +227,7 @@ footer.site a:hover{color:var(--accent)}
   .skills,.quotes{grid-template-columns:1fr}
   .hero{padding:48px 0 56px}
   .orb{display:none}
-  /* phones: slim icon-only rail */
   header{left:6px}
-  nav{width:48px;padding:10px 4px;gap:8px;border-radius:24px}
-  .logo{font-size:16px}
-  nav ul a,.btn.nav-resume{padding:8px 0}
-  .lbl{display:none}
-  body{padding-left:60px}
+  body{padding-left:68px}
 }
 @media (max-width:480px){.steps{grid-template-columns:1fr}}

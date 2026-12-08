@@ -225,9 +225,16 @@
       if (on) x.a.setAttribute('aria-current', 'true'); else x.a.removeAttribute('aria-current');
     });
   }
-  function queueSpy() { if (!spyQueued) { spyQueued = true; requestAnimationFrame(updateSpy); } }
+  /* the section name shows only while the page is scrolling; at rest the rail is icons only */
+  var hideTimer;
+  function queueSpy() {
+    nav.classList.add('scrolling');
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(function () { nav.classList.remove('scrolling'); }, 1100);
+    if (!spyQueued) { spyQueued = true; requestAnimationFrame(updateSpy); }
+  }
   window.addEventListener('scroll', queueSpy, { passive: true });
-  window.addEventListener('resize', queueSpy);
+  window.addEventListener('resize', updateSpy);
   updateSpy();
 
   /* scroll reveal */
