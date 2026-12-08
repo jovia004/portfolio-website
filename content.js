@@ -206,9 +206,9 @@ window.SITE = {
     title: "Skills",
     sub: "Automation and leadership first.",
     groups: [
-      { title: "Test automation",      items: ["Playwright", "Selenium", "Cypress", "API frameworks"] },
+      { title: "Test automation",      items: ["Playwright","Typescript", "Selenium", "API Automation"] },
       { title: "Performance & CI/CD",  items: ["JMeter", "k6", "GitLab", "Jenkins", "GCP logs"] },
-      { title: "AI-assisted QA",       items: ["LLM test design", "Custom MCP agents", "Eval harnesses"] },
+      { title: "AI-assisted QA",       items: ["LLM test design","AI-powered QA Agent", "Custom MCP agents", "Eval harnesses"] },
       { title: "Quality leadership",   items: ["Test strategy", "Mentoring", "Release validation", "Defect triage"] },
       { title: "Process",              items: ["Agile / Scrum", "Jira", "Reporting & metrics"] },
       { title: "Languages",            items: ["JavaScript", "Python", "Java"] }
@@ -222,7 +222,7 @@ window.SITE = {
       {
         quote: "John's dedication and proactive approach make him a valuable team member. He consistently goes above and beyond to deliver high-quality results.",
         name: "Santhoshkumar Kothandaraman",
-        jobTitle: "Senior Solution Architect"
+        jobTitle: "Senior Solution Architect, KaarTech"
       },
       {
         quote: "I've had the pleasure of working alongside John for last 2 years and I can confidently say that he is an exceptional QA Engineer with a deep understanding of testing methodologies and also consistently delivers high quality result.",
@@ -232,13 +232,13 @@ window.SITE = {
       {
         quote: "John has a deep understanding of QA processes, and his commitment to excellence always stood out. His analytical skills and technical expertise in testing allowed him to quickly take on key responsibilities within the team.",
         name: "DakshnaPrasanth Natarajan",
-        jobTitle: "QA Lead"
+        jobTitle: "QA Lead, Vaken Technologies"
       }
     ]
   },
 
   contact: {
     title: "Let's build quality in",
-    sub: "Hiring, or need a QA lead for automation and AI-assisted testing? Email me."
+    sub: "Hiring, or need a QA lead for automation and AI-assisted testing? Connect with me."
   }
 };
