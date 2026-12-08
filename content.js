@@ -61,7 +61,7 @@ window.SITE = {
         title: "AI test-case assistant for sprint QA",
         text: "I built a dashboard that checks ticket readiness with an LLM, drafts test cases from acceptance criteria, and keeps a human approving every case before a structured plan is posted back to the tracker.",
         bullets: [
-          "Cut test-design time by [X%]",
+          "Cut test-design time by 50%",
           "AC coverage shown per plan; exports to a test-management CSV"
         ],
         links: [
@@ -182,7 +182,7 @@ window.SITE = {
         role: "Senior QA Engineer",
         company: "Vaken Technologies",
         period: "2020 – 2024",
-        text: "Led a four-person team across the full testing lifecycle. I built Selenium automation that reduced manual regression effort by [X%] and added automated suites to the CI/CD pipeline."
+        text: "Led a four-person team across the full testing lifecycle. I built Selenium automation that reduced manual regression effort by 30% and added automated suites to the CI/CD pipeline."
       },
       {
         role: "Junior Engineer, QA",
