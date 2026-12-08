@@ -75,15 +75,30 @@ nav::before,.skill::before,blockquote::before,.project>div:not(.code)::before,
     background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 
-/* ---------- nav: floating glass pill ---------- */
-header{position:sticky;top:12px;z-index:50;padding:0 16px;margin-top:12px;pointer-events:none}
-nav{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;
-  max-width:var(--max);margin:0 auto;height:60px;padding:0 10px 0 24px;border-radius:99px}
-.logo{font-weight:800;font-size:22px;letter-spacing:.06em;color:var(--text);text-decoration:none}
+/* ---------- nav: vertical glass rail on the left ---------- */
+header{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:50;
+  max-height:calc(100vh - 20px);pointer-events:none}
+nav{pointer-events:auto;display:flex;flex-direction:column;align-items:stretch;gap:10px;
+  width:84px;max-height:calc(100vh - 20px);overflow-y:auto;scrollbar-width:none;
+  padding:14px 8px;border-radius:32px}
+nav::-webkit-scrollbar{display:none}
+.logo{font-weight:800;font-size:22px;letter-spacing:.06em;color:var(--text);text-decoration:none;text-align:center;padding-bottom:2px}
 .logo span{color:var(--accent)}
-nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
-nav ul a{color:var(--muted);text-decoration:none;font-size:15px}
-nav ul a:hover{color:var(--text)}
+nav ul{display:flex;flex-direction:column;gap:4px;list-style:none;margin:0;padding:0}
+nav ul a,.nav-resume{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none}
+nav ul a{position:relative;padding:8px 2px 7px;border-radius:18px;color:var(--muted);
+  font-size:11px;font-weight:600;line-height:1.15;text-align:center;border:1px solid transparent;
+  transition:background .2s,color .2s,box-shadow .2s}
+nav ul a:hover{color:var(--text);background:rgba(255,255,255,.45)}
+/* live section: frosted-teal glass pill */
+nav ul a.active{color:var(--text);border-color:rgba(255,255,255,.9);
+  background:linear-gradient(135deg,rgba(96,196,212,.50),rgba(168,218,220,.30) 65%,rgba(69,123,157,.18));
+  box-shadow:0 6px 16px rgba(47,100,131,.20),inset 0 1px 0 rgba(255,255,255,.95)}
+nav ul a.active .ico{color:var(--accent)}
+.ico{display:inline-flex}
+.btn.nav-resume{padding:9px 2px 8px;font-size:11px;line-height:1.15;border-radius:18px;text-align:center}
+.nav-resume .ico{color:var(--accent)}
+body{padding-left:112px}
 
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 24px;border-radius:99px;
@@ -206,9 +221,14 @@ footer.site a:hover{color:var(--accent)}
   .project>div:not(.code){padding:24px}
   .steps{grid-template-columns:1fr 1fr}
   .skills,.quotes{grid-template-columns:1fr}
-  nav ul{display:none}
   .hero{padding:48px 0 56px}
   .orb{display:none}
-  header{padding:0 10px}
+  /* phones: slim icon-only rail */
+  header{left:6px}
+  nav{width:48px;padding:10px 4px;gap:8px;border-radius:24px}
+  .logo{font-size:16px}
+  nav ul a,.btn.nav-resume{padding:8px 0}
+  .lbl{display:none}
+  body{padding-left:60px}
 }
 @media (max-width:480px){.steps{grid-template-columns:1fr}}

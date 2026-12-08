@@ -29,12 +29,15 @@ window.SITE = {
     resume: "https://raw.githubusercontent.com/jovia004/resume/main/master/John_Vianny_Resume.pdf"
   },
 
+  // icon names: home, projects, approach, experience, skills, reviews, contact
   nav: [
-    { label: "Projects",   href: "#projects" },
-    { label: "AI in QA",   href: "#approach" },
-    { label: "Experience", href: "#experience" },
-    { label: "Skills",     href: "#skills" },
-    { label: "Contact",    href: "#contact" }
+    { label: "Home",       href: "#top",          icon: "home" },
+    { label: "Projects",   href: "#projects",     icon: "projects" },
+    { label: "AI in QA",   href: "#approach",     icon: "approach" },
+    { label: "Experience", href: "#experience",   icon: "experience" },
+    { label: "Skills",     href: "#skills",       icon: "skills" },
+    { label: "Reviews",    href: "#testimonials", icon: "reviews" },
+    { label: "Contact",    href: "#contact",      icon: "contact" }
   ],
 
   hero: {
