@@ -82,6 +82,10 @@
   var nav = document.getElementById('nav');
   /* one simple line icon per section (24x24, drawn with the text colour) */
   var ICONS = {
+    person: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
+    thumbsup: '<path d="M7 11v9H4v-9z"/><path d="M7 11l4-8c1.7 0 2.5 1.2 2.2 2.8L12.6 9H19a2 2 0 0 1 2 2.3l-1.3 7A2 2 0 0 1 17.7 20H7"/>',
+    send: '<path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/>',
+    star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
     home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
     projects: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
     approach: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
@@ -98,7 +102,7 @@
   }
   var ul = el('ul');
   S.nav.forEach(function (n) {
-    ul.appendChild(el('li', null, el('a', { href: n.href, title: n.label }, icon(n.icon), el('span', { class: 'lbl' }, n.label))));
+    ul.appendChild(el('li', null, el('a', { href: n.href, 'aria-label': n.label }, icon(n.icon), el('span', { class: 'lbl' }, n.label))));
   });
   var nameParts = P.name.split(' ');
   var logoText = P.logo || nameParts.map(function (w) { return w.charAt(0); }).join('');
@@ -107,7 +111,7 @@
 
   /* Resume: download the PDF straight from its file URL (no GitHub page in between) */
   var resumeName = decodeURIComponent(P.resume.split('/').pop().split('?')[0]) || 'resume.pdf';
-  var resumeLink = el('a', { class: 'btn primary sm nav-resume', href: P.resume, download: resumeName, title: 'Download resume (PDF)',
+  var resumeLink = el('a', { class: 'btn primary sm nav-resume', href: P.resume, download: resumeName,
     'aria-label': 'Download resume (PDF)' }, icon('download'), el('span', { class: 'lbl' }, 'Resume'));
   resumeLink.addEventListener('click', function (e) {
     if (!window.fetch || !window.URL) return;            /* fall back to the plain link */

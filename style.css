@@ -99,8 +99,7 @@ nav ul a.active{color:var(--accent);border-color:rgba(255,255,255,.9);
   border:1px solid var(--glass-edge);box-shadow:0 6px 18px rgba(29,53,87,.14);
   -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
   opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,transform .25s,visibility .25s}
-nav.scrolling a.active .lbl{opacity:1;visibility:visible;transform:translate(0,-50%)}
-.nav-resume .lbl{display:none}
+nav.scrolling a.active .lbl,nav ul a:hover .lbl,nav ul a:focus-visible .lbl,.nav-resume:hover .lbl,.nav-resume:focus-visible .lbl{opacity:1;visibility:visible;transform:translate(0,-50%)}
 body{padding-left:84px}
 @media (max-height:560px){nav{gap:4px;padding:8px 5px}nav ul{gap:2px}nav ul a,.btn.nav-resume{width:36px;height:36px}}
 
