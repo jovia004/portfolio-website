@@ -22,7 +22,7 @@ window.SITE = {
     linkedin: "https://www.linkedin.com/in/johnvianny4",
     github: "https://github.com/jovia004",
     location: "Chennai, Tamil Nadu, India",
-    resume: "[resume.pdf]"
+    resume: "https://github.com/jovia004/resume/blob/main/master/John_Vianny_Resume.pdf"
   },
 
   nav: [
