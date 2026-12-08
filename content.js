@@ -19,12 +19,14 @@ window.SITE = {
 
   person: {
     name: "John Vianny",
+    logo: "JV",                 // shown top-left in the header
     role: "QA Lead",
     email: "jovia004@gmail.com",
     linkedin: "https://www.linkedin.com/in/johnvianny4",
     github: "https://github.com/jovia004",
     location: "Chennai, Tamil Nadu, India",
-    resume: "https://github.com/jovia004/resume/blob/main/master/John_Vianny_Resume.pdf"
+    // Direct file link: the Resume button downloads this PDF instead of opening GitHub.
+    resume: "https://raw.githubusercontent.com/jovia004/resume/main/master/John_Vianny_Resume.pdf"
   },
 
   nav: [

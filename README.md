@@ -52,6 +52,7 @@ This repo is the source of my portfolio website. It is a plain static site with 
 | `content.js` | All text and links. This is the only file I edit to update the site. |
 | `style.css` | Colours, fonts and layout. The palette is the variables at the top. |
 | `index.html` | The page skeleton and the small script that builds the page from `content.js`. |
+| `vendor/` | Third-party libraries for the liquid-glass effect ([liquid-glass-js](https://github.com/dashersw/liquid-glass-js) and html2canvas, both MIT). See `vendor/README.md`. |
 
 **Run it locally**
 
