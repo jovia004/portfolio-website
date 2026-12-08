@@ -7,6 +7,8 @@
     {s|text} (string), {c|text} (comment) or {a|text} (highlight).
   - To add or remove a project, job, skill group or testimonial, copy or delete
     one whole { ... } block inside its list.
+  - To hide a project without deleting it, add  hidden: true,  at the top of its
+    block. Set it to false, or remove the line, to show it again.
 */
 window.SITE = {
 
@@ -57,6 +59,7 @@ window.SITE = {
     sub: "Each project covers what I built, the decisions behind it, and what I would change next.",
     items: [
       {
+        hidden: true,
         tag: "AI · Test design",
         title: "AI test-case assistant for sprint QA",
         text: "I built a dashboard that checks ticket readiness with an LLM, drafts test cases from acceptance criteria, and keeps a human approving every case before a structured plan is posted back to the tracker.",
