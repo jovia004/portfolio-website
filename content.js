@@ -30,13 +30,13 @@ window.SITE = {
 
   // icon names: person, projects, approach, experience, skills, thumbsup, send (also: home, reviews, contact, star)
   nav: [
-    { label: "Intro",      href: "#top",          icon: "person" },
-    { label: "Projects",   href: "#projects",     icon: "projects" },
-    { label: "AI in QA",   href: "#approach",     icon: "approach" },
-    { label: "Experience", href: "#experience",   icon: "experience" },
-    { label: "Skills",     href: "#skills",       icon: "skills" },
+    { label: "Intro",           href: "#top",          icon: "person" },
+    { label: "Experience",      href: "#experience",   icon: "experience" },
+    { label: "AI in QA",        href: "#approach",     icon: "approach" },
+    { label: "Projects",        href: "#projects",     icon: "projects" },
+    { label: "Skills",          href: "#skills",       icon: "skills" },
     { label: "Recommendations", href: "#testimonials", icon: "thumbsup" },
-    { label: "Contact",    href: "#contact",      icon: "send" }
+    { label: "Contact",         href: "#contact",      icon: "send" }
   ],
 
   hero: {
@@ -212,7 +212,7 @@ window.SITE = {
     groups: [
       { title: "Test automation",      items: ["Playwright","Typescript", "Selenium", "API Automation"] },
       { title: "Performance & CI/CD",  items: ["JMeter", "k6", "GitLab", "Jenkins", "GCP logs"] },
-      { title: "AI-assisted QA",       items: ["LLM test design","AI-powered QA Agent", "Custom MCP agents", "Eval harnesses"] },
+      { title: "AI-assisted QA",       items: ["LLM test design", "Custom MCP agents", "Eval harnesses"] },
       { title: "Quality leadership",   items: ["Test strategy", "Mentoring", "Release validation", "Defect triage"] },
       { title: "Process",              items: ["Agile / Scrum", "Jira", "Reporting & metrics"] },
       { title: "Languages",            items: ["JavaScript", "Python", "Java"] }

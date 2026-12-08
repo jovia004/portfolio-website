@@ -141,6 +141,21 @@
         el('span', { class: 'orb orb-a', 'aria-hidden': 'true', 'data-glass': 'circle' }),
         el('span', { class: 'orb orb-b', 'aria-hidden': 'true', 'data-glass': 'circle' })))));
 
+  /* experience */
+  var tl = el('ol', { class: 'tl rv' });
+  S.experience.jobs.forEach(function (j) {
+    tl.appendChild(el('li', null,
+      el('h3', null, j.role + ' · ' + j.company),
+      el('p', { class: 'when' }, j.period),
+      el('p', null, j.text)));
+  });
+  main.appendChild(section('experience', 'alt', [heading(S.experience.title, S.experience.sub), tl]));
+
+  /* approach */
+  var steps = el('ol', { class: 'steps rv' });
+  S.approach.steps.forEach(function (s) { steps.appendChild(el('li', null, el('h3', null, s.title), el('p', null, s.text))); });
+  main.appendChild(section('approach', '', [heading(S.approach.title, S.approach.sub), steps]));
+
   /* projects */
   main.appendChild(section('projects', 'alt', [
     heading(S.projects.title, S.projects.sub),
@@ -160,21 +175,6 @@
           links));
     })
   ]));
-
-  /* approach */
-  var steps = el('ol', { class: 'steps rv' });
-  S.approach.steps.forEach(function (s) { steps.appendChild(el('li', null, el('h3', null, s.title), el('p', null, s.text))); });
-  main.appendChild(section('approach', '', [heading(S.approach.title, S.approach.sub), steps]));
-
-  /* experience */
-  var tl = el('ol', { class: 'tl rv' });
-  S.experience.jobs.forEach(function (j) {
-    tl.appendChild(el('li', null,
-      el('h3', null, j.role + ' · ' + j.company),
-      el('p', { class: 'when' }, j.period),
-      el('p', null, j.text)));
-  });
-  main.appendChild(section('experience', 'alt', [heading(S.experience.title, S.experience.sub), tl]));
 
   /* skills */
   var sk = el('div', { class: 'skills rv' });
