@@ -243,6 +243,6 @@ window.SITE = {
 
   contact: {
     title: "Let's build quality in",
-    sub: "Hiring, or need a QA lead for automation and AI-assisted testing? Connect with me."
+    sub: "Interested in test automation, AI-assisted QA, performance testing, quality leadership, or just want to chat about building reliable software? Feel free to reach out."
   }
 };
