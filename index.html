@@ -83,9 +83,26 @@
   var ul = el('ul');
   S.nav.forEach(function (n) { ul.appendChild(el('li', null, el('a', { href: n.href }, n.label))); });
   var nameParts = P.name.split(' ');
-  nav.appendChild(el('a', { class: 'logo', href: '#top' }, nameParts[0], el('span', null, ' ' + nameParts.slice(1).join(' '))));
+  var logoText = P.logo || nameParts.map(function (w) { return w.charAt(0); }).join('');
+  nav.appendChild(el('a', { class: 'logo', href: '#top', 'aria-label': P.name + ', home' }, logoText.charAt(0), el('span', null, logoText.slice(1))));
   nav.appendChild(ul);
-  nav.appendChild(el('a', { class: 'btn primary sm', href: P.resume }, 'Resume'));
+
+  /* Resume: download the PDF straight from its file URL (no GitHub page in between) */
+  var resumeName = decodeURIComponent(P.resume.split('/').pop().split('?')[0]) || 'resume.pdf';
+  var resumeLink = el('a', { class: 'btn primary sm', href: P.resume, download: resumeName,
+    'aria-label': 'Download resume (PDF)', 'data-glass': 'pill' }, 'Resume');
+  resumeLink.addEventListener('click', function (e) {
+    if (!window.fetch || !window.URL) return;            /* fall back to the plain link */
+    e.preventDefault();
+    fetch(P.resume).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); })
+      .then(function (blob) {
+        var u = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = u; a.download = resumeName; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(u); }, 2000);
+      })
+      .catch(function () { window.location.href = P.resume; });   /* the file URL still downloads */
+  });
+  nav.appendChild(resumeLink);
 
   var main = document.getElementById('main');
 
@@ -98,7 +115,7 @@
         el('h1', null, H.titleStart, el('em', null, H.titleHighlight)),
         el('p', { class: 'lead' }, H.lead),
         el('div', { class: 'cta' },
-          el('a', { class: 'btn primary', href: H.primaryButton.href }, H.primaryButton.label),
+          el('a', { class: 'btn primary', href: H.primaryButton.href, 'data-glass': 'pill' }, H.primaryButton.label),
           el('a', { class: 'btn ghost', href: H.secondaryButton.href, 'data-glass': 'pill' }, H.secondaryButton.label))),
       el('div', { class: 'hero-visual' },
         code(H.code),
@@ -160,7 +177,7 @@
   main.appendChild(section('contact', 'final', [
     heading(S.contact.title, S.contact.sub),
     el('div', { class: 'contact rv' },
-      el('a', { class: 'btn primary', href: 'mailto:' + P.email }, 'Email me'),
+      el('a', { class: 'btn primary', href: 'mailto:' + P.email, 'data-glass': 'pill' }, 'Email me'),
       el('a', { class: 'btn ghost', href: P.linkedin, 'data-glass': 'pill' }, 'LinkedIn'),
       el('a', { class: 'btn ghost', href: P.github, 'data-glass': 'pill' }, 'GitHub')),
     el('p', { class: 'sub', style: 'margin:22px auto 0' }, P.location)
@@ -205,10 +222,13 @@
   var built = [], lastWidth = window.innerWidth;
 
   function build() {
+    /* keep every button out of the page snapshot, so the glass only refracts the clean
+       aurora and a dark neighbouring button cannot bleed into it (see vendor/README.md) */
+    document.querySelectorAll('.btn').forEach(function (b) { b.setAttribute('data-glass-ignore', ''); });
     document.querySelectorAll('[data-glass]').forEach(function (host) {
       if (host.offsetParent === null) return;            /* hidden (e.g. orbs on phones) */
       var type = host.getAttribute('data-glass') === 'circle' ? 'circle' : 'pill';
-      var c = new Container({ type: type, tintOpacity: type === 'circle' ? 0.10 : 0.22 });
+      var c = new Container({ type: type, tintOpacity: type === 'circle' ? 0.08 : 0.10 });
       c.element.classList.add('glass-layer');
       c.element.setAttribute('aria-hidden', 'true');
       host.insertBefore(c.element, host.firstChild);
