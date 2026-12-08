@@ -203,6 +203,8 @@ h2::after{content:"";display:block;width:44px;height:4px;border-radius:4px;backg
 blockquote{margin:0;border-radius:var(--radius);padding:26px}
 blockquote p{margin:0 0 14px}
 blockquote footer{color:var(--muted);font-size:14px;border:0;background:none;position:static}
+blockquote footer strong{display:block;color:var(--text);font-weight:700;font-size:15px}
+blockquote footer .role{display:block}
 
 /* ---------- final cta ---------- */
 .final{text-align:center}

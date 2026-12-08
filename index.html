@@ -188,7 +188,7 @@
   /* testimonials */
   var qs = el('div', { class: 'quotes rv' });
   S.testimonials.items.forEach(function (t) {
-    qs.appendChild(el('blockquote', null, el('p', null, t.quote), el('footer', null, t.name + ', ' + t.jobTitle)));
+    qs.appendChild(el('blockquote', null, el('p', null, t.quote), el('footer', null, el('strong', null, t.name), el('span', { class: 'role' }, t.jobTitle))));
   });
   main.appendChild(section('testimonials', 'alt', [heading(S.testimonials.title, S.testimonials.sub, 't-h'), qs], { 'aria-labelledby': 't-h' }));
 
