@@ -224,7 +224,15 @@ blockquote footer .role{display:block}
 .crow-copy{display:inline-flex;align-items:center;gap:8px;padding:0 20px;cursor:pointer;
   font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em}
 .crow-copy .ico{color:var(--accent)}
-@media (max-width:560px){.crow-link{padding:14px 16px;gap:10px}.crow-label{letter-spacing:.06em}.crow-copy{padding:0 14px}.crow-copy span{display:none}}
+@media (max-width:560px){
+  .crow-link{flex-direction:column;align-items:flex-start;gap:6px;padding:14px 16px}
+  .crow-value{text-align:left;font-size:15px;overflow-wrap:normal;word-break:normal}
+  .crow-copy{flex:none;min-width:52px;justify-content:center;padding:0}
+  .crow-copy span:not(.ico){display:none}
+  .wrap{padding:0 14px}
+}
+/* comfortable tap targets for text links */
+.links a,footer.site a{display:inline-block;padding:11px 0}
 
 footer.site{border-top:1px solid rgba(69,123,157,.25);padding:30px 0;color:var(--muted);font-size:15px}
 footer.site .row{padding-right:76px}
@@ -251,6 +259,6 @@ footer.site a:hover{color:var(--accent)}
   .hero{padding:48px 0 56px}
   .orb{display:none}
   header{left:6px}
-  body{padding-left:68px}
+  body{padding-left:64px}
 }
 @media (max-width:480px){.steps{grid-template-columns:1fr}}
