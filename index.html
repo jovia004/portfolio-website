@@ -90,7 +90,7 @@
   /* Resume: download the PDF straight from its file URL (no GitHub page in between) */
   var resumeName = decodeURIComponent(P.resume.split('/').pop().split('?')[0]) || 'resume.pdf';
   var resumeLink = el('a', { class: 'btn primary sm', href: P.resume, download: resumeName,
-    'aria-label': 'Download resume (PDF)', 'data-glass': 'pill' }, 'Resume');
+    'aria-label': 'Download resume (PDF)' }, 'Resume');
   resumeLink.addEventListener('click', function (e) {
     if (!window.fetch || !window.URL) return;            /* fall back to the plain link */
     e.preventDefault();
@@ -115,8 +115,8 @@
         el('h1', null, H.titleStart, el('em', null, H.titleHighlight)),
         el('p', { class: 'lead' }, H.lead),
         el('div', { class: 'cta' },
-          el('a', { class: 'btn primary', href: H.primaryButton.href, 'data-glass': 'pill' }, H.primaryButton.label),
-          el('a', { class: 'btn ghost', href: H.secondaryButton.href, 'data-glass': 'pill' }, H.secondaryButton.label))),
+          el('a', { class: 'btn primary', href: H.primaryButton.href }, H.primaryButton.label),
+          el('a', { class: 'btn ghost', href: H.secondaryButton.href }, H.secondaryButton.label))),
       el('div', { class: 'hero-visual' },
         code(H.code),
         el('span', { class: 'orb orb-a', 'aria-hidden': 'true', 'data-glass': 'circle' }),
@@ -177,9 +177,9 @@
   main.appendChild(section('contact', 'final', [
     heading(S.contact.title, S.contact.sub),
     el('div', { class: 'contact rv' },
-      el('a', { class: 'btn primary', href: 'mailto:' + P.email, 'data-glass': 'pill' }, 'Email me'),
-      el('a', { class: 'btn ghost', href: P.linkedin, 'data-glass': 'pill' }, 'LinkedIn'),
-      el('a', { class: 'btn ghost', href: P.github, 'data-glass': 'pill' }, 'GitHub')),
+      el('a', { class: 'btn primary', href: 'mailto:' + P.email }, 'Email me'),
+      el('a', { class: 'btn ghost', href: P.linkedin }, 'LinkedIn'),
+      el('a', { class: 'btn ghost', href: P.github }, 'GitHub')),
     el('p', { class: 'sub', style: 'margin:22px auto 0' }, P.location)
   ]));
 

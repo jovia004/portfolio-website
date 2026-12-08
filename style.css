@@ -103,7 +103,6 @@ nav ul a:hover{color:var(--text)}
 .glass-layer{position:absolute!important;inset:0;width:100%!important;height:100%!important;
   padding:0!important;margin:0!important;z-index:-1;pointer-events:none}
 .glass-layer canvas{box-shadow:0 6px 16px rgba(29,53,87,.10)!important}
-.btn[data-glass]:hover{transform:none}
 
 /* ---------- hero ---------- */
 .hero{padding:72px 0 88px}
