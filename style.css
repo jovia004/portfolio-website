@@ -75,15 +75,39 @@ nav::before,.skill::before,blockquote::before,.project>div:not(.code)::before,
     background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 
-/* ---------- nav: floating glass pill ---------- */
-header{position:sticky;top:12px;z-index:50;padding:0 16px;margin-top:12px;pointer-events:none}
-nav{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;
-  max-width:var(--max);margin:0 auto;height:60px;padding:0 10px 0 24px;border-radius:99px}
-.logo{font-weight:800;font-size:22px;letter-spacing:.06em;color:var(--text);text-decoration:none}
-.logo span{color:var(--accent)}
-nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
-nav ul a{color:var(--muted);text-decoration:none;font-size:15px}
-nav ul a:hover{color:var(--text)}
+/* ---------- nav: slim vertical glass rail (icons only) ---------- */
+header{position:fixed;left:12px;top:50%;transform:translateY(-50%);z-index:50;pointer-events:none}
+nav{pointer-events:auto;display:flex;flex-direction:column;align-items:stretch;gap:8px;
+  width:54px;padding:12px 5px;border-radius:27px}
+nav ul{display:flex;flex-direction:column;gap:4px;list-style:none;margin:0;padding:0}
+nav ul a,.btn.nav-resume{position:relative;display:flex;align-items:center;justify-content:center;
+  width:42px;height:42px;padding:0;border-radius:50%;text-decoration:none}
+nav ul a{color:var(--muted);border:1px solid transparent;transition:background .2s,color .2s,box-shadow .2s}
+nav ul a:hover{color:var(--text);background:rgba(255,255,255,.45)}
+/* live section: frosted-teal glass circle */
+nav ul a.active{color:var(--accent);border-color:rgba(255,255,255,.9);
+  background:linear-gradient(135deg,rgba(96,196,212,.50),rgba(168,218,220,.30) 65%,rgba(69,123,157,.18));
+  box-shadow:0 6px 16px rgba(47,100,131,.20),inset 0 1px 0 rgba(255,255,255,.95)}
+.ico{display:inline-flex}
+.nav-resume .ico{color:var(--accent)}
+/* section name: a glass tag beside the icon, only while scrolling (current section only) */
+.lbl{position:absolute;left:calc(100% + 12px);top:50%;transform:translate(-6px,-50%);white-space:nowrap;
+  padding:6px 14px;border-radius:99px;font-size:13px;font-weight:700;line-height:1.2;color:var(--text);
+  background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,255,255,.72));
+  border:1px solid var(--glass-edge);box-shadow:0 6px 18px rgba(29,53,87,.14);
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,transform .25s,visibility .25s}
+nav.scrolling a.active .lbl,nav ul a:hover .lbl,nav ul a:focus-visible .lbl,.nav-resume:hover .lbl,.nav-resume:focus-visible .lbl{opacity:1;visibility:visible;transform:translate(0,-50%)}
+/* back to top */
+.totop{position:fixed;right:18px;bottom:18px;z-index:50;width:48px;height:48px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--accent);
+  background:var(--glass-fill);border:1px solid var(--glass-edge);box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility .25s}
+.totop.show{opacity:1;visibility:visible;transform:none}
+.totop:hover{background:linear-gradient(135deg,rgba(96,196,212,.50),rgba(168,218,220,.30))}
+body{padding-left:84px}
+@media (max-height:560px){nav{gap:4px;padding:8px 5px}nav ul{gap:2px}nav ul a,.btn.nav-resume{width:36px;height:36px}}
 
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 24px;border-radius:99px;
@@ -179,13 +203,31 @@ h2::after{content:"";display:block;width:44px;height:4px;border-radius:4px;backg
 blockquote{margin:0;border-radius:var(--radius);padding:26px}
 blockquote p{margin:0 0 14px}
 blockquote footer{color:var(--muted);font-size:14px;border:0;background:none;position:static}
+blockquote footer strong{display:block;color:var(--text);font-weight:700;font-size:15px}
+blockquote footer .role{display:block}
 
 /* ---------- final cta ---------- */
 .final{text-align:center}
-.final .sub{margin-inline:auto}
-.contact{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.final .sub{margin-inline:auto;max-width:800px;text-wrap:balance}
+/* contact rows */
+.contact{display:flex;flex-direction:column;gap:12px;max-width:460px;margin:0 auto;text-align:left}
+.crow{display:flex;gap:12px;align-items:stretch}
+.crow-link,.crow-copy{background:var(--glass-fill);border:1px solid var(--glass-edge);box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border-radius:18px;color:var(--text);
+  transition:background .2s,border-color .2s}
+.crow-link{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 22px;text-decoration:none}
+.crow-label{display:inline-flex;align-items:center;gap:12px;flex:none;font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.crow-label .ico{color:var(--accent)}
+.crow-value{min-width:0;color:var(--accent);font-weight:600;overflow-wrap:anywhere;text-align:right}
+.crow-link:hover,.crow-copy:hover{background:linear-gradient(135deg,rgba(96,196,212,.40),rgba(168,218,220,.26));border-color:#fff}
+.crow-copy{display:inline-flex;align-items:center;gap:8px;padding:0 20px;cursor:pointer;
+  font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em}
+.crow-copy .ico{color:var(--accent)}
+@media (max-width:560px){.crow-link{padding:14px 16px;gap:10px}.crow-label{letter-spacing:.06em}.crow-copy{padding:0 14px}.crow-copy span{display:none}}
 
 footer.site{border-top:1px solid rgba(69,123,157,.25);padding:30px 0;color:var(--muted);font-size:15px}
+footer.site .row{padding-right:76px}
 footer.site .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer.site a{color:var(--muted);margin-left:18px}
 footer.site a:hover{color:var(--accent)}
@@ -206,9 +248,9 @@ footer.site a:hover{color:var(--accent)}
   .project>div:not(.code){padding:24px}
   .steps{grid-template-columns:1fr 1fr}
   .skills,.quotes{grid-template-columns:1fr}
-  nav ul{display:none}
   .hero{padding:48px 0 56px}
   .orb{display:none}
-  header{padding:0 10px}
+  header{left:6px}
+  body{padding-left:68px}
 }
 @media (max-width:480px){.steps{grid-template-columns:1fr}}

@@ -19,7 +19,6 @@ window.SITE = {
 
   person: {
     name: "John Vianny",
-    logo: "JV",                 // shown top-left in the header
     role: "QA Lead",
     email: "jovia004@gmail.com",
     linkedin: "https://www.linkedin.com/in/johnvianny4",
@@ -29,12 +28,15 @@ window.SITE = {
     resume: "https://raw.githubusercontent.com/jovia004/resume/main/master/John_Vianny_Resume.pdf"
   },
 
+  // icon names: person, projects, approach, experience, skills, thumbsup, send (also: home, reviews, contact, star)
   nav: [
-    { label: "Projects",   href: "#projects" },
-    { label: "AI in QA",   href: "#approach" },
-    { label: "Experience", href: "#experience" },
-    { label: "Skills",     href: "#skills" },
-    { label: "Contact",    href: "#contact" }
+    { label: "Intro",           href: "#top",          icon: "person" },
+    { label: "Experience",      href: "#experience",   icon: "experience" },
+    { label: "AI in QA",        href: "#approach",     icon: "approach" },
+    { label: "Projects",        href: "#projects",     icon: "projects" },
+    { label: "Skills",          href: "#skills",       icon: "skills" },
+    { label: "Recommendations", href: "#testimonials", icon: "thumbsup" },
+    { label: "Contact",         href: "#contact",      icon: "send" }
   ],
 
   hero: {
@@ -210,7 +212,7 @@ window.SITE = {
     groups: [
       { title: "Test automation",      items: ["Playwright","Typescript", "Selenium", "API Automation"] },
       { title: "Performance & CI/CD",  items: ["JMeter", "k6", "GitLab", "Jenkins", "GCP logs"] },
-      { title: "AI-assisted QA",       items: ["LLM test design","AI-powered QA Agent", "Custom MCP agents", "Eval harnesses"] },
+      { title: "AI-assisted QA",       items: ["LLM test design", "Custom MCP agents", "Eval harnesses"] },
       { title: "Quality leadership",   items: ["Test strategy", "Mentoring", "Release validation", "Defect triage"] },
       { title: "Process",              items: ["Agile / Scrum", "Jira", "Reporting & metrics"] },
       { title: "Languages",            items: ["JavaScript", "Python", "Java"] }
@@ -223,17 +225,17 @@ window.SITE = {
     items: [
       {
         quote: "John's dedication and proactive approach make him a valuable team member. He consistently goes above and beyond to deliver high-quality results.",
-        name: "Santhoshkumar Kothandaraman",
+        name: "Santhoshkumar K",
         jobTitle: "Senior Solution Architect, KaarTech"
       },
       {
         quote: "I've had the pleasure of working alongside John for last 2 years and I can confidently say that he is an exceptional QA Engineer with a deep understanding of testing methodologies and also consistently delivers high quality result.",
-        name: "Pravinraj Arumugam",
+        name: "Pravinraj A",
         jobTitle: "Project Development Manager, Vaken Technologies"
       },
       {
         quote: "John has a deep understanding of QA processes, and his commitment to excellence always stood out. His analytical skills and technical expertise in testing allowed him to quickly take on key responsibilities within the team.",
-        name: "DakshnaPrasanth Natarajan",
+        name: "DakshnaPrasanth N",
         jobTitle: "QA Lead, Vaken Technologies"
       }
     ]
@@ -241,6 +243,6 @@ window.SITE = {
 
   contact: {
     title: "Let's build quality in",
-    sub: "Hiring, or need a QA lead for automation and AI-assisted testing? Connect with me."
+    sub: "Interested in test automation, AI-assisted QA, performance testing, quality leadership, or just want to chat about building reliable software? Feel free to reach out."
   }
 };
