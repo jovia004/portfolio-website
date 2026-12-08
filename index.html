@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>John Vianny | AI-Powered QA Engineer</title>
+<meta name="description" content="John Vianny, AI-Powered QA Engineer. Test automation, quality leadership and agentic QA workflows for reliable, faster releases.">
+<meta name="theme-color" content="#f1faee">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" id="nav" aria-label="Primary"></nav></header>
+<main id="main"></main>
+<footer class="site" id="footer"></footer>
+<noscript><p style="padding:24px;text-align:center">This site needs JavaScript enabled to show its content.</p></noscript>
+
+<!-- All text and links come from content.js -->
+<script src="content.js"></script>
+<script>
+(function () {
+  var S = window.SITE, P = S.person;
+
+  /* tiny DOM helper: el('div', {class:'x', href:'#'}, child, 'text', ...) */
+  function el(tag, attrs) {
+    var n = document.createElement(tag);
+    for (var k in (attrs || {})) n.setAttribute(k, attrs[k]);
+    (function add(list) {
+      list.forEach(function (c) {
+        if (c == null || c === false) return;
+        if (Array.isArray(c)) return add(c);
+        n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+      });
+    })(Array.prototype.slice.call(arguments, 2));
+    return n;
+  }
+
+  /* code panel: lines use {k|text} markup for colour */
+  function code(lines, extraClass) {
+    var pre = el('pre');
+    pre.appendChild(document.createTextNode(''));
+    lines.forEach(function (line, idx) {
+      var re = /\{(\w)\|([^}]*)\}/g, last = 0, m;
+      while ((m = re.exec(line))) {
+        if (m.index > last) pre.appendChild(document.createTextNode(line.slice(last, m.index)));
+        pre.appendChild(el('span', { class: m[1] }, m[2]));
+        last = re.lastIndex;
+      }
+      pre.appendChild(document.createTextNode(line.slice(last) + (idx < lines.length - 1 ? '\n' : '')));
+    });
+    return el('div', { class: 'code ' + (extraClass || ''), 'aria-hidden': 'true' },
+      el('div', { class: 'bar' }, el('i'), el('i'), el('i')), pre);
+  }
+
+  function heading(title, sub, id) {
+    return [el('h2', id ? { class: 'rv', id: id } : { class: 'rv' }, title),
+            sub ? el('p', { class: 'sub rv' }, sub) : null];
+  }
+  function section(id, cls, kids, extra) {
+    var attrs = { class: cls || '' };
+    if (id) attrs.id = id;
+    for (var k in (extra || {})) attrs[k] = extra[k];
+    var s = el('section', attrs), w = el('div', { class: 'wrap' });
+    kids.flat().forEach(function (k) { if (k) w.appendChild(k); });
+    s.appendChild(w);
+    return s;
+  }
+
+  /* meta */
+  document.title = S.meta.title;
+  var md = document.querySelector('meta[name="description"]');
+  if (md) md.setAttribute('content', S.meta.description);
+
+  /* nav */
+  var nav = document.getElementById('nav');
+  var ul = el('ul');
+  S.nav.forEach(function (n) { ul.appendChild(el('li', null, el('a', { href: n.href }, n.label))); });
+  var nameParts = P.name.split(' ');
+  nav.appendChild(el('a', { class: 'logo', href: '#top' }, nameParts[0], el('span', null, ' ' + nameParts.slice(1).join(' '))));
+  nav.appendChild(ul);
+  nav.appendChild(el('a', { class: 'btn primary sm', href: P.resume }, 'Resume'));
+
+  var main = document.getElementById('main');
+
+  /* hero */
+  var H = S.hero;
+  main.appendChild(el('div', { class: 'hero', id: 'top' },
+    el('div', { class: 'wrap hero-grid' },
+      el('div', null,
+        el('p', { class: 'eyebrow' }, H.eyebrow),
+        el('h1', null, H.titleStart, el('em', null, H.titleHighlight)),
+        el('p', { class: 'lead' }, H.lead),
+        el('div', { class: 'cta' },
+          el('a', { class: 'btn primary', href: H.primaryButton.href }, H.primaryButton.label),
+          el('a', { class: 'btn ghost', href: H.secondaryButton.href }, H.secondaryButton.label))),
+      code(H.code))));
+
+  /* projects */
+  main.appendChild(section('projects', 'alt', [
+    heading(S.projects.title, S.projects.sub),
+    S.projects.items.map(function (p) {
+      var links = el('p', { class: 'links' });
+      p.links.forEach(function (l) {
+        links.appendChild(l.pending ? el('span', { class: 'pending' }, l.pending)
+                                    : el('a', { href: l.href }, l.label));
+      });
+      return el('article', { class: 'project rv' },
+        code(p.code, 'visual'),
+        el('div', null,
+          el('span', { class: 'tag' }, p.tag),
+          el('h3', null, p.title),
+          el('p', null, p.text),
+          p.bullets.length ? el('ul', null, p.bullets.map(function (b) { return el('li', null, b); })) : null,
+          links));
+    })
+  ]));
+
+  /* approach */
+  var steps = el('ol', { class: 'steps rv' });
+  S.approach.steps.forEach(function (s) { steps.appendChild(el('li', null, el('h3', null, s.title), el('p', null, s.text))); });
+  main.appendChild(section('approach', '', [heading(S.approach.title, S.approach.sub), steps]));
+
+  /* experience */
+  var tl = el('ol', { class: 'tl rv' });
+  S.experience.jobs.forEach(function (j) {
+    tl.appendChild(el('li', null,
+      el('h3', null, j.role + ' · ' + j.company),
+      el('p', { class: 'when' }, j.period),
+      el('p', null, j.text)));
+  });
+  main.appendChild(section('experience', 'alt', [heading(S.experience.title, S.experience.sub), tl]));
+
+  /* skills */
+  var sk = el('div', { class: 'skills rv' });
+  S.skills.groups.forEach(function (g) {
+    var chips = el('ul', { class: 'chips' });
+    g.items.forEach(function (i) { chips.appendChild(el('li', null, i)); });
+    sk.appendChild(el('div', { class: 'skill' }, el('h3', null, g.title), chips));
+  });
+  main.appendChild(section('skills', '', [heading(S.skills.title, S.skills.sub), sk]));
+
+  /* testimonials */
+  var qs = el('div', { class: 'quotes rv' });
+  S.testimonials.items.forEach(function (t) {
+    qs.appendChild(el('blockquote', null, el('p', null, t.quote), el('footer', null, t.name + ', ' + t.jobTitle)));
+  });
+  main.appendChild(section(null, 'alt', [heading(S.testimonials.title, S.testimonials.sub, 't-h'), qs], { 'aria-labelledby': 't-h' }));
+
+  /* final call to action */
+  main.appendChild(section('contact', 'final', [
+    heading(S.contact.title, S.contact.sub),
+    el('div', { class: 'contact rv' },
+      el('a', { class: 'btn primary', href: 'mailto:' + P.email }, 'Email me'),
+      el('a', { class: 'btn ghost', href: P.linkedin }, 'LinkedIn'),
+      el('a', { class: 'btn ghost', href: P.github }, 'GitHub')),
+    el('p', { class: 'sub', style: 'margin:22px auto 0' }, P.location)
+  ]));
+
+  /* footer */
+  document.getElementById('footer').appendChild(el('div', { class: 'wrap row' },
+    el('span', null, '© ' + new Date().getFullYear() + ' ' + P.name),
+    el('span', null,
+      el('a', { href: 'mailto:' + P.email }, 'Email'),
+      el('a', { href: P.linkedin }, 'LinkedIn'),
+      el('a', { href: P.github }, 'GitHub'))));
+
+  /* scroll reveal */
+  var els = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(function (n) { io.observe(n); });
+  } else {
+    els.forEach(function (n) { n.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
