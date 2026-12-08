@@ -98,7 +98,7 @@
   /* projects */
   main.appendChild(section('projects', 'alt', [
     heading(S.projects.title, S.projects.sub),
-    S.projects.items.map(function (p) {
+    S.projects.items.filter(function (p) { return !p.hidden; }).map(function (p) {
       var links = el('p', { class: 'links' });
       p.links.forEach(function (l) {
         links.appendChild(l.pending ? el('span', { class: 'pending' }, l.pending)
