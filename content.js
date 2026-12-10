@@ -37,6 +37,7 @@ window.SITE = {
     { label: "Experience",      href: "#experience",   icon: "experience" },
     { label: "AI in QA",        href: "#approach",     icon: "approach" },
     { label: "Projects",        href: "#projects",     icon: "projects" },
+    { label: "Certifications",  href: "#certifications", icon: "badge" },
     { label: "Skills",          href: "#skills",       icon: "skills" },
     { label: "Recommendations", href: "#testimonials", icon: "thumbsup" },
     { label: "Contact",         href: "#contact",      icon: "send" }
@@ -206,6 +207,21 @@ window.SITE = {
         period: "2016 – 2018",
         text: "Functional, regression and cross-browser testing while a desktop product moved to the web."
       }
+    ]
+  },
+
+  // Badge wall. Each item shows a badge: use "image" for the official badge picture, otherwise
+  // "logo" (the issuer's logo, in assets/logos/). "href" (optional) links to the verification page.
+  certifications: {
+    title: "Certifications & courses",
+    sub: "Courses and certificates I have completed.",
+    items: [
+      { title: "Claude 101", issuer: "Claude Academy · Anthropic", image: "assets/badges/claude-101.webp",
+        issued: "Dec 2026", href: "https://academy.claude.com/verify/6ab4ff0234d9c812ab5fb970bc0410a4" },
+      { title: "AI Foundations", issuer: "OpenAI Academy", logo: "assets/logos/openai.svg", color: "#111111" },
+      { title: "Atlassian Agile Project Management Professional Certificate", issuer: "Atlassian", logo: "assets/logos/atlassian.svg", color: "#0052CC" },
+      { title: "Software Testing Foundations: Integrating AI into the Quality Process", issuer: "LinkedIn Learning", logo: "assets/logos/linkedin.svg", color: "#0A66C2" },
+      { title: "Programming in Java", issuer: "Oracle", logo: "assets/logos/oracle.svg", color: "#C74634" }
     ]
   },
 

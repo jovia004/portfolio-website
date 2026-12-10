@@ -100,6 +100,7 @@
     projects: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
     approach: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
     experience: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>',
+    badge: '<circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/>',
     skills: '<path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/><path d="M14 4l-4 16"/>',
     reviews: '<path d="M4 5h16v11H9l-5 4z"/>',
     contact: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
@@ -188,6 +189,28 @@
           links));
     })
   ]));
+
+  /* certifications: a wall of badges (official badge picture, or the issuer's logo on a glass medallion) */
+  var C = S.certifications;
+  if (C && C.items.length) {
+    var wall = el('ul', { class: 'badges stagger' });
+    C.items.forEach(function (c) {
+      var face = c.image
+        ? el('img', { class: 'bface pic', src: c.image, alt: '', width: '480', height: '480', loading: 'lazy' })
+        : el('span', { class: 'bface logo', style: c.color ? '--brand:' + c.color : '' },
+            el('img', { src: c.logo, alt: '', width: '64', height: '64', loading: 'lazy' }));
+      var body = [el('span', { class: 'medal' }, face),
+                  el('strong', { class: 'bt' }, c.title),
+                  el('span', { class: 'bi' }, c.issuer)];
+      if (c.issued) body.push(el('span', { class: 'bi when' }, 'Issued ' + c.issued));
+      if (c.href) body.push(el('span', { class: 'bv' }, 'Verify badge ↗'));
+      var card = c.href
+        ? el('a', { class: 'badge', href: c.href, target: '_blank', rel: 'noopener', 'aria-label': c.title + ', ' + c.issuer + ' (opens verification page)' }, body)
+        : el('div', { class: 'badge' }, body);
+      wall.appendChild(el('li', null, card));
+    });
+    main.appendChild(section('certifications', 'alt', [heading(C.title, C.sub), wall]));
+  }
 
   /* skills */
   var sk = el('div', { class: 'skills stagger' });
@@ -281,7 +304,7 @@
   /* motion: skipped entirely for visitors who asked for reduced motion */
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  var TILT = '.steps li, .skill, blockquote, .tl li, .project > div:not(.code)';
+  var TILT = '.steps li, .skill, blockquote, .tl li, .badges > li, .project > div:not(.code)';
 
   /* scroll reveal: grid children appear one after another */
   document.querySelectorAll('.stagger').forEach(function (c) {
