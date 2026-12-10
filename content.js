@@ -13,6 +13,9 @@
 window.SITE = {
 
   meta: {
+    // Run "node scripts/build-meta.js" after changing anything in this block (see README).
+    url: "",                    // your site address once deployed, e.g. "https://yourname.netlify.app"
+    image: "og-image.png",      // 1200x630 picture shown in link previews
     title: "John Vianny | AI-Powered QA Engineer",
     description: "John Vianny, AI-Powered QA Engineer. Test automation, quality leadership and agentic QA workflows for reliable, faster releases."
   },

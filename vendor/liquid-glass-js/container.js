@@ -202,10 +202,7 @@ class Container {
         return (
           element.classList.contains('glass-container') ||
           element.classList.contains('glass-button') ||
-          element.classList.contains('glass-button-text') ||
-          // LOCAL PATCH (portfolio): also skip anything marked data-glass-ignore, so
-          // neighbouring dark buttons do not bleed into the glass refraction.
-          (element.hasAttribute && element.hasAttribute('data-glass-ignore'))
+          element.classList.contains('glass-button-text')
         )
       }
     })
