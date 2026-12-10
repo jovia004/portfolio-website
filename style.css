@@ -229,9 +229,9 @@ a.badge:hover .bv{text-decoration:underline}
 /* carousel: three cards in view, the rest scroll sideways (snap to a card); arrows appear when needed */
 .qwrap{position:relative}
 .quotes{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 32px)/3);gap:16px;
-  overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain;
+  overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 14px;scrollbar-width:none;overscroll-behavior-x:contain;
   /* room around the cards so hover lift and shadows are not clipped by the scroller */
-  padding:16px 20px 48px;margin:-16px -20px -48px}
+  padding:16px 14px 48px;margin:-16px -14px -48px}
 .quotes::-webkit-scrollbar{display:none}
 .quotes>*{scroll-snap-align:start;min-width:0}
 .quotes[hidden],.quotes [hidden]{display:none}
@@ -252,9 +252,16 @@ blockquote{margin:0;border-radius:var(--radius);padding:26px}
 .qnav:hover:not(:disabled){background:linear-gradient(135deg,rgba(96,196,212,.50),rgba(168,218,220,.30))}
 .qnav:disabled{opacity:.35;cursor:default}
 .qnav[hidden]{display:none}
-.qnav.prev{left:-18px}.qnav.next{right:-18px}
+.qnav.prev{left:-62px}.qnav.next{right:-62px}   /* wide screens: arrows sit in the empty margins beside the cards */
 .qmore{display:flex;justify-content:flex-end;margin-top:34px}
 .qmore .btn{font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+/* narrower windows have no spare margin: arrows and Show all share one row under the cards */
+@media (max-width:1239px){
+  .qwrap{display:grid;grid-template-columns:44px 44px 1fr;column-gap:8px;row-gap:14px}
+  .quotes{grid-column:1/-1}
+  .qnav{position:static;margin:0}
+  .qmore{grid-column:3;grid-row:2;margin-top:0}
+}
 blockquote p{margin:0 0 14px}
 blockquote footer{color:var(--muted);font-size:14px;border:0;background:none;position:static}
 blockquote footer strong{display:block;color:var(--text);font-weight:700;font-size:15px}
@@ -355,12 +362,7 @@ h2::after{width:52px;background:linear-gradient(90deg,var(--red),#f08a92)}
   .project>div:not(.code){padding:24px}
   .steps{grid-template-columns:1fr 1fr}
   .skills{grid-template-columns:1fr}
-  .quotes{grid-auto-columns:88%;padding-inline:14px;margin-inline:-14px;scroll-padding:0 14px}
-  /* phones: arrows and Show all share one row under the cards instead of covering them */
-  .qwrap{display:grid;grid-template-columns:44px 44px 1fr;column-gap:8px;row-gap:14px}
-  .quotes{grid-column:1/-1}
-  .qnav{position:static;margin:0}
-  .qmore{grid-column:3;grid-row:2;margin-top:0}
+  .quotes{grid-auto-columns:88%}
   .hero{padding:48px 0 56px}
   .orb{display:none}
   .b2,.b3,.b4{animation:none}
