@@ -101,6 +101,9 @@
     approach: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
     experience: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>',
     badge: '<circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/>',
+    pin: '<path d="M12 16v6"/><path d="M9 3h6l-1 6 3.5 3.5V15h-11v-2.5L10 9z"/>',
+    prev: '<path d="M15 5l-7 7 7 7"/>',
+    next: '<path d="M9 5l7 7-7 7"/>',
     skills: '<path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/><path d="M14 4l-4 16"/>',
     reviews: '<path d="M4 5h16v11H9l-5 4z"/>',
     contact: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
@@ -221,12 +224,65 @@
   });
   main.appendChild(section('skills', '', [heading(S.skills.title, S.skills.sub), sk]));
 
-  /* testimonials */
-  var qs = el('div', { class: 'quotes stagger' });
-  S.testimonials.items.forEach(function (t) {
-    qs.appendChild(el('blockquote', null, el('p', null, t.quote), el('footer', null, el('strong', null, t.name), el('span', { class: 'role' }, t.jobTitle))));
+  /* testimonials: pinned ones by default, "Show all" reveals the rest; arrows when more than fit */
+  var T = S.testimonials.items;
+  var pinnedN = T.filter(function (t) { return t.pinned; }).length;
+  var canToggle = pinnedN > 0 && pinnedN < T.length;       /* with no pins at all, everything shows */
+  var showAll = !canToggle;
+  var qs = el('div', { class: 'quotes stagger', tabindex: '0', role: 'region', 'aria-label': 'Recommendations' });
+  T.forEach(function (t) {
+    var q = el('blockquote', t.pinned ? { class: 'is-pinned' } : null,
+      t.pinned ? el('span', { class: 'pin', role: 'img', 'aria-label': 'Pinned recommendation', title: 'Pinned' }, icon('pin')) : null,
+      el('p', null, t.quote),
+      el('footer', null, el('strong', null, t.name), el('span', { class: 'role' }, t.jobTitle)));
+    if (!t.pinned && !showAll) q.hidden = true;
+    qs.appendChild(q);
   });
-  main.appendChild(section('testimonials', 'alt', [heading(S.testimonials.title, S.testimonials.sub, 't-h'), qs], { 'aria-labelledby': 't-h' }));
+  var prevB = el('button', { type: 'button', class: 'qnav prev', 'aria-label': 'Previous recommendations' }, icon('prev'));
+  var nextB = el('button', { type: 'button', class: 'qnav next', 'aria-label': 'Next recommendations' }, icon('next'));
+  var qwrap = el('div', { class: 'qwrap' }, qs, prevB, nextB);
+  var qParts = [heading(S.testimonials.title, S.testimonials.sub, 't-h'), qwrap];
+  var allB = null;
+  if (canToggle) {
+    allB = el('button', { type: 'button', class: 'btn ghost sm', 'aria-expanded': 'false' }, 'Show all (' + T.length + ')');
+    qwrap.appendChild(el('div', { class: 'qmore' }, allB));
+  }
+  main.appendChild(section('testimonials', 'alt', qParts, { 'aria-labelledby': 't-h' }));
+
+  function qStep() {                                       /* one card plus the gap */
+    var cards = [].filter.call(qs.children, function (c) { return !c.hidden; });
+    return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : qs.clientWidth;
+  }
+  function qUpdate() {
+    var max = qs.scrollWidth - qs.clientWidth;
+    var overflow = max > 2;
+    prevB.hidden = nextB.hidden = !overflow;
+    prevB.disabled = qs.scrollLeft <= 2;
+    nextB.disabled = qs.scrollLeft >= max - 2;
+  }
+  var snapTimer;
+  function qGo(dir) {
+    var st = qStep(), max = qs.scrollWidth - qs.clientWidth;
+    var target = Math.max(0, Math.min(max, (Math.round(qs.scrollLeft / st) + dir) * st));
+    /* snapping is paused while the arrow animation runs (smooth scroll and mandatory snap fight each other) */
+    qs.style.scrollSnapType = 'none';
+    clearTimeout(snapTimer);
+    snapTimer = setTimeout(function () { qs.style.scrollSnapType = ''; }, 700);
+    qs.scrollTo({ left: target, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  prevB.addEventListener('click', function () { qGo(-1); });
+  nextB.addEventListener('click', function () { qGo(1); });
+  qs.addEventListener('scroll', qUpdate, { passive: true });
+  window.addEventListener('resize', qUpdate);
+  if (allB) allB.addEventListener('click', function () {
+    showAll = !showAll;
+    [].forEach.call(qs.children, function (c, i) { c.hidden = !showAll && !T[i].pinned; });
+    allB.textContent = showAll ? 'Show pinned only' : 'Show all (' + T.length + ')';
+    allB.setAttribute('aria-expanded', String(showAll));
+    qs.scrollLeft = 0;
+    qUpdate();
+  });
+  setTimeout(qUpdate, 0);
 
   /* contact rows: icon + label on the left, value on the right (email also has a Copy button) */
   function contactRow(ic, label, href, text, copy) {

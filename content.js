@@ -7,6 +7,9 @@
     {s|text} (string), {c|text} (comment) or {a|text} (highlight).
   - To add or remove a project, job, skill group or testimonial, copy or delete
     one whole { ... } block inside its list.
+  - Recommendations: pinned: true shows a recommendation (with a pin icon) by default.
+    Recommendations without it appear only after "Show all". With more than 3 cards
+    in view, left/right arrows appear.
   - To hide a project without deleting it, add  hidden: true,  at the top of its
     block. Set it to false, or remove the line, to show it again.
 */
@@ -248,16 +251,19 @@ window.SITE = {
     items: [
       {
         quote: "John's dedication and proactive approach make him a valuable team member. He consistently goes above and beyond to deliver high-quality results.",
+        pinned: true,
         name: "Santhoshkumar K",
         jobTitle: "Senior Solution Architect, KaarTech"
       },
       {
         quote: "I've had the pleasure of working alongside John for last 2 years and I can confidently say that he is an exceptional QA Engineer with a deep understanding of testing methodologies and also consistently delivers high quality result.",
+        pinned: true,
         name: "Pravinraj A",
         jobTitle: "Project Development Manager, Vaken Technologies"
       },
       {
         quote: "John has a deep understanding of QA processes, and his commitment to excellence always stood out. His analytical skills and technical expertise in testing allowed him to quickly take on key responsibilities within the team.",
+        pinned: true,
         name: "DakshnaPrasanth N",
         jobTitle: "QA Lead, Vaken Technologies"
       }
