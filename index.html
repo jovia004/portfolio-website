@@ -391,6 +391,15 @@
 
   var built = [], lastWidth = window.innerWidth;
 
+  /* The glass snapshots the whole page once. html2canvas shifts that picture by however far the
+     page is scrolled at that moment, so a snapshot taken mid-scroll (reload with a restored scroll
+     position, a resize, or scrolling during the first second) leaves the hero area empty and the
+     orbs render black. Always snapshot as if the page were at the top. */
+  var snap = window.html2canvas;
+  window.html2canvas = function (el, opts) {
+    return snap(el, Object.assign({}, opts, { scrollX: 0, scrollY: 0 }));
+  };
+
   function build() {
     document.querySelectorAll('[data-glass]').forEach(function (host) {
       if (host.offsetParent === null) return;            /* hidden (e.g. orbs on phones) */
