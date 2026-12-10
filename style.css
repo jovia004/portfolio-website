@@ -202,9 +202,9 @@ h2::after{content:"";display:block;width:44px;height:4px;border-radius:4px;backg
 
 /* ---------- certifications: badge wall ---------- */
 .badges{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;list-style:none;margin:0;padding:0}
-.badges>li{flex:0 0 calc((100% - 32px)/3);min-width:0}
+.badges>li{flex:0 0 calc((100% - 48px)/4);min-width:0}
 .badge{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;height:100%;
-  padding:28px 20px 24px;border-radius:var(--radius);color:var(--text);text-decoration:none}
+  padding:28px 14px 24px;border-radius:var(--radius);color:var(--text);text-decoration:none}
 .badges>li.tilt:hover .badge{box-shadow:0 22px 50px rgba(29,53,87,.20),inset 0 1px 0 rgba(255,255,255,.95)}
 .medal{display:block;margin-bottom:10px}
 .bface{display:flex;align-items:center;justify-content:center;width:124px;height:124px;border-radius:50%;
