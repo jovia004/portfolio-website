@@ -213,7 +213,7 @@ window.SITE = {
   // Badge wall. Each item shows a badge: use "image" for the official badge picture, otherwise
   // "logo" (the issuer's logo, in assets/logos/). "href" (optional) links to the verification page.
   certifications: {
-    title: "Certifications & courses",
+    title: "Certifications",
     sub: "Courses and certificates I have completed.",
     items: [
       { title: "Claude 101", issuer: "Claude Academy · Anthropic", image: "assets/badges/claude-101.webp",
