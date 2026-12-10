@@ -74,4 +74,8 @@ node scripts/build-meta.js
 
 Set `meta.url` in `content.js` to the live address once deployed (or let the host provide a `URL` environment variable, as Netlify does) so `og:url` and `og:image` are included.
 
+**Deploying (Netlify)**
+
+`netlify.toml` holds all the settings. In Netlify choose Add new site, then Import an existing project, pick this repo, and deploy; nothing else needs filling in. Each merge to `main` redeploys. Netlify supplies the site address to the build, so link previews get `og:url` and `og:image` automatically. With a custom domain, also set `meta.url` in `content.js` and run `node scripts/build-meta.js`.
+
 Anything in `[square brackets]` in `content.js` is a placeholder I have not filled in yet.

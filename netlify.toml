@@ -1,0 +1,25 @@
+# Netlify settings. Netlify reads this file, so no build settings are needed in its dashboard.
+#
+# Build: writes the link-preview tags (Netlify provides the site address in the URL variable),
+# then copies only the files the site needs into dist/ so scripts, README and git files are not published.
+[build]
+  command = "node scripts/build-meta.js && rm -rf dist && mkdir dist && cp -R index.html content.js style.css og-image.png vendor dist/"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Basic hardening and caching.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Third-party libraries never change in place, so they can be cached for a long time.
+[[headers]]
+  for = "/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
