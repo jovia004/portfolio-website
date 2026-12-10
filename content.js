@@ -10,6 +10,9 @@
   - Recommendations: pinned: true shows a recommendation (with a pin icon) by default.
     Recommendations without it appear only after "Show all". With more than 3 cards
     in view, left/right arrows appear.
+  - Projects: workflow: "assets/workflows/<name>.svg" adds the diagram card stacked behind
+    the project card (click the card or "View workflow" to bring it forward). The diagrams
+    are drawn by scripts/make-workflows.py.
   - To hide a project without deleting it, add  hidden: true,  at the top of its
     block. Set it to false, or remove the line, to show it again.
 */
@@ -78,6 +81,7 @@ window.SITE = {
           "Cut test-design time by 50%",
           "AC coverage shown per plan; exports to a test-management CSV"
         ],
+        workflow: "assets/workflows/ai-test-case-assistant.svg",
         links: [
           { pending: "Case study and clean public repo: [coming soon]" }
         ],
@@ -97,6 +101,7 @@ window.SITE = {
           "Replaced manual spot-checks with a repeatable daily run",
           "Configurable column mapping and skip rules"
         ],
+        workflow: "assets/workflows/cross-db-data-validation.svg",
         links: [
           { label: "Repository", href: "https://github.com/jovia004/cross-db-data-validation" }
         ],
@@ -116,6 +121,7 @@ window.SITE = {
           "32 tests covering happy paths and error states",
           "Known-defect tests assert correct behaviour and go red if a bug is ever fixed"
         ],
+        workflow: "assets/workflows/playwright-ui-suite.svg",
         links: [
           { label: "Repository", href: "https://github.com/jovia004/playwright-ui-suite" }
         ],
@@ -137,6 +143,7 @@ window.SITE = {
           "39 tests in 9 files; a smoke subset runs on every pull request",
           "Root-caused a flaky test to a shared cookie jar, then made the CI summary report flakes instead of hiding them"
         ],
+        workflow: "assets/workflows/playwright-api-suite.svg",
         links: [
           { label: "Repository", href: "https://github.com/jovia004/playwright-api-suite" }
         ],
@@ -156,6 +163,7 @@ window.SITE = {
           "Catches both under-refusal and over-refusal",
           "Runs offline on recorded demo responses, or live against the model API"
         ],
+        workflow: "assets/workflows/llm-eval-harness.svg",
         links: [
           { label: "Repository", href: "https://github.com/jovia004/llm-eval-harness" }
         ],

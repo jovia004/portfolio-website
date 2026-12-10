@@ -54,7 +54,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 .b15{width:700px;height:700px;left:-4%;top:92%}
 
 /* ---------- shared glass surface ---------- */
-nav,.steps li,.skill,blockquote,.tl li,.project>div:not(.code),.badge,.tag,.chips li,.btn.ghost{
+nav,.steps li,.skill,blockquote,.tl li,.pcard,.wcard,.badge,.tag,.chips li,.btn.ghost{
   /* --mx/--my are set by the script while the pointer is over a card: a soft light follows it */
   --spot:radial-gradient(220px circle at var(--mx,-400px) var(--my,-400px),rgba(255,255,255,.62),rgba(255,255,255,0) 70%);
   background:var(--spot),var(--glass-fill);
@@ -64,16 +64,16 @@ nav,.steps li,.skill,blockquote,.tl li,.project>div:not(.code),.badge,.tag,.chip
   position:relative;isolation:isolate;
 }
 /* specular highlight: a diagonal sheen across the top-left of each surface */
-nav::before,.skill::before,blockquote::before,.project>div:not(.code)::before,.badge::before,
+nav::before,.skill::before,blockquote::before,.pcard::before,.wcard::before,.badge::before,
 .steps li::after,.tl li::after{
   content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;
   background:linear-gradient(120deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 40%);
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  nav,.steps li,.skill,blockquote,.tl li,.project>div:not(.code),.badge,.tag,.chips li,.btn.ghost{background:rgba(255,255,255,.88)}
+  nav,.steps li,.skill,blockquote,.tl li,.pcard,.wcard,.badge,.tag,.chips li,.btn.ghost{background:rgba(255,255,255,.88)}
 }
 @media (prefers-reduced-transparency:reduce){
-  nav,.steps li,.skill,blockquote,.tl li,.project>div:not(.code),.badge,.tag,.chips li,.btn.ghost{
+  nav,.steps li,.skill,blockquote,.tl li,.pcard,.wcard,.badge,.tag,.chips li,.btn.ghost{
     background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 
@@ -168,13 +168,55 @@ h2::after{content:"";display:block;width:44px;height:4px;border-radius:4px;backg
 /* ---------- projects: alternating grid ---------- */
 .project{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-bottom:56px}
 .project:nth-child(even) .visual{order:2}
-.project>div:not(.code){padding:30px;border-radius:var(--radius)}
+.pcard,.wcard{padding:30px;border-radius:var(--radius)}
 .tag{display:inline-block;font:600 12px/1 ui-monospace,Menlo,monospace;color:var(--accent);padding:7px 12px;border-radius:99px;margin-bottom:14px}
 .project h3{font-size:24px;margin:0 0 10px}
 .project p{color:var(--muted);margin:0 0 14px}
 .project ul{margin:0 0 16px;padding-left:20px;color:var(--muted)}
 .links a{margin-right:18px;font-weight:600}
 .links .pending{color:var(--muted);font-weight:500}
+
+/* workflow card: stacked behind the project card, shuffled to the front on click */
+.pstack{position:relative;isolation:isolate;border-radius:var(--radius);--wx:10px;--wr:1.4deg;--wy:4%}
+.pstack .pcard{position:relative;z-index:2;cursor:pointer}
+.wcard{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;gap:8px;padding:18px 18px 14px;cursor:pointer;
+  transform:translate(var(--wx),-14px) rotate(var(--wr)) scale(.96);transform-origin:50% 100%}
+.pstack:not(.open):hover .wcard{transform:translate(calc(var(--wx) + 4px),-22px) rotate(calc(var(--wr) * 1.6)) scale(.96);transition:transform .25s ease}
+.wc-head{display:flex;align-items:center;gap:10px}
+.wc-head .tag{margin:0}
+.wc-hint{flex:1;font-size:13px;color:var(--muted)}
+.wf-close{width:34px;height:34px;border-radius:50%;padding:0;display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;color:var(--accent);background:rgba(255,255,255,.6);border:1px solid var(--glass-edge)}
+.wf-close .ico svg{width:18px;height:18px}
+.wc-body{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.wc-body svg{width:100%;height:100%;display:block}
+.pstack:not(.open):not(.closing) .wc-body{visibility:hidden}     /* nothing shows through the glass while it is behind */
+.pstack.open .wcard{z-index:3;transform:none}
+.pstack.open .pcard{z-index:1;transform:translate(calc(var(--wx) * -1),14px) rotate(calc(var(--wr) * -1)) scale(.96);transform-origin:50% 0}
+.pstack.opening .wcard{animation:wf-front .6s cubic-bezier(.2,.7,.2,1) both}
+.pstack.opening .pcard{animation:wf-back .6s cubic-bezier(.2,.7,.2,1) both}
+.pstack.closing .wcard{animation:wf-back-w .6s cubic-bezier(.2,.7,.2,1) both}
+.pstack.closing .pcard{animation:wf-front-p .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes wf-front{0%{transform:translate(var(--wx),-14px) rotate(var(--wr)) scale(.96);z-index:1}
+  45%{transform:translate(var(--wy),-16%) rotate(calc(var(--wr) * 2)) scale(.98);z-index:1}55%{z-index:3}100%{transform:none;z-index:3}}
+@keyframes wf-back{0%{transform:none;z-index:2}45%{transform:translateY(5%) scale(.98);z-index:2}55%{z-index:1}
+  100%{transform:translate(calc(var(--wx) * -1),14px) rotate(calc(var(--wr) * -1)) scale(.96);z-index:1}}
+@keyframes wf-back-w{0%{transform:none;z-index:3}45%{transform:translate(var(--wy),-16%) rotate(calc(var(--wr) * 2)) scale(.98);z-index:3}55%{z-index:1}
+  100%{transform:translate(var(--wx),-14px) rotate(var(--wr)) scale(.96);z-index:1}}
+@keyframes wf-front-p{0%{transform:translate(calc(var(--wx) * -1),14px) rotate(calc(var(--wr) * -1)) scale(.96);z-index:1}45%{transform:translateY(5%) scale(.98);z-index:1}
+  55%{z-index:2}100%{transform:none;z-index:2}}
+.wf-open{display:inline-flex;align-items:center;gap:6px;padding:11px 0;margin-right:18px;border:0;background:none;cursor:pointer;
+  font:inherit;font-weight:600;color:var(--accent)}
+.wf-open .ico svg{width:18px;height:18px}
+.wf-open:hover{text-decoration:underline}
+@media (max-width:860px){
+  .pstack{--wx:0px;--wr:0deg;--wy:0%}
+  .pstack .wcard{padding:16px 10px 12px}    /* no sideways peek on phones: keeps the page from scrolling sideways */
+}
+@media (prefers-reduced-motion:reduce){
+  .pstack.opening .wcard,.pstack.opening .pcard,.pstack.closing .wcard,.pstack.closing .pcard{animation:none}
+  .wc-body .wf *{animation:none!important}
+}
 
 /* ---------- approach ---------- */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s;padding:0;list-style:none;margin:0}
@@ -359,7 +401,7 @@ h2::after{width:52px;background:linear-gradient(90deg,var(--red),#f08a92)}
 @media (max-width:860px){
   .hero-grid,.project{grid-template-columns:1fr;gap:28px}
   .project:nth-child(even) .visual{order:0}
-  .project>div:not(.code){padding:24px}
+  .pcard,.wcard{padding:24px}
   .steps{grid-template-columns:1fr 1fr}
   .skills{grid-template-columns:1fr}
   .quotes{grid-auto-columns:88%}
