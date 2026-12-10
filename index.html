@@ -143,19 +143,19 @@
   main.appendChild(el('div', { class: 'hero', id: 'top' },
     el('div', { class: 'wrap hero-grid' },
       el('div', null,
-        el('p', { class: 'eyebrow' }, H.eyebrow),
-        el('h1', null, H.titleStart, el('em', null, H.titleHighlight)),
-        el('p', { class: 'lead' }, H.lead),
-        el('div', { class: 'cta' },
+        el('p', { class: 'eyebrow hero-in', style: '--i:0' }, H.eyebrow),
+        el('h1', { class: 'hero-in', style: '--i:1' }, H.titleStart, el('em', null, H.titleHighlight)),
+        el('p', { class: 'lead hero-in', style: '--i:2' }, H.lead),
+        el('div', { class: 'cta hero-in', style: '--i:3' },
           el('a', { class: 'btn primary', href: H.primaryButton.href }, H.primaryButton.label),
           el('a', { class: 'btn ghost', href: H.secondaryButton.href }, H.secondaryButton.label))),
-      el('div', { class: 'hero-visual' },
+      el('div', { class: 'hero-visual hero-in', style: '--i:2' },
         code(H.code),
         el('span', { class: 'orb orb-a', 'aria-hidden': 'true', 'data-glass': 'circle' }),
         el('span', { class: 'orb orb-b', 'aria-hidden': 'true', 'data-glass': 'circle' })))));
 
   /* experience */
-  var tl = el('ol', { class: 'tl rv' });
+  var tl = el('ol', { class: 'tl stagger' });
   S.experience.jobs.forEach(function (j) {
     tl.appendChild(el('li', null,
       el('h3', null, j.role + ' · ' + j.company),
@@ -165,7 +165,7 @@
   main.appendChild(section('experience', 'alt', [heading(S.experience.title, S.experience.sub), tl]));
 
   /* approach */
-  var steps = el('ol', { class: 'steps rv' });
+  var steps = el('ol', { class: 'steps stagger' });
   S.approach.steps.forEach(function (s) { steps.appendChild(el('li', null, el('h3', null, s.title), el('p', null, s.text))); });
   main.appendChild(section('approach', '', [heading(S.approach.title, S.approach.sub), steps]));
 
@@ -190,7 +190,7 @@
   ]));
 
   /* skills */
-  var sk = el('div', { class: 'skills rv' });
+  var sk = el('div', { class: 'skills stagger' });
   S.skills.groups.forEach(function (g) {
     var chips = el('ul', { class: 'chips' });
     g.items.forEach(function (i) { chips.appendChild(el('li', null, i)); });
@@ -199,7 +199,7 @@
   main.appendChild(section('skills', '', [heading(S.skills.title, S.skills.sub), sk]));
 
   /* testimonials */
-  var qs = el('div', { class: 'quotes rv' });
+  var qs = el('div', { class: 'quotes stagger' });
   S.testimonials.items.forEach(function (t) {
     qs.appendChild(el('blockquote', null, el('p', null, t.quote), el('footer', null, el('strong', null, t.name), el('span', { class: 'role' }, t.jobTitle))));
   });
@@ -244,6 +244,8 @@
   toTop.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>';
   toTop.addEventListener('click', function () { window.scrollTo({ top: 0 }); toTop.blur(); });
   document.body.appendChild(toTop);
+  var progress = el('div', { class: 'progress', 'aria-hidden': 'true' });
+  document.body.appendChild(progress);
 
   /* scroll spy: highlight the nav item for the section currently in view */
   var links = [].slice.call(nav.querySelectorAll('ul a'));
@@ -256,6 +258,8 @@
     spy.forEach(function (x) { if (x.s.getBoundingClientRect().top <= line) cur = x; });
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = spy[spy.length - 1];
     toTop.classList.toggle('show', window.scrollY > 500);
+    var maxY = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = 'scaleX(' + (maxY > 0 ? Math.min(1, window.scrollY / maxY) : 0) + ')';
     spy.forEach(function (x) {
       var on = x === cur;
       x.a.classList.toggle('active', on);
@@ -274,15 +278,75 @@
   window.addEventListener('resize', updateSpy);
   updateSpy();
 
-  /* scroll reveal */
+  /* motion: skipped entirely for visitors who asked for reduced motion */
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var TILT = '.steps li, .skill, blockquote, .tl li, .project > div:not(.code)';
+
+  /* scroll reveal: grid children appear one after another */
+  document.querySelectorAll('.stagger').forEach(function (c) {
+    [].forEach.call(c.children, function (k, i) { k.classList.add('rv'); k.style.setProperty('--d', (i * 90) + 'ms'); });
+  });
   var els = document.querySelectorAll('.rv');
+  function settle(n) {                                   /* after the reveal: drop the delay, allow tilt */
+    var d = parseInt(n.style.getPropertyValue('--d'), 10) || 0;
+    setTimeout(function () {
+      n.style.removeProperty('--d');
+      if (fine && !calm && n.matches(TILT)) n.classList.add('tilt');
+    }, d + 800);
+  }
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); settle(e.target); io.unobserve(e.target); } });
     }, { threshold: 0.12 });
     els.forEach(function (n) { io.observe(n); });
   } else {
     els.forEach(function (n) { n.classList.add('in'); });
+  }
+  if (fine && !calm) {
+    document.querySelectorAll('.project > div:not(.code)').forEach(function (n) { n.classList.add('tilt'); });
+
+    /* cards: a light follows the pointer and the card tilts a few degrees toward it */
+    var cur = null, pending = null, queued = false;
+    function clear(n) { ['--mx', '--my', '--rx', '--ry', '--lift'].forEach(function (p) { n.style.removeProperty(p); }); }
+    document.addEventListener('pointermove', function (e) {
+      pending = e;
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () {
+        queued = false;
+        var t = pending.target.closest && pending.target.closest('.tilt');
+        if (cur && cur !== t) { clear(cur); cur = null; }
+        if (!t) return;
+        var r = t.getBoundingClientRect(), x = pending.clientX - r.left, y = pending.clientY - r.top;
+        t.style.setProperty('--mx', x + 'px'); t.style.setProperty('--my', y + 'px');
+        t.style.setProperty('--ry', ((x / r.width - .5) * 5).toFixed(2) + 'deg');
+        t.style.setProperty('--rx', ((.5 - y / r.height) * 5).toFixed(2) + 'deg');
+        t.style.setProperty('--lift', '-4px');
+        cur = t;
+      });
+    }, { passive: true });
+    document.addEventListener('pointerleave', function () { if (cur) { clear(cur); cur = null; } });
+  }
+
+  /* hero depth: code panel and orbs drift with the pointer and the scroll, eased each frame */
+  var hv = document.querySelector('.hero-visual');
+  if (hv && !calm) {
+    var tx = 0, ty = 0, sx = 0, sy = 0, tsy = 0, running = false;
+    function heroScroll() { tsy = Math.max(0, Math.min(1, window.scrollY / (window.innerHeight * 0.9))); }
+    function step() {
+      sx += (tx - sx) * .08; sy += (ty - sy) * .08; scy += (tsy - scy) * .12;
+      hv.style.setProperty('--dx', sx.toFixed(3)); hv.style.setProperty('--dy', sy.toFixed(3));
+      hv.style.setProperty('--sy', scy.toFixed(3));
+      if (Math.abs(tx - sx) + Math.abs(ty - sy) + Math.abs(tsy - scy) > .002) requestAnimationFrame(step); else running = false;
+    }
+    var scy = 0;
+    function kick() { if (!running) { running = true; requestAnimationFrame(step); } }
+    window.addEventListener('scroll', function () { heroScroll(); kick(); }, { passive: true });
+    if (fine) window.addEventListener('pointermove', function (e) {
+      if (window.scrollY > window.innerHeight) return;
+      tx = (e.clientX / window.innerWidth - .5) * 2; ty = (e.clientY / window.innerHeight - .5) * 2; kick();
+    }, { passive: true });
   }
 })();
 </script>
@@ -323,7 +387,7 @@
   }
 
   /* wait until the page is fully laid out, then snapshot it once */
-  function start() { (window.requestIdleCallback || function (f) { setTimeout(f, 300); })(build, { timeout: 1500 }); }
+  function start() { setTimeout(function () { (window.requestIdleCallback || function (f) { f(); })(build, { timeout: 1500 }); }, 1400); }
   if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
 
   /* the snapshot is tied to the layout, so rebuild if the width changes */

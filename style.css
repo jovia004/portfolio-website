@@ -55,7 +55,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 
 /* ---------- shared glass surface ---------- */
 nav,.steps li,.skill,blockquote,.tl li,.project>div:not(.code),.tag,.chips li,.btn.ghost{
-  background:var(--glass-fill);
+  /* --mx/--my are set by the script while the pointer is over a card: a soft light follows it */
+  --spot:radial-gradient(220px circle at var(--mx,-400px) var(--my,-400px),rgba(255,255,255,.62),rgba(255,255,255,0) 70%);
+  background:var(--spot),var(--glass-fill);
   border:1px solid var(--glass-edge);
   box-shadow:var(--glass-shadow);
   -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
@@ -240,13 +242,58 @@ footer.site .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:w
 footer.site a{color:var(--muted);margin-left:18px}
 footer.site a:hover{color:var(--accent)}
 
-/* ---------- scroll reveal ---------- */
-.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+/* ---------- motion & finish ---------- */
+/* scroll reveal; grid children get a staggered --d delay from the script */
+.rv{opacity:0;transform:translateY(22px) scale(.985);
+  transition:opacity .7s ease var(--d,0s),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
 .rv.in{opacity:1;transform:none}
+
+/* hero entrance */
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero-in{animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*110ms + 80ms)}
+
+/* cards: lift, tilt and a light that follows the pointer (script adds .tilt on mouse devices) */
+.tilt,.rv.in.tilt{transform:perspective(900px) translateY(var(--lift,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.tilt{transition:transform .2s ease-out,box-shadow .3s ease}
+.rv.in.tilt{transition:transform .2s ease-out,opacity .7s ease,box-shadow .3s ease}
+.tilt:hover{box-shadow:0 22px 50px rgba(29,53,87,.20),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35)}
+
+/* hero depth: the code panel and the two orbs drift at different speeds with pointer and scroll */
+.hero-visual{--dx:0;--dy:0;--sy:0}
+.hero-visual .code{transform:translate3d(calc(var(--dx)*-7px),calc(var(--dy)*-5px + var(--sy)*-16px),0)}
+.orb-a{transform:translate3d(calc(var(--dx)*20px),calc(var(--dy)*16px + var(--sy)*-46px),0)}
+.orb-b{transform:translate3d(calc(var(--dx)*-26px),calc(var(--dy)*-18px + var(--sy)*30px),0)}
+
+/* aurora: a few blobs drift slowly; fine film grain on top of everything in the backdrop */
+@keyframes drift-a{to{transform:translate3d(46px,34px,0)}}
+@keyframes drift-b{to{transform:translate3d(-40px,28px,0)}}
+.b1{animation:drift-a 24s ease-in-out infinite alternate}
+.b2{animation:drift-b 28s ease-in-out infinite alternate}
+.b3{animation:drift-b 22s ease-in-out infinite alternate}
+.b4{animation:drift-a 30s ease-in-out infinite alternate}
+.aurora::after{content:"";position:absolute;inset:0;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .21 0 0 0 0 .34 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* reading progress: thin gradient line at the very top */
+.progress{position:fixed;left:0;top:0;right:0;height:3px;z-index:60;pointer-events:none;
+  transform:scaleX(0);transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--frost),var(--steel) 60%,var(--red))}
+
+/* type finish */
+h1,h2{text-wrap:balance}
+h1{font-weight:800}
+p,li{text-wrap:pretty}
+h1 em{background-size:220% 100%;animation:sheen 9s ease-in-out infinite alternate}
+@keyframes sheen{to{background-position:100% 0}}
+h2::after{width:52px;background:linear-gradient(90deg,var(--red),#f08a92)}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .rv{opacity:1;transform:none;transition:none}
+  .hero-in,.b1,.b2,.b3,.b4,h1 em{animation:none}
+  .hero-visual .code,.orb{transform:none}
   .btn{transition:none}
+  .progress{display:none}
 }
 
 .hero-grid>*,.project>*{min-width:0}   /* let wide code lines scroll inside their panel instead of widening the page */
@@ -258,6 +305,7 @@ footer.site a:hover{color:var(--accent)}
   .skills,.quotes{grid-template-columns:1fr}
   .hero{padding:48px 0 56px}
   .orb{display:none}
+  .b2,.b3,.b4{animation:none}
   header{left:6px}
   body{padding-left:64px}
 }
