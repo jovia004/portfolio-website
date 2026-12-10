@@ -45,13 +45,15 @@ I lead quality for product and microservices teams. I build the automation, perf
 
 ## About this repository
 
-This repo is the source of my portfolio website. It is a plain static site with no build step.
+This repo is the source of my portfolio website. It is a plain static site. The only build step is one small script that writes link-preview tags (see below).
 
 | File | Purpose |
 |---|---|
 | `content.js` | All text and links. This is the only file I edit to update the site. |
 | `style.css` | Colours, fonts and layout. The palette is the variables at the top. |
 | `index.html` | The page skeleton and the small script that builds the page from `content.js`. |
+| `scripts/` | `build-meta.js` writes the link-preview tags into `index.html`; `make-og-image.py` draws `og-image.png`. |
+| `og-image.png` | The 1200x630 picture shown when the site link is shared. |
 | `vendor/` | Third-party libraries for the liquid-glass effect ([liquid-glass-js](https://github.com/dashersw/liquid-glass-js) and html2canvas, both MIT). See `vendor/README.md`. |
 
 **Run it locally**
@@ -61,5 +63,15 @@ python3 -m http.server 8000
 ```
 
 Then open <http://localhost:8000>.
+
+**Link previews**
+
+Social sites and search crawlers do not run JavaScript, so the title and description are also written into real `<meta>` tags. After changing `meta` in `content.js`, run:
+
+```bash
+node scripts/build-meta.js
+```
+
+Set `meta.url` in `content.js` to the live address once deployed (or let the host provide a `URL` environment variable, as Netlify does) so `og:url` and `og:image` are included.
 
 Anything in `[square brackets]` in `content.js` is a placeholder I have not filled in yet.
