@@ -194,7 +194,10 @@
     function load() {
       if (loaded) return;
       loaded = true;
-      fetch(p.workflow).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      /* phones get the taller layout with bigger text (<name>-narrow.svg), falling back to the wide one */
+      var narrow = stack.clientWidth < 420 ? p.workflow.replace(/\.svg$/, '-narrow.svg') : null;
+      function get(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }); }
+      (narrow ? get(narrow).catch(function () { return get(p.workflow); }) : get(p.workflow))
         .then(function (svg) {
           body.innerHTML = svg;
           var g = body.querySelector('svg');
