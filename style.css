@@ -229,14 +229,17 @@ a.badge:hover .bv{text-decoration:underline}
 /* carousel: three cards in view, the rest scroll sideways (snap to a card); arrows appear when needed */
 .qwrap{position:relative}
 .quotes{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 32px)/3);gap:16px;
-  overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 6px;scrollbar-width:none;overscroll-behavior-x:contain;
+  overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain;
   /* room around the cards so hover lift and shadows are not clipped by the scroller */
-  padding:14px 6px 34px;margin:-14px -6px -34px}
+  padding:16px 20px 48px;margin:-16px -20px -48px}
 .quotes::-webkit-scrollbar{display:none}
 .quotes>*{scroll-snap-align:start;min-width:0}
 .quotes[hidden],.quotes [hidden]{display:none}
 .quotes:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:var(--radius)}
 blockquote{margin:0;border-radius:var(--radius);padding:26px}
+/* softer shadows inside the scroller so its edges never show as a clipped box */
+.quotes blockquote{box-shadow:0 8px 24px rgba(29,53,87,.12),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35)}
+.quotes blockquote.tilt:hover{box-shadow:0 12px 28px rgba(29,53,87,.16),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35)}
 /* pin mark: top-right corner of pinned cards */
 .pin{position:absolute;top:9px;right:10px;display:inline-flex;color:var(--red);transform:rotate(32deg);
   filter:drop-shadow(0 1px 1px rgba(230,57,70,.25))}
@@ -352,7 +355,7 @@ h2::after{width:52px;background:linear-gradient(90deg,var(--red),#f08a92)}
   .project>div:not(.code){padding:24px}
   .steps{grid-template-columns:1fr 1fr}
   .skills{grid-template-columns:1fr}
-  .quotes{grid-auto-columns:88%}
+  .quotes{grid-auto-columns:88%;padding-inline:14px;margin-inline:-14px;scroll-padding:0 14px}
   /* phones: arrows and Show all share one row under the cards instead of covering them */
   .qwrap{display:grid;grid-template-columns:44px 44px 1fr;column-gap:8px;row-gap:14px}
   .quotes{grid-column:1/-1}

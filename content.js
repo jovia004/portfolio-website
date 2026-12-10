@@ -247,7 +247,7 @@ window.SITE = {
 
   testimonials: {
     title: "What colleagues say",
-    sub: "Recommendations from my LinkedIn profile, shared with permission.",
+    sub: "Recommendations from my LinkedIn profile",
     items: [
       {
         quote: "John's dedication and proactive approach make him a valuable team member. He consistently goes above and beyond to deliver high-quality results.",
@@ -266,6 +266,12 @@ window.SITE = {
         pinned: true,
         name: "DakshnaPrasanth N",
         jobTitle: "QA Lead, Vaken Technologies"
+      },
+      {
+        // not pinned: shown after "Show all". Add  pinned: true,  to show it by default.
+        quote: "I am writing to wholeheartedly recommend John Vianny for the position of Senior QA Engineer. I had the pleasure of working closely with John Vianny as a Senior QA Engineer. John Vianny consistently demonstrated exceptional skills in Testing. Their bug finding and completion of the task on time made them a valuable asset to our team. I am confident that John Vianny will be a valuable asset to testing team.",
+        name: "Selvakumar Ramasamy",
+        jobTitle: "Technical Project Manager, Vaken Technologies"
       }
     ]
   },
