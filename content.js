@@ -220,6 +220,8 @@ window.SITE = {
         issued: "Dec 2026", href: "https://academy.claude.com/verify/6ab4ff0234d9c812ab5fb970bc0410a4" },
       { title: "Claude Code 101", issuer: "Claude Academy · Anthropic", image: "assets/badges/claude-code-101.webp",
         issued: "Dec 2026", href: "https://academy.claude.com/verify/cd4e4cef0740d797f1c5f720d748b285" },
+      { title: "Claude Code in Action", issuer: "Claude Academy · Anthropic", image: "assets/badges/claude-code-in-action.webp",
+        issued: "Dec 2026", href: "https://academy.claude.com/verify/1fcb6379052a16acb2104fbbf7aed330" },
       { title: "AI Foundations", issuer: "OpenAI Academy", image: "assets/badges/openai-ai-foundations.webp" },
       { title: "Atlassian Agile Project Management Professional Certificate", issuer: "Atlassian", logo: "assets/logos/atlassian.svg", color: "#0052CC" },
       { title: "Software Testing Foundations: Integrating AI into the Quality Process", issuer: "LinkedIn Learning", logo: "assets/logos/linkedin.svg", color: "#0A66C2" },
