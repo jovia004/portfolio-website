@@ -13,6 +13,7 @@
   - Projects: workflow: "assets/workflows/<name>.svg" adds the diagram card stacked behind
     the project card (click the card or "View workflow" to bring it forward). The diagrams
     are drawn by scripts/make-workflows.py.
+  - To hide a single project link (e.g. Repository), add  hidden: true  inside that link.
   - To hide a project without deleting it, add  hidden: true,  at the top of its
     block. Set it to false, or remove the line, to show it again.
 */
@@ -103,7 +104,7 @@ window.SITE = {
         ],
         workflow: "assets/workflows/cross-db-data-validation.svg",
         links: [
-          { label: "Repository", href: "https://github.com/jovia004/cross-db-data-validation" }
+          { label: "Repository", href: "https://github.com/jovia004/cross-db-data-validation", hidden: true }
         ],
         code: [
           "{c|# primary vs. shadow store}",
@@ -123,7 +124,7 @@ window.SITE = {
         ],
         workflow: "assets/workflows/playwright-ui-suite.svg",
         links: [
-          { label: "Repository", href: "https://github.com/jovia004/playwright-ui-suite" }
+          { label: "Repository", href: "https://github.com/jovia004/playwright-ui-suite", hidden: true }
         ],
         code: [
           "{c|// log in once, seed the cart, test checkout}",
@@ -145,7 +146,7 @@ window.SITE = {
         ],
         workflow: "assets/workflows/playwright-api-suite.svg",
         links: [
-          { label: "Repository", href: "https://github.com/jovia004/playwright-api-suite" }
+          { label: "Repository", href: "https://github.com/jovia004/playwright-api-suite", hidden: true }
         ],
         code: [
           "{c|// every body is checked against a schema}",
@@ -165,7 +166,7 @@ window.SITE = {
         ],
         workflow: "assets/workflows/llm-eval-harness.svg",
         links: [
-          { label: "Repository", href: "https://github.com/jovia004/llm-eval-harness" }
+          { label: "Repository", href: "https://github.com/jovia004/llm-eval-harness", hidden: true }
         ],
         code: [
           "cases: {a|40}",

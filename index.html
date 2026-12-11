@@ -235,6 +235,7 @@
     S.projects.items.filter(function (p) { return !p.hidden; }).map(function (p) {
       var links = el('p', { class: 'links' });
       p.links.forEach(function (l) {
+        if (l.hidden) return;                       /* hidden: true keeps a link in content.js without showing it */
         links.appendChild(l.pending ? el('span', { class: 'pending' }, l.pending)
                                     : el('a', { href: l.href }, l.label));
       });
