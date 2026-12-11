@@ -288,6 +288,18 @@ make('llm-eval-harness', 'Workflow: LLM evaluation harness with a release gate',
     two(box('Gate passes', '', 'pass'), box('Gate fails', '', 'fail')),
 ])
 
+make('jarvis-qa-assistant', 'Workflow: Jarvis, an AI assistant that takes a ticket from analysis to a drafted QA result', [
+    one(box('Read the ticket', 'criteria, comments, attached API runs')),
+    two(box('Scan merge requests', 'code copies the changed files'), box('Search the code index', 'read-only lookups')),
+    one(box('Quote check', 'a finding without an exact quote is dropped', 'gate')),
+    one(box('Write test cases', 'tied to criteria, risks and unhappy paths')),
+    one(box('QA review', 'coverage facts computed by code')),
+    two(box('Gaps', 'cases updated', 'fail'), box('Covered', 'on to automation', 'pass'), link='R'),
+    one(box('Automate + run API specs', 'Playwright, test environment only')),
+    one(box('Proof + draft comment', 'pass only when a spec ran and passed')),
+    one(box('My approval', 'nothing is posted without it', 'gate')),
+], loop=(5, 3))
+
 # card currently hidden on the site
 make('ai-test-case-assistant', 'Workflow: AI test-case assistant with human review', [
     one(box('Sprint ticket', 'story + acceptance criteria')),

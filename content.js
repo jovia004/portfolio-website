@@ -97,6 +97,27 @@ window.SITE = {
         ]
       },
       {
+        tag: "AI agents · QA pipeline",
+        title: "Jarvis: an AI assistant for ticket testing",
+        text: "A Python assistant on the Claude Agent SDK that takes a ticket through a fixed pipeline: read the ticket and the code of its merge requests, write and review test cases, automate API specs in a separate Playwright project, run them and draft the result comment. Code computes the facts, agents judge, code validates.",
+        bullets: [
+          "Every claim about the code must quote text that code can find again, or it is dropped",
+          "Nothing is posted to the tracker or Slack without my approval"
+        ],
+        workflow: "assets/workflows/jarvis-qa-assistant.svg",
+        links: [
+          { label: "Repository", href: "https://github.com/jovia004/jarvis-by-john", hidden: true }
+        ],
+        code: [
+          "{c|# ticket -> reviewed, automated, proven}",
+          "facts = scan(ticket.merge_requests)",
+          "cases = {k|await} agent.write_tests(facts)",
+          "{k|await} agent.review(cases)",
+          "run_playwright(specs, env={s|\"test\"})",
+          "draft_comment(results)  {c|# I approve}"
+        ]
+      },
+      {
         tag: "Data · Migration",
         title: "Cross-database data validation",
         text: "I automated record-by-record comparison between two databases during a service migration, sampling recent data daily and producing HTML and PDF diff reports so mismatches were caught early.",

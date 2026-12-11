@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="wf" viewBox="10 2 340 637.0" role="img" aria-labelledby="t-jarvisqaassistant" preserveAspectRatio="xMidYMid meet">
+<title id="t-jarvisqaassistant">Workflow: Jarvis, an AI assistant that takes a ticket from analysis to a drafted QA result</title>
+<style>.wf text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:#1d3557}.wf .wf-t{font-size:12.5px;font-weight:700}.wf .wf-s{font-size:10px;fill:#34496a}.wf .wf-c{font-size:10.5px;font-weight:700}.wf .wf-box{fill:#fff;fill-opacity:.86;stroke-width:1.3}.wf .wf-grp{fill:#fff;fill-opacity:.35;stroke:#a8dadc;stroke-width:1.2;stroke-dasharray:4 4}.wf .wf-e{fill:none;stroke-width:1.6;stroke-dasharray:5 5;stroke-linecap:round;animation:wf-flow 1.1s linear infinite}.wf .wf-g{fill:none;stroke:#3a86a8;stroke-width:3;opacity:0;animation:wf-glow 8.0s ease-in-out infinite}@keyframes wf-flow{to{stroke-dashoffset:-20}}@keyframes wf-glow{0%{opacity:0}5%{opacity:.75}14%{opacity:0}100%{opacity:0}}@media (prefers-reduced-motion:reduce){.wf .wf-e,.wf .wf-g{animation:none}}</style>
+<defs>
+<marker id="a-jarvisqaassistant-step" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#457b9d"/></marker>
+<marker id="a-jarvisqaassistant-pass" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2a9d8f"/></marker>
+<marker id="a-jarvisqaassistant-fail" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e63946"/></marker>
+<marker id="a-jarvisqaassistant-gate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#285a78"/></marker>
+</defs>
+<path class="wf-e" d="M180.0 54.0 V66.0 H100.0 V78.0" stroke="#457b9d" marker-end="url(#a-jarvisqaassistant-step)"/>
+<circle r="3" fill="#457b9d"><animateMotion dur="1.8s" begin="0.0s" repeatCount="indefinite" path="M180.0 54.0 V66.0 H100.0 V78.0"/></circle>
+<path class="wf-e" d="M180.0 54.0 V66.0 H260.0 V78.0" stroke="#457b9d" marker-end="url(#a-jarvisqaassistant-step)"/>
+<circle r="3" fill="#457b9d"><animateMotion dur="1.8s" begin="0.37s" repeatCount="indefinite" path="M180.0 54.0 V66.0 H260.0 V78.0"/></circle>
+<path class="wf-e" d="M100.0 151.0 V163.0 H180.0 V175.0" stroke="#457b9d" marker-end="url(#a-jarvisqaassistant-step)"/>
+<circle r="3" fill="#457b9d"><animateMotion dur="1.8s" begin="0.74s" repeatCount="indefinite" path="M100.0 151.0 V163.0 H180.0 V175.0"/></circle>
+<path class="wf-e" d="M260.0 151.0 V163.0 H180.0 V175.0" stroke="#457b9d" marker-end="url(#a-jarvisqaassistant-step)"/>
+<circle r="3" fill="#457b9d"><animateMotion dur="1.8s" begin="1.11s" repeatCount="indefinite" path="M260.0 151.0 V163.0 H180.0 V175.0"/></circle>
+<path class="wf-e" d="M180.0 219.0 V243.0" stroke="#457b9d" marker-end="url(#a-jarvisqaassistant-step)"/>
+<circle r="3" fill="#457b9d"><animateMotion dur="1.8s" begin="1.48s" repeatCount="indefinite" path="M180.0 219.0 V243.0"/></circle>
+<path class="wf-e" d="M180.0 287.0 V311.0" stroke="#457b9d" marker-end="url(#a-jarvisqaassistant-step)"/>
+<circle r="3" fill="#457b9d"><animateMotion dur="1.8s" begin="0.25s" repeatCount="indefinite" path="M180.0 287.0 V311.0"/></circle>
+<path class="wf-e" d="M180.0 355.0 V367.0 H100.0 V379.0" stroke="#e63946" marker-end="url(#a-jarvisqaassistant-fail)"/>
+<circle r="3" fill="#e63946"><animateMotion dur="1.8s" begin="0.62s" repeatCount="indefinite" path="M180.0 355.0 V367.0 H100.0 V379.0"/></circle>
+<path class="wf-e" d="M180.0 355.0 V367.0 H260.0 V379.0" stroke="#2a9d8f" marker-end="url(#a-jarvisqaassistant-pass)"/>
+<circle r="3" fill="#2a9d8f"><animateMotion dur="1.8s" begin="0.99s" repeatCount="indefinite" path="M180.0 355.0 V367.0 H260.0 V379.0"/></circle>
+<path class="wf-e" d="M260.0 423.0 V435.0 H180.0 V447.0" stroke="#2a9d8f" marker-end="url(#a-jarvisqaassistant-pass)"/>
+<circle r="3" fill="#2a9d8f"><animateMotion dur="1.8s" begin="1.36s" repeatCount="indefinite" path="M260.0 423.0 V435.0 H180.0 V447.0"/></circle>
+<path class="wf-e" d="M180.0 491.0 V515.0" stroke="#457b9d" marker-end="url(#a-jarvisqaassistant-step)"/>
+<circle r="3" fill="#457b9d"><animateMotion dur="1.8s" begin="0.13s" repeatCount="indefinite" path="M180.0 491.0 V515.0"/></circle>
+<path class="wf-e" d="M180.0 559.0 V583.0" stroke="#285a78" marker-end="url(#a-jarvisqaassistant-gate)"/>
+<circle r="3" fill="#285a78"><animateMotion dur="1.8s" begin="0.5s" repeatCount="indefinite" path="M180.0 559.0 V583.0"/></circle>
+<path class="wf-e" d="M30 401.0 H18 V265.0 H30" stroke="#e63946" marker-end="url(#a-jarvisqaassistant-fail)"/>
+<rect class="wf-g" x="28" y="8" width="304" height="48.0" rx="14" style="animation-delay:0.0s"/>
+<rect class="wf-box" x="30" y="10" width="300" height="44.0" rx="12" stroke="#a8dadc"/>
+<text class="wf-t" x="180.0" y="29.375" text-anchor="middle">Read the ticket</text>
+<text class="wf-s" x="180.0" y="45.375" text-anchor="middle">criteria, comments, attached API runs</text>
+<rect class="wf-g" x="28" y="76.0" width="144.0" height="77.0" rx="14" style="animation-delay:0.62s"/>
+<rect class="wf-box" x="30" y="78.0" width="140.0" height="73.0" rx="12" stroke="#a8dadc"/>
+<text class="wf-t" x="100.0" y="97.375" text-anchor="middle">Scan merge</text>
+<text class="wf-t" x="100.0" y="112.875" text-anchor="middle">requests</text>
+<text class="wf-s" x="100.0" y="128.875" text-anchor="middle">code copies the changed</text>
+<text class="wf-s" x="100.0" y="142.375" text-anchor="middle">files</text>
+<rect class="wf-g" x="188.0" y="76.0" width="144.0" height="77.0" rx="14" style="animation-delay:1.24s"/>
+<rect class="wf-box" x="190.0" y="78.0" width="140.0" height="73.0" rx="12" stroke="#a8dadc"/>
+<text class="wf-t" x="260.0" y="104.125" text-anchor="middle">Search the code</text>
+<text class="wf-t" x="260.0" y="119.625" text-anchor="middle">index</text>
+<text class="wf-s" x="260.0" y="135.625" text-anchor="middle">read-only lookups</text>
+<rect class="wf-g" x="28" y="173.0" width="304" height="48.0" rx="14" style="animation-delay:1.85s"/>
+<rect class="wf-box" x="30" y="175.0" width="300" height="44.0" rx="12" stroke="#285a78"/>
+<circle cx="44" cy="189.0" r="7" fill="#285a78"/><text x="44" y="192.5" text-anchor="middle" style="font-size:9px;font-weight:700;fill:#fff">◆</text>
+<text class="wf-t" x="180.0" y="194.375" text-anchor="middle">Quote check</text>
+<text class="wf-s" x="180.0" y="210.375" text-anchor="middle">a finding without an exact quote is dropped</text>
+<rect class="wf-g" x="28" y="241.0" width="304" height="48.0" rx="14" style="animation-delay:2.47s"/>
+<rect class="wf-box" x="30" y="243.0" width="300" height="44.0" rx="12" stroke="#a8dadc"/>
+<text class="wf-t" x="180.0" y="262.375" text-anchor="middle">Write test cases</text>
+<text class="wf-s" x="180.0" y="278.375" text-anchor="middle">tied to criteria, risks and unhappy paths</text>
+<rect class="wf-g" x="28" y="309.0" width="304" height="48.0" rx="14" style="animation-delay:3.09s"/>
+<rect class="wf-box" x="30" y="311.0" width="300" height="44.0" rx="12" stroke="#a8dadc"/>
+<text class="wf-t" x="180.0" y="330.375" text-anchor="middle">QA review</text>
+<text class="wf-s" x="180.0" y="346.375" text-anchor="middle">coverage facts computed by code</text>
+<rect class="wf-g" x="28" y="377.0" width="144.0" height="48.0" rx="14" style="animation-delay:3.71s"/>
+<rect class="wf-box" x="30" y="379.0" width="140.0" height="44.0" rx="12" stroke="#e63946"/>
+<circle cx="44" cy="393.0" r="7" fill="#e63946"/><text x="44" y="396.5" text-anchor="middle" style="font-size:9px;font-weight:700;fill:#fff">✕</text>
+<text class="wf-t" x="100.0" y="398.375" text-anchor="middle">Gaps</text>
+<text class="wf-s" x="100.0" y="414.375" text-anchor="middle">cases updated</text>
+<rect class="wf-g" x="188.0" y="377.0" width="144.0" height="48.0" rx="14" style="animation-delay:4.33s"/>
+<rect class="wf-box" x="190.0" y="379.0" width="140.0" height="44.0" rx="12" stroke="#2a9d8f"/>
+<circle cx="204.0" cy="393.0" r="7" fill="#2a9d8f"/><text x="204.0" y="396.5" text-anchor="middle" style="font-size:9px;font-weight:700;fill:#fff">✓</text>
+<text class="wf-t" x="260.0" y="398.375" text-anchor="middle">Covered</text>
+<text class="wf-s" x="260.0" y="414.375" text-anchor="middle">on to automation</text>
+<rect class="wf-g" x="28" y="445.0" width="304" height="48.0" rx="14" style="animation-delay:4.95s"/>
+<rect class="wf-box" x="30" y="447.0" width="300" height="44.0" rx="12" stroke="#a8dadc"/>
+<text class="wf-t" x="180.0" y="466.375" text-anchor="middle">Automate + run API specs</text>
+<text class="wf-s" x="180.0" y="482.375" text-anchor="middle">Playwright, test environment only</text>
+<rect class="wf-g" x="28" y="513.0" width="304" height="48.0" rx="14" style="animation-delay:5.56s"/>
+<rect class="wf-box" x="30" y="515.0" width="300" height="44.0" rx="12" stroke="#a8dadc"/>
+<text class="wf-t" x="180.0" y="534.375" text-anchor="middle">Proof + draft comment</text>
+<text class="wf-s" x="180.0" y="550.375" text-anchor="middle">pass only when a spec ran and passed</text>
+<rect class="wf-g" x="28" y="581.0" width="304" height="48.0" rx="14" style="animation-delay:6.18s"/>
+<rect class="wf-box" x="30" y="583.0" width="300" height="44.0" rx="12" stroke="#285a78"/>
+<circle cx="44" cy="597.0" r="7" fill="#285a78"/><text x="44" y="600.5" text-anchor="middle" style="font-size:9px;font-weight:700;fill:#fff">◆</text>
+<text class="wf-t" x="180.0" y="602.375" text-anchor="middle">My approval</text>
+<text class="wf-s" x="180.0" y="618.375" text-anchor="middle">nothing is posted without it</text>
+</svg>
