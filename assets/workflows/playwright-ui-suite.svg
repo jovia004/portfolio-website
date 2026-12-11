@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="wf" viewBox="10 2 340 453.2" role="img" aria-labelledby="t-playwrightuisuite" preserveAspectRatio="xMidYMid meet">
+<title id="t-playwrightuisuite">Workflow: Playwright UI suite in CI</title>
+<style>.wf text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:#1d3557}.wf .wf-t{font-size:12.5px;font-weight:700}.wf .wf-s{font-size:10px;fill:#34496a}.wf .wf-c{font-size:10.5px;font-weight:700}.wf .wf-box{fill:#fff;fill-opacity:.86;stroke-width:1.3}.wf .wf-grp{fill:#fff;fill-opacity:.35;stroke:#a8dadc;stroke-width:1.2;stroke-dasharray:4 4}.wf .wf-e{fill:none;stroke-width:1.6;stroke-dasharray:5 5;stroke-linecap:round;animation:wf-flow 1.1s linear infinite}.wf .wf-g{fill:none;stroke:#3a86a8;stroke-width:3;opacity:0;animation:wf-glow 8.0s ease-in-out infinite}@keyframes wf-flow{to{stroke-dashoffset:-20}}@keyframes wf-glow{0%{opacity:0}5%{opacity:.75}14%{opacity:0}100%{opacity:0}}@media (prefers-reduced-motion:reduce){.wf .wf-e,.wf .wf-g{animation:none}}</style>
+<defs>
+<marker id="a-playwrightuisuite-step" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#457b9d"/></marker>
+<marker id="a-playwrightuisuite-pass" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2a9d8f"/></marker>
+<marker id="a-playwrightuisuite-fail" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e63946"/></marker>
+<marker id="a-playwrightuisuite-gate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#285a78"/></marker>
+</defs>
+<path class="wf-e" d="M180.0 54.0 V78.0" stroke="#457b9d" marker-end="url(#a-playwrightuisuite-step)"/>
+<circle r="3" fill="#457b9d"><animateMotion dur="1.8s" begin="0.0s" repeatCount="indefinite" path="M180.0 54.0 V78.0"/></circle>
+<path class="wf-e" d="M180.0 122.0 V146.0" stroke="#457b9d" marker-end="url(#a-playwrightuisuite-step)"/>
+<circle r="3" fill="#457b9d"><animateMotion dur="1.8s" begin="0.37s" repeatCount="indefinite" path="M180.0 122.0 V146.0"/></circle>
+<path class="wf-e" d="M180.0 190.0 V214.0" stroke="#457b9d" marker-end="url(#a-playwrightuisuite-step)"/>
+<circle r="3" fill="#457b9d"><animateMotion dur="1.8s" begin="0.74s" repeatCount="indefinite" path="M180.0 190.0 V214.0"/></circle>
+<path class="wf-e" d="M180.0 258.0 V270.0 H57.6 V282.0" stroke="#457b9d" marker-end="url(#a-playwrightuisuite-step)"/>
+<circle r="3" fill="#457b9d"><animateMotion dur="1.8s" begin="1.11s" repeatCount="indefinite" path="M180.0 258.0 V270.0 H57.6 V282.0"/></circle>
+<path class="wf-e" d="M180.0 258.0 V270.0 H118.80000000000001 V282.0" stroke="#457b9d" marker-end="url(#a-playwrightuisuite-step)"/>
+<path class="wf-e" d="M180.0 258.0 V270.0 H180.0 V282.0" stroke="#457b9d" marker-end="url(#a-playwrightuisuite-step)"/>
+<circle r="3" fill="#457b9d"><animateMotion dur="1.8s" begin="0.25s" repeatCount="indefinite" path="M180.0 258.0 V270.0 H180.0 V282.0"/></circle>
+<path class="wf-e" d="M180.0 258.0 V270.0 H241.20000000000002 V282.0" stroke="#457b9d" marker-end="url(#a-playwrightuisuite-step)"/>
+<path class="wf-e" d="M180.0 258.0 V270.0 H302.40000000000003 V282.0" stroke="#457b9d" marker-end="url(#a-playwrightuisuite-step)"/>
+<circle r="3" fill="#457b9d"><animateMotion dur="1.8s" begin="0.99s" repeatCount="indefinite" path="M180.0 258.0 V270.0 H302.40000000000003 V282.0"/></circle>
+<path class="wf-e" d="M57.6 307.2 V319.2 H180.0" stroke="#457b9d"/>
+<path class="wf-e" d="M118.80000000000001 307.2 V319.2 H180.0" stroke="#457b9d"/>
+<path class="wf-e" d="M180.0 307.2 V319.2 H180.0" stroke="#457b9d"/>
+<path class="wf-e" d="M241.20000000000002 307.2 V319.2 H180.0" stroke="#457b9d"/>
+<path class="wf-e" d="M302.40000000000003 307.2 V319.2 H180.0" stroke="#457b9d"/>
+<path class="wf-e" d="M180.0 319.2 H100.0 V331.2" stroke="#2a9d8f" marker-end="url(#a-playwrightuisuite-pass)"/>
+<circle r="3" fill="#2a9d8f"><animateMotion dur="1.8s" begin="0.01s" repeatCount="indefinite" path="M180.0 319.2 H100.0 V331.2"/></circle>
+<path class="wf-e" d="M180.0 319.2 H260.0 V331.2" stroke="#e63946" marker-end="url(#a-playwrightuisuite-fail)"/>
+<circle r="3" fill="#e63946"><animateMotion dur="1.8s" begin="0.38s" repeatCount="indefinite" path="M180.0 319.2 H260.0 V331.2"/></circle>
+<path class="wf-e" d="M100.0 375.2 V387.2 H180.0 V399.2" stroke="#2a9d8f" marker-end="url(#a-playwrightuisuite-pass)"/>
+<circle r="3" fill="#2a9d8f"><animateMotion dur="1.8s" begin="0.75s" repeatCount="indefinite" path="M100.0 375.2 V387.2 H180.0 V399.2"/></circle>
+<path class="wf-e" d="M260.0 375.2 V387.2 H180.0 V399.2" stroke="#e63946" marker-end="url(#a-playwrightuisuite-fail)"/>
+<circle r="3" fill="#e63946"><animateMotion dur="1.8s" begin="1.12s" repeatCount="indefinite" path="M260.0 375.2 V387.2 H180.0 V399.2"/></circle>
+<rect class="wf-g" x="28" y="8" width="304" height="48.0" rx="14" style="animation-delay:0.0s"/>
+<rect class="wf-box" x="30" y="10" width="300" height="44.0" rx="12" stroke="#a8dadc"/>
+<text class="wf-t" x="180.0" y="29.375" text-anchor="middle">Push or pull request</text>
+<text class="wf-s" x="180.0" y="45.375" text-anchor="middle">GitHub Actions starts the run</text>
+<rect class="wf-g" x="28" y="76.0" width="304" height="48.0" rx="14" style="animation-delay:0.57s"/>
+<rect class="wf-box" x="30" y="78.0" width="300" height="44.0" rx="12" stroke="#a8dadc"/>
+<text class="wf-t" x="180.0" y="97.375" text-anchor="middle">Install + type check</text>
+<text class="wf-s" x="180.0" y="113.375" text-anchor="middle">npm ci · TypeScript check</text>
+<rect class="wf-g" x="28" y="144.0" width="304" height="48.0" rx="14" style="animation-delay:1.13s"/>
+<rect class="wf-box" x="30" y="146.0" width="300" height="44.0" rx="12" stroke="#a8dadc"/>
+<text class="wf-t" x="180.0" y="165.375" text-anchor="middle">Log in once per account</text>
+<text class="wf-s" x="180.0" y="181.375" text-anchor="middle">setup step saves each session</text>
+<rect class="wf-g" x="28" y="212.0" width="304" height="48.0" rx="14" style="animation-delay:1.7s"/>
+<rect class="wf-box" x="30" y="214.0" width="300" height="44.0" rx="12" stroke="#a8dadc"/>
+<text class="wf-t" x="180.0" y="233.375" text-anchor="middle">Run the specs in parallel</text>
+<text class="wf-s" x="180.0" y="249.375" text-anchor="middle">page objects · fixtures · seeded cart</text>
+<rect class="wf-g" x="28.0" y="280.0" width="59.2" height="29.2" rx="14.6" style="animation-delay:2.27s"/>
+<rect class="wf-box" x="30.0" y="282.0" width="55.2" height="25.2" rx="12.6" stroke="#a8dadc"/>
+<text class="wf-c" x="57.6" y="298.38" text-anchor="middle">Login</text>
+<rect class="wf-g" x="89.2" y="280.0" width="59.2" height="29.2" rx="14.6" style="animation-delay:2.83s"/>
+<rect class="wf-box" x="91.2" y="282.0" width="55.2" height="25.2" rx="12.6" stroke="#a8dadc"/>
+<text class="wf-c" x="118.80000000000001" y="298.38" text-anchor="middle">Products</text>
+<rect class="wf-g" x="150.4" y="280.0" width="59.2" height="29.2" rx="14.6" style="animation-delay:3.4s"/>
+<rect class="wf-box" x="152.4" y="282.0" width="55.2" height="25.2" rx="12.6" stroke="#a8dadc"/>
+<text class="wf-c" x="180.0" y="298.38" text-anchor="middle">Cart</text>
+<rect class="wf-g" x="211.60000000000002" y="280.0" width="59.2" height="29.2" rx="14.6" style="animation-delay:3.97s"/>
+<rect class="wf-box" x="213.60000000000002" y="282.0" width="55.2" height="25.2" rx="12.6" stroke="#a8dadc"/>
+<text class="wf-c" x="241.20000000000002" y="298.38" text-anchor="middle">Checkout</text>
+<rect class="wf-g" x="272.8" y="280.0" width="59.2" height="29.2" rx="14.6" style="animation-delay:4.53s"/>
+<rect class="wf-box" x="274.8" y="282.0" width="55.2" height="25.2" rx="12.6" stroke="#a8dadc"/>
+<text class="wf-c" x="302.40000000000003" y="298.38" text-anchor="middle">Bugs</text>
+<rect class="wf-g" x="28" y="329.2" width="144.0" height="48.0" rx="14" style="animation-delay:5.1s"/>
+<rect class="wf-box" x="30" y="331.2" width="140.0" height="44.0" rx="12" stroke="#2a9d8f"/>
+<circle cx="44" cy="345.2" r="7" fill="#2a9d8f"/><text x="44" y="348.7" text-anchor="middle" style="font-size:9px;font-weight:700;fill:#fff">✓</text>
+<text class="wf-t" x="100.0" y="350.575" text-anchor="middle">Pass</text>
+<text class="wf-s" x="100.0" y="366.575" text-anchor="middle">HTML report kept</text>
+<rect class="wf-g" x="188.0" y="329.2" width="144.0" height="48.0" rx="14" style="animation-delay:5.67s"/>
+<rect class="wf-box" x="190.0" y="331.2" width="140.0" height="44.0" rx="12" stroke="#e63946"/>
+<circle cx="204.0" cy="345.2" r="7" fill="#e63946"/><text x="204.0" y="348.7" text-anchor="middle" style="font-size:9px;font-weight:700;fill:#fff">✕</text>
+<text class="wf-t" x="260.0" y="350.575" text-anchor="middle">Fail</text>
+<text class="wf-s" x="260.0" y="366.575" text-anchor="middle">retried twice in CI</text>
+<rect class="wf-g" x="28" y="397.2" width="304" height="48.0" rx="14" style="animation-delay:6.23s"/>
+<rect class="wf-box" x="30" y="399.2" width="300" height="44.0" rx="12" stroke="#a8dadc"/>
+<text class="wf-t" x="180.0" y="418.575" text-anchor="middle">Report uploaded</text>
+<text class="wf-s" x="180.0" y="434.575" text-anchor="middle">traces + videos on failure</text>
+</svg>

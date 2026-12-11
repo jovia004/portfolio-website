@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="wf" viewBox="10 2 340 460.0" role="img" aria-labelledby="t-crossdbdatavalidation" preserveAspectRatio="xMidYMid meet">
+<title id="t-crossdbdatavalidation">Workflow: daily cross-database data validation</title>
+<style>.wf text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:#1d3557}.wf .wf-t{font-size:12.5px;font-weight:700}.wf .wf-s{font-size:10px;fill:#34496a}.wf .wf-c{font-size:10.5px;font-weight:700}.wf .wf-box{fill:#fff;fill-opacity:.86;stroke-width:1.3}.wf .wf-grp{fill:#fff;fill-opacity:.35;stroke:#a8dadc;stroke-width:1.2;stroke-dasharray:4 4}.wf .wf-e{fill:none;stroke-width:1.6;stroke-dasharray:5 5;stroke-linecap:round;animation:wf-flow 1.1s linear infinite}.wf .wf-g{fill:none;stroke:#3a86a8;stroke-width:3;opacity:0;animation:wf-glow 8.0s ease-in-out infinite}@keyframes wf-flow{to{stroke-dashoffset:-20}}@keyframes wf-glow{0%{opacity:0}5%{opacity:.75}14%{opacity:0}100%{opacity:0}}@media (prefers-reduced-motion:reduce){.wf .wf-e,.wf .wf-g{animation:none}}</style>
+<defs>
+<marker id="a-crossdbdatavalidation-step" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#457b9d"/></marker>
+<marker id="a-crossdbdatavalidation-pass" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2a9d8f"/></marker>
+<marker id="a-crossdbdatavalidation-fail" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e63946"/></marker>
+<marker id="a-crossdbdatavalidation-gate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#285a78"/></marker>
+</defs>
+<path class="wf-e" d="M180.0 54.0 V78.0" stroke="#457b9d" marker-end="url(#a-crossdbdatavalidation-step)"/>
+<circle r="3" fill="#457b9d"><animateMotion dur="1.8s" begin="0.0s" repeatCount="indefinite" path="M180.0 54.0 V78.0"/></circle>
+<path class="wf-e" d="M180.0 122.0 V134.0 H100.0 V146.0" stroke="#457b9d" marker-end="url(#a-crossdbdatavalidation-step)"/>
+<circle r="3" fill="#457b9d"><animateMotion dur="1.8s" begin="0.37s" repeatCount="indefinite" path="M180.0 122.0 V134.0 H100.0 V146.0"/></circle>
+<path class="wf-e" d="M180.0 122.0 V134.0 H260.0 V146.0" stroke="#457b9d" marker-end="url(#a-crossdbdatavalidation-step)"/>
+<circle r="3" fill="#457b9d"><animateMotion dur="1.8s" begin="0.74s" repeatCount="indefinite" path="M180.0 122.0 V134.0 H260.0 V146.0"/></circle>
+<path class="wf-e" d="M100.0 190.0 V202.0 H180.0 V214.0" stroke="#457b9d" marker-end="url(#a-crossdbdatavalidation-step)"/>
+<circle r="3" fill="#457b9d"><animateMotion dur="1.8s" begin="1.11s" repeatCount="indefinite" path="M100.0 190.0 V202.0 H180.0 V214.0"/></circle>
+<path class="wf-e" d="M260.0 190.0 V202.0 H180.0 V214.0" stroke="#457b9d" marker-end="url(#a-crossdbdatavalidation-step)"/>
+<circle r="3" fill="#457b9d"><animateMotion dur="1.8s" begin="1.48s" repeatCount="indefinite" path="M260.0 190.0 V202.0 H180.0 V214.0"/></circle>
+<path class="wf-e" d="M180.0 258.0 V282.0" stroke="#457b9d" marker-end="url(#a-crossdbdatavalidation-step)"/>
+<circle r="3" fill="#457b9d"><animateMotion dur="1.8s" begin="0.25s" repeatCount="indefinite" path="M180.0 258.0 V282.0"/></circle>
+<path class="wf-e" d="M180.0 326.0 V338.0 H100.0 V350.0" stroke="#2a9d8f" marker-end="url(#a-crossdbdatavalidation-pass)"/>
+<circle r="3" fill="#2a9d8f"><animateMotion dur="1.8s" begin="0.62s" repeatCount="indefinite" path="M180.0 326.0 V338.0 H100.0 V350.0"/></circle>
+<path class="wf-e" d="M180.0 326.0 V338.0 H260.0 V350.0" stroke="#e63946" marker-end="url(#a-crossdbdatavalidation-fail)"/>
+<circle r="3" fill="#e63946"><animateMotion dur="1.8s" begin="0.99s" repeatCount="indefinite" path="M180.0 326.0 V338.0 H260.0 V350.0"/></circle>
+<path class="wf-e" d="M100.0 394.0 V406.0 H180.0 V418.0" stroke="#2a9d8f" marker-end="url(#a-crossdbdatavalidation-pass)"/>
+<circle r="3" fill="#2a9d8f"><animateMotion dur="1.8s" begin="1.36s" repeatCount="indefinite" path="M100.0 394.0 V406.0 H180.0 V418.0"/></circle>
+<path class="wf-e" d="M260.0 394.0 V406.0 H180.0 V418.0" stroke="#e63946" marker-end="url(#a-crossdbdatavalidation-fail)"/>
+<circle r="3" fill="#e63946"><animateMotion dur="1.8s" begin="0.13s" repeatCount="indefinite" path="M260.0 394.0 V406.0 H180.0 V418.0"/></circle>
+<rect class="wf-g" x="28" y="8" width="304" height="48.0" rx="14" style="animation-delay:0.0s"/>
+<rect class="wf-box" x="30" y="10" width="300" height="44.0" rx="12" stroke="#a8dadc"/>
+<text class="wf-t" x="180.0" y="29.375" text-anchor="middle">Daily run</text>
+<text class="wf-s" x="180.0" y="45.375" text-anchor="middle">scheduled, configurable sample size</text>
+<rect class="wf-g" x="28" y="76.0" width="304" height="48.0" rx="14" style="animation-delay:0.76s"/>
+<rect class="wf-box" x="30" y="78.0" width="300" height="44.0" rx="12" stroke="#a8dadc"/>
+<text class="wf-t" x="180.0" y="97.375" text-anchor="middle">Pick a sample of records</text>
+<text class="wf-s" x="180.0" y="113.375" text-anchor="middle">today → last 3 days → last 7 days</text>
+<rect class="wf-g" x="28" y="144.0" width="144.0" height="48.0" rx="14" style="animation-delay:1.51s"/>
+<rect class="wf-box" x="30" y="146.0" width="140.0" height="44.0" rx="12" stroke="#a8dadc"/>
+<text class="wf-t" x="100.0" y="165.375" text-anchor="middle">Primary DB</text>
+<text class="wf-s" x="100.0" y="181.375" text-anchor="middle">read the records</text>
+<rect class="wf-g" x="188.0" y="144.0" width="144.0" height="48.0" rx="14" style="animation-delay:2.27s"/>
+<rect class="wf-box" x="190.0" y="146.0" width="140.0" height="44.0" rx="12" stroke="#a8dadc"/>
+<text class="wf-t" x="260.0" y="165.375" text-anchor="middle">Shadow DB</text>
+<text class="wf-s" x="260.0" y="181.375" text-anchor="middle">read the same records</text>
+<rect class="wf-g" x="28" y="212.0" width="304" height="48.0" rx="14" style="animation-delay:3.02s"/>
+<rect class="wf-box" x="30" y="214.0" width="300" height="44.0" rx="12" stroke="#a8dadc"/>
+<text class="wf-t" x="180.0" y="233.375" text-anchor="middle">Map columns</text>
+<text class="wf-s" x="180.0" y="249.375" text-anchor="middle">column mapping + skip rules</text>
+<rect class="wf-g" x="28" y="280.0" width="304" height="48.0" rx="14" style="animation-delay:3.78s"/>
+<rect class="wf-box" x="30" y="282.0" width="300" height="44.0" rx="12" stroke="#a8dadc"/>
+<text class="wf-t" x="180.0" y="301.375" text-anchor="middle">Compare field by field</text>
+<text class="wf-s" x="180.0" y="317.375" text-anchor="middle">flat fields and JSON paths</text>
+<rect class="wf-g" x="28" y="348.0" width="144.0" height="48.0" rx="14" style="animation-delay:4.53s"/>
+<rect class="wf-box" x="30" y="350.0" width="140.0" height="44.0" rx="12" stroke="#2a9d8f"/>
+<circle cx="44" cy="364.0" r="7" fill="#2a9d8f"/><text x="44" y="367.5" text-anchor="middle" style="font-size:9px;font-weight:700;fill:#fff">✓</text>
+<text class="wf-t" x="100.0" y="369.375" text-anchor="middle">Match</text>
+<text class="wf-s" x="100.0" y="385.375" text-anchor="middle">logged as clean</text>
+<rect class="wf-g" x="188.0" y="348.0" width="144.0" height="48.0" rx="14" style="animation-delay:5.29s"/>
+<rect class="wf-box" x="190.0" y="350.0" width="140.0" height="44.0" rx="12" stroke="#e63946"/>
+<circle cx="204.0" cy="364.0" r="7" fill="#e63946"/><text x="204.0" y="367.5" text-anchor="middle" style="font-size:9px;font-weight:700;fill:#fff">✕</text>
+<text class="wf-t" x="260.0" y="369.375" text-anchor="middle">Mismatch</text>
+<text class="wf-s" x="260.0" y="385.375" text-anchor="middle">field-level diff</text>
+<rect class="wf-g" x="28" y="416.0" width="304" height="36" rx="14" style="animation-delay:6.04s"/>
+<rect class="wf-box" x="30" y="418.0" width="300" height="32" rx="12" stroke="#a8dadc"/>
+<text class="wf-t" x="180.0" y="438.125" text-anchor="middle">HTML + PDF diff report</text>
+</svg>

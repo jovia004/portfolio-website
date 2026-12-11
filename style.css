@@ -54,24 +54,26 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 .b15{width:700px;height:700px;left:-4%;top:92%}
 
 /* ---------- shared glass surface ---------- */
-nav,.steps li,.skill,blockquote,.tl li,.project>div:not(.code),.tag,.chips li,.btn.ghost{
-  background:var(--glass-fill);
+nav,.steps li,.skill,blockquote,.tl li,.pcard,.wcard,.badge,.tag,.chips li,.btn.ghost{
+  /* --mx/--my are set by the script while the pointer is over a card: a soft light follows it */
+  --spot:radial-gradient(220px circle at var(--mx,-400px) var(--my,-400px),rgba(255,255,255,.62),rgba(255,255,255,0) 70%);
+  background:var(--spot),var(--glass-fill);
   border:1px solid var(--glass-edge);
   box-shadow:var(--glass-shadow);
   -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
   position:relative;isolation:isolate;
 }
 /* specular highlight: a diagonal sheen across the top-left of each surface */
-nav::before,.skill::before,blockquote::before,.project>div:not(.code)::before,
+nav::before,.skill::before,blockquote::before,.pcard::before,.wcard::before,.badge::before,
 .steps li::after,.tl li::after{
   content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;
   background:linear-gradient(120deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 40%);
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  nav,.steps li,.skill,blockquote,.tl li,.project>div:not(.code),.tag,.chips li,.btn.ghost{background:rgba(255,255,255,.88)}
+  nav,.steps li,.skill,blockquote,.tl li,.pcard,.wcard,.badge,.tag,.chips li,.btn.ghost{background:rgba(255,255,255,.88)}
 }
 @media (prefers-reduced-transparency:reduce){
-  nav,.steps li,.skill,blockquote,.tl li,.project>div:not(.code),.tag,.chips li,.btn.ghost{
+  nav,.steps li,.skill,blockquote,.tl li,.pcard,.wcard,.badge,.tag,.chips li,.btn.ghost{
     background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 
@@ -99,7 +101,7 @@ nav ul a.active{color:var(--accent);border-color:rgba(255,255,255,.9);
   opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,transform .25s,visibility .25s}
 nav.scrolling a.active .lbl,nav ul a:hover .lbl,nav ul a:focus-visible .lbl,.nav-resume:hover .lbl,.nav-resume:focus-visible .lbl{opacity:1;visibility:visible;transform:translate(0,-50%)}
 /* back to top */
-.totop{position:fixed;right:18px;bottom:18px;z-index:50;width:48px;height:48px;border-radius:50%;
+.totop{position:fixed;right:18px;bottom:76px;z-index:50;width:48px;height:48px;border-radius:50%;
   display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--accent);
   background:var(--glass-fill);border:1px solid var(--glass-edge);box-shadow:var(--glass-shadow);
   -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
@@ -166,13 +168,55 @@ h2::after{content:"";display:block;width:44px;height:4px;border-radius:4px;backg
 /* ---------- projects: alternating grid ---------- */
 .project{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-bottom:56px}
 .project:nth-child(even) .visual{order:2}
-.project>div:not(.code){padding:30px;border-radius:var(--radius)}
+.pcard,.wcard{padding:30px;border-radius:var(--radius)}
 .tag{display:inline-block;font:600 12px/1 ui-monospace,Menlo,monospace;color:var(--accent);padding:7px 12px;border-radius:99px;margin-bottom:14px}
 .project h3{font-size:24px;margin:0 0 10px}
 .project p{color:var(--muted);margin:0 0 14px}
 .project ul{margin:0 0 16px;padding-left:20px;color:var(--muted)}
 .links a{margin-right:18px;font-weight:600}
 .links .pending{color:var(--muted);font-weight:500}
+
+/* workflow card: stacked behind the project card, shuffled to the front on click */
+.pstack{position:relative;isolation:isolate;border-radius:var(--radius);--wx:10px;--wr:1.4deg;--wy:4%}
+.pstack .pcard{position:relative;z-index:2;cursor:pointer}
+.wcard{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;gap:8px;padding:18px 18px 14px;cursor:pointer;
+  transform:translate(var(--wx),-14px) rotate(var(--wr)) scale(.96);transform-origin:50% 100%}
+.pstack:not(.open):hover .wcard{transform:translate(calc(var(--wx) + 4px),-22px) rotate(calc(var(--wr) * 1.6)) scale(.96);transition:transform .25s ease}
+.wc-head{display:flex;align-items:center;gap:10px}
+.wc-head .tag{margin:0}
+.wc-hint{flex:1;font-size:13px;color:var(--muted)}
+.wf-close{width:34px;height:34px;border-radius:50%;padding:0;display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;color:var(--accent);background:rgba(255,255,255,.6);border:1px solid var(--glass-edge)}
+.wf-close .ico svg{width:18px;height:18px}
+.wc-body{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.wc-body svg{width:100%;height:100%;display:block}
+.pstack:not(.open):not(.closing) .wc-body{visibility:hidden}     /* nothing shows through the glass while it is behind */
+.pstack.open .wcard{z-index:3;transform:none}
+.pstack.open .pcard{z-index:1;transform:translate(calc(var(--wx) * -1),14px) rotate(calc(var(--wr) * -1)) scale(.96);transform-origin:50% 0}
+.pstack.opening .wcard{animation:wf-front .6s cubic-bezier(.2,.7,.2,1) both}
+.pstack.opening .pcard{animation:wf-back .6s cubic-bezier(.2,.7,.2,1) both}
+.pstack.closing .wcard{animation:wf-back-w .6s cubic-bezier(.2,.7,.2,1) both}
+.pstack.closing .pcard{animation:wf-front-p .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes wf-front{0%{transform:translate(var(--wx),-14px) rotate(var(--wr)) scale(.96);z-index:1}
+  45%{transform:translate(var(--wy),-16%) rotate(calc(var(--wr) * 2)) scale(.98);z-index:1}55%{z-index:3}100%{transform:none;z-index:3}}
+@keyframes wf-back{0%{transform:none;z-index:2}45%{transform:translateY(5%) scale(.98);z-index:2}55%{z-index:1}
+  100%{transform:translate(calc(var(--wx) * -1),14px) rotate(calc(var(--wr) * -1)) scale(.96);z-index:1}}
+@keyframes wf-back-w{0%{transform:none;z-index:3}45%{transform:translate(var(--wy),-16%) rotate(calc(var(--wr) * 2)) scale(.98);z-index:3}55%{z-index:1}
+  100%{transform:translate(var(--wx),-14px) rotate(var(--wr)) scale(.96);z-index:1}}
+@keyframes wf-front-p{0%{transform:translate(calc(var(--wx) * -1),14px) rotate(calc(var(--wr) * -1)) scale(.96);z-index:1}45%{transform:translateY(5%) scale(.98);z-index:1}
+  55%{z-index:2}100%{transform:none;z-index:2}}
+.wf-open{display:inline-flex;align-items:center;gap:6px;padding:11px 0;margin-right:18px;border:0;background:none;cursor:pointer;
+  font:inherit;font-weight:600;color:var(--accent)}
+.wf-open .ico svg{width:18px;height:18px}
+.wf-open:hover{text-decoration:underline}
+@media (max-width:860px){
+  .pstack{--wx:0px;--wr:0deg;--wy:0%}
+  .pstack .wcard{padding:16px 10px 12px}    /* no sideways peek on phones: keeps the page from scrolling sideways */
+}
+@media (prefers-reduced-motion:reduce){
+  .pstack.opening .wcard,.pstack.opening .pcard,.pstack.closing .wcard,.pstack.closing .pcard{animation:none}
+  .wc-body .wf *{animation:none!important}
+}
 
 /* ---------- approach ---------- */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s;padding:0;list-style:none;margin:0}
@@ -198,9 +242,68 @@ h2::after{content:"";display:block;width:44px;height:4px;border-radius:4px;backg
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .chips li{font-size:14px;color:var(--text);padding:5px 12px;border-radius:99px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
 
+/* ---------- certifications: badge wall ---------- */
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;list-style:none;margin:0;padding:0}
+.badges>li{flex:0 0 calc((100% - 48px)/4);min-width:0}
+.badge{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;height:100%;
+  padding:28px 14px 24px;border-radius:var(--radius);color:var(--text);text-decoration:none}
+.badges>li.tilt:hover .badge{box-shadow:0 22px 50px rgba(29,53,87,.20),inset 0 1px 0 rgba(255,255,255,.95)}
+.medal{display:block;margin-bottom:10px}
+.bface{display:flex;align-items:center;justify-content:center;width:124px;height:124px;border-radius:50%;
+  box-shadow:0 12px 26px rgba(29,53,87,.18)}
+/* issuer logo on a glass medallion with a brand-coloured ring */
+.bface.logo{position:relative;color:var(--brand,var(--accent));
+  background:linear-gradient(145deg,#fff,rgba(255,255,255,.62));
+  border:4px solid currentColor;
+  box-shadow:0 12px 26px rgba(29,53,87,.18),inset 0 2px 0 #fff,inset 0 -10px 18px rgba(29,53,87,.06)}
+.bface.logo::after{content:"";position:absolute;inset:7px;border-radius:50%;border:1.5px dashed currentColor;opacity:.38}
+.bface.logo img{width:54px;height:54px;object-fit:contain}
+/* official badge picture */
+.bface.pic{object-fit:cover;border:4px solid #fff}
+.bt{font-size:16px;line-height:1.35}
+.bi{color:var(--muted);font-size:14px;line-height:1.4}
+.bv{margin-top:6px;font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;color:var(--accent)}
+a.badge:hover .bv{text-decoration:underline}
+@media (max-width:860px){.badges>li{flex-basis:calc((100% - 16px)/2)}}
+@media (max-width:560px){.badges>li{flex-basis:100%}}
+
 /* ---------- testimonials ---------- */
-.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+/* carousel: three cards in view, the rest scroll sideways (snap to a card); arrows appear when needed */
+.qwrap{position:relative}
+.quotes{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 32px)/3);gap:16px;
+  overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 14px;scrollbar-width:none;overscroll-behavior-x:contain;
+  /* room around the cards so hover lift and shadows are not clipped by the scroller */
+  padding:16px 14px 48px;margin:-16px -14px -48px}
+.quotes::-webkit-scrollbar{display:none}
+.quotes>*{scroll-snap-align:start;min-width:0}
+.quotes[hidden],.quotes [hidden]{display:none}
+.quotes:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:var(--radius)}
 blockquote{margin:0;border-radius:var(--radius);padding:26px}
+/* softer shadows inside the scroller so its edges never show as a clipped box */
+.quotes blockquote{box-shadow:0 8px 24px rgba(29,53,87,.12),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35)}
+.quotes blockquote.tilt:hover{box-shadow:0 12px 28px rgba(29,53,87,.16),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35)}
+/* pin mark: top-right corner of pinned cards */
+.pin{position:absolute;top:9px;right:10px;display:inline-flex;color:var(--red);transform:rotate(32deg);
+  filter:drop-shadow(0 1px 1px rgba(230,57,70,.25))}
+.pin svg{width:17px;height:17px}
+.qnav{position:absolute;top:50%;z-index:5;width:44px;height:44px;margin-top:-22px;border-radius:50%;padding:0;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--accent);
+  background:var(--glass-fill);border:1px solid var(--glass-edge);box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  transition:background .2s,opacity .2s,transform .2s}
+.qnav:hover:not(:disabled){background:linear-gradient(135deg,rgba(96,196,212,.50),rgba(168,218,220,.30))}
+.qnav:disabled{opacity:.35;cursor:default}
+.qnav[hidden]{display:none}
+.qnav.prev{left:-62px}.qnav.next{right:-62px}   /* wide screens: arrows sit in the empty margins beside the cards */
+.qmore{display:flex;justify-content:flex-end;margin-top:34px}
+.qmore .btn{font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+/* narrower windows have no spare margin: arrows and Show all share one row under the cards */
+@media (max-width:1239px){
+  .qwrap{display:grid;grid-template-columns:44px 44px 1fr;column-gap:8px;row-gap:14px}
+  .quotes{grid-column:1/-1}
+  .qnav{position:static;margin:0}
+  .qmore{grid-column:3;grid-row:2;margin-top:0}
+}
 blockquote p{margin:0 0 14px}
 blockquote footer{color:var(--muted);font-size:14px;border:0;background:none;position:static}
 blockquote footer strong{display:block;color:var(--text);font-weight:700;font-size:15px}
@@ -240,24 +343,71 @@ footer.site .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:w
 footer.site a{color:var(--muted);margin-left:18px}
 footer.site a:hover{color:var(--accent)}
 
-/* ---------- scroll reveal ---------- */
-.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+/* ---------- motion & finish ---------- */
+/* scroll reveal; grid children get a staggered --d delay from the script */
+.rv{opacity:0;transform:translateY(22px) scale(.985);
+  transition:opacity .7s ease var(--d,0s),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
 .rv.in{opacity:1;transform:none}
+
+/* hero entrance */
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero-in{animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*110ms + 80ms)}
+
+/* cards: lift, tilt and a light that follows the pointer (script adds .tilt on mouse devices) */
+.tilt,.rv.in.tilt{transform:perspective(900px) translateY(var(--lift,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.tilt{transition:transform .2s ease-out,box-shadow .3s ease}
+.rv.in.tilt{transition:transform .2s ease-out,opacity .7s ease,box-shadow .3s ease}
+.tilt:hover{box-shadow:0 22px 50px rgba(29,53,87,.20),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35)}
+
+/* hero depth: the code panel and the two orbs drift at different speeds with pointer and scroll */
+.hero-visual{--dx:0;--dy:0;--sy:0}
+.hero-visual .code{transform:translate3d(calc(var(--dx)*-7px),calc(var(--dy)*-5px + var(--sy)*-16px),0)}
+.orb-a{transform:translate3d(calc(var(--dx)*20px),calc(var(--dy)*16px + var(--sy)*-46px),0)}
+.orb-b{transform:translate3d(calc(var(--dx)*-26px),calc(var(--dy)*-18px + var(--sy)*30px),0)}
+
+/* aurora: a few blobs drift slowly; fine film grain on top of everything in the backdrop */
+@keyframes drift-a{to{transform:translate3d(46px,34px,0)}}
+@keyframes drift-b{to{transform:translate3d(-40px,28px,0)}}
+.b1{animation:drift-a 24s ease-in-out infinite alternate}
+.b2{animation:drift-b 28s ease-in-out infinite alternate}
+.b3{animation:drift-b 22s ease-in-out infinite alternate}
+.b4{animation:drift-a 30s ease-in-out infinite alternate}
+.aurora::after{content:"";position:absolute;inset:0;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .21 0 0 0 0 .34 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* reading progress: thin gradient line at the very top */
+.progress{position:fixed;left:0;top:0;right:0;height:3px;z-index:60;pointer-events:none;
+  transform:scaleX(0);transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--frost),var(--steel) 60%,var(--red))}
+
+/* type finish */
+h1,h2{text-wrap:balance}
+h1{font-weight:800}
+p,li{text-wrap:pretty}
+h1 em{background-size:220% 100%;animation:sheen 9s ease-in-out infinite alternate}
+@keyframes sheen{to{background-position:100% 0}}
+h2::after{width:52px;background:linear-gradient(90deg,var(--red),#f08a92)}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .rv{opacity:1;transform:none;transition:none}
+  .hero-in,.b1,.b2,.b3,.b4,h1 em{animation:none}
+  .hero-visual .code,.orb{transform:none}
   .btn{transition:none}
+  .progress{display:none}
 }
 
 .hero-grid>*,.project>*{min-width:0}   /* let wide code lines scroll inside their panel instead of widening the page */
 @media (max-width:860px){
   .hero-grid,.project{grid-template-columns:1fr;gap:28px}
   .project:nth-child(even) .visual{order:0}
-  .project>div:not(.code){padding:24px}
+  .pcard,.wcard{padding:24px}
   .steps{grid-template-columns:1fr 1fr}
-  .skills,.quotes{grid-template-columns:1fr}
+  .skills{grid-template-columns:1fr}
+  .quotes{grid-auto-columns:88%}
   .hero{padding:48px 0 56px}
   .orb{display:none}
+  .b2,.b3,.b4{animation:none}
   header{left:6px}
   body{padding-left:64px}
 }

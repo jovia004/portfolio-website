@@ -7,6 +7,15 @@
     {s|text} (string), {c|text} (comment) or {a|text} (highlight).
   - To add or remove a project, job, skill group or testimonial, copy or delete
     one whole { ... } block inside its list.
+  - Recommendations: pinned: true shows a recommendation (with a pin icon) by default.
+    Recommendations without it appear only after "Show all". With more than 3 cards
+    in view, left/right arrows appear.
+  - Recommendations: summary is the short text shown on the card (in quotes); quote keeps
+    the original LinkedIn text.
+  - Projects: workflow: "assets/workflows/<name>.svg" adds the diagram card stacked behind
+    the project card (click the card or "View workflow" to bring it forward). The diagrams
+    are drawn by scripts/make-workflows.py.
+  - To hide a single project link (e.g. Repository), add  hidden: true  inside that link.
   - To hide a project without deleting it, add  hidden: true,  at the top of its
     block. Set it to false, or remove the line, to show it again.
 */
@@ -27,8 +36,8 @@ window.SITE = {
     linkedin: "https://www.linkedin.com/in/johnvianny4",
     github: "https://github.com/jovia004",
     location: "Chennai, Tamil Nadu, India",
-    // Direct file link: the Resume button downloads this PDF instead of opening GitHub.
-    resume: "https://raw.githubusercontent.com/jovia004/resume/main/master/John_Vianny_Resume.pdf"
+    // The Resume button downloads this file from the site itself (replace the PDF in resume/ to update it).
+    resume: "resume/John_Vianny_Resume.pdf"
   },
 
   // icon names: person, projects, approach, experience, skills, thumbsup, send (also: home, reviews, contact, star)
@@ -37,6 +46,7 @@ window.SITE = {
     { label: "Experience",      href: "#experience",   icon: "experience" },
     { label: "AI in QA",        href: "#approach",     icon: "approach" },
     { label: "Projects",        href: "#projects",     icon: "projects" },
+    { label: "Certifications",  href: "#certifications", icon: "badge" },
     { label: "Skills",          href: "#skills",       icon: "skills" },
     { label: "Recommendations", href: "#testimonials", icon: "thumbsup" },
     { label: "Contact",         href: "#contact",      icon: "send" }
@@ -74,6 +84,7 @@ window.SITE = {
           "Cut test-design time by 50%",
           "AC coverage shown per plan; exports to a test-management CSV"
         ],
+        workflow: "assets/workflows/ai-test-case-assistant.svg",
         links: [
           { pending: "Case study and clean public repo: [coming soon]" }
         ],
@@ -86,6 +97,27 @@ window.SITE = {
         ]
       },
       {
+        tag: "AI agents · QA pipeline",
+        title: "Jarvis: AI assistant for ticket testing",
+        text: "A Python assistant on the Claude Agent SDK that takes a ticket through a fixed pipeline: read the ticket and the code of its merge requests, write and review test cases, automate API specs in a separate Playwright project, run them and draft the result comment. Code computes the facts, agents judge, code validates.",
+        bullets: [
+          "Every claim about the code must quote text that code can find again, or it is dropped",
+          "Nothing is posted to the tracker or Slack without my approval"
+        ],
+        workflow: "assets/workflows/jarvis-qa-assistant.svg",
+        links: [
+          { label: "Repository", href: "https://github.com/jovia004/jarvis-by-john", hidden: true }
+        ],
+        code: [
+          "{c|# ticket -> reviewed, automated, proven}",
+          "facts = scan(ticket.merge_requests)",
+          "cases = {k|await} agent.write_tests(facts)",
+          "{k|await} agent.review(cases)",
+          "run_playwright(specs, env={s|\"test\"})",
+          "draft_comment(results)  {c|# I approve}"
+        ]
+      },
+      {
         tag: "Data · Migration",
         title: "Cross-database data validation",
         text: "I automated record-by-record comparison between two databases during a service migration, sampling recent data daily and producing HTML and PDF diff reports so mismatches were caught early.",
@@ -93,8 +125,9 @@ window.SITE = {
           "Replaced manual spot-checks with a repeatable daily run",
           "Configurable column mapping and skip rules"
         ],
+        workflow: "assets/workflows/cross-db-data-validation.svg",
         links: [
-          { label: "Repository", href: "https://github.com/jovia004/cross-db-data-validation" }
+          { label: "Repository", href: "https://github.com/jovia004/cross-db-data-validation", hidden: true }
         ],
         code: [
           "{c|# primary vs. shadow store}",
@@ -112,8 +145,9 @@ window.SITE = {
           "32 tests covering happy paths and error states",
           "Known-defect tests assert correct behaviour and go red if a bug is ever fixed"
         ],
+        workflow: "assets/workflows/playwright-ui-suite.svg",
         links: [
-          { label: "Repository", href: "https://github.com/jovia004/playwright-ui-suite" }
+          { label: "Repository", href: "https://github.com/jovia004/playwright-ui-suite", hidden: true }
         ],
         code: [
           "{c|// log in once, seed the cart, test checkout}",
@@ -133,8 +167,9 @@ window.SITE = {
           "39 tests in 9 files; a smoke subset runs on every pull request",
           "Root-caused a flaky test to a shared cookie jar, then made the CI summary report flakes instead of hiding them"
         ],
+        workflow: "assets/workflows/playwright-api-suite.svg",
         links: [
-          { label: "Repository", href: "https://github.com/jovia004/playwright-api-suite" }
+          { label: "Repository", href: "https://github.com/jovia004/playwright-api-suite", hidden: true }
         ],
         code: [
           "{c|// every body is checked against a schema}",
@@ -152,8 +187,9 @@ window.SITE = {
           "Catches both under-refusal and over-refusal",
           "Runs offline on recorded demo responses, or live against the model API"
         ],
+        workflow: "assets/workflows/llm-eval-harness.svg",
         links: [
-          { label: "Repository", href: "https://github.com/jovia004/llm-eval-harness" }
+          { label: "Repository", href: "https://github.com/jovia004/llm-eval-harness", hidden: true }
         ],
         code: [
           "cases: {a|40}",
@@ -209,6 +245,27 @@ window.SITE = {
     ]
   },
 
+  // Badge wall. Each item shows a badge: use "image" for the official badge picture, otherwise
+  // "logo" (the issuer's logo, in assets/logos/). "href" (optional) links to the verification page.
+  certifications: {
+    title: "Certifications",
+    sub: "Courses and certificates I have completed.",
+    items: [
+      { title: "Claude 101", issuer: "Anthropic", image: "assets/badges/claude-101.webp",
+        issued: "Dec 2026", href: "https://academy.claude.com/verify/6ab4ff0234d9c812ab5fb970bc0410a4" },
+      { title: "Claude Code 101", issuer: "Anthropic", image: "assets/badges/claude-code-101.webp",
+        issued: "Dec 2026", href: "https://academy.claude.com/verify/cd4e4cef0740d797f1c5f720d748b285" },
+      { title: "Claude Code in Action", issuer: "Anthropic", image: "assets/badges/claude-code-in-action.webp",
+        issued: "Dec 2026", href: "https://academy.claude.com/verify/1fcb6379052a16acb2104fbbf7aed330" },
+      { title: "AI Fluency: Framework and Foundations", issuer: "Anthropic", image: "assets/badges/ai-fluency-framework-foundations.webp",
+        issued: "Dec 2026", href: "https://academy.claude.com/verify/260be1fb2f580a57d8c3dd865ae6830e" },
+      { title: "AI Foundations", issuer: "OpenAI Academy", image: "assets/badges/openai-ai-foundations.webp" },
+      { title: "Atlassian Agile Project Management Professional Certificate", issuer: "Atlassian", logo: "assets/logos/atlassian.svg", color: "#0052CC" },
+      { title: "Software Testing Foundations: Integrating AI into the Quality Process", issuer: "LinkedIn Learning", logo: "assets/logos/linkedin.svg", color: "#0A66C2" },
+      { title: "Programming in Java", issuer: "Oracle", logo: "assets/logos/oracle.svg", color: "#C74634" }
+    ]
+  },
+
   skills: {
     title: "Skills",
     sub: "Automation and leadership first.",
@@ -224,22 +281,35 @@ window.SITE = {
 
   testimonials: {
     title: "What colleagues say",
-    sub: "Recommendations from my LinkedIn profile, shared with permission.",
+    sub: "Recommendations from my LinkedIn profile",
     items: [
       {
         quote: "John's dedication and proactive approach make him a valuable team member. He consistently goes above and beyond to deliver high-quality results.",
+        pinned: true,
+        summary: "John is a dedicated and proactive member of any team he joins. He doesn't wait to be asked; he takes the initiative and owns the work in front of him. He consistently goes above and beyond what the task demands. The result is high-quality work, delivered every time.",
         name: "Santhoshkumar K",
         jobTitle: "Senior Solution Architect, KaarTech"
       },
       {
         quote: "I've had the pleasure of working alongside John for last 2 years and I can confidently say that he is an exceptional QA Engineer with a deep understanding of testing methodologies and also consistently delivers high quality result.",
+        pinned: true,
+        summary: "Having worked alongside John for two years, I can say he is an exceptional QA engineer. He has a deep understanding of testing methodologies and applies it in his everyday work. His results are consistently high quality, release after release. He is someone a team can rely on.",
         name: "Pravinraj A",
-        jobTitle: "Project Development Manager, Vaken Technologies"
+        jobTitle: "Project Development Manager, Vaken"
       },
       {
         quote: "John has a deep understanding of QA processes, and his commitment to excellence always stood out. His analytical skills and technical expertise in testing allowed him to quickly take on key responsibilities within the team.",
+        pinned: true,
+        summary: "John has a deep understanding of QA processes and a commitment to excellence that always stands out. He pairs sharp analytical skills with strong technical expertise in testing. That combination let him take on key responsibilities within the team quickly. He grows into responsibility fast.",
         name: "DakshnaPrasanth N",
-        jobTitle: "QA Lead, Vaken Technologies"
+        jobTitle: "QA Lead, Vaken"
+      },
+      {
+        // not pinned: shown after "Show all". Add  pinned: true,  to show it by default.
+        quote: "I am writing to wholeheartedly recommend John Vianny for the position of Senior QA Engineer. I had the pleasure of working closely with John Vianny as a Senior QA Engineer. John Vianny consistently demonstrated exceptional skills in Testing. Their bug finding and completion of the task on time made them a valuable asset to our team. I am confident that John Vianny will be a valuable asset to testing team.",
+        summary: "John is an exceptionally skilled tester and a valuable asset to any QA team. He is sharp at finding bugs and completes his tasks on time, every time. Having worked closely with him, I wholeheartedly recommend him for a Senior QA Engineer role. I'm confident he will strengthen any testing team he joins.",
+        name: "Selvakumar Ramasamy",
+        jobTitle: "Technical Project Manager, Vaken"
       }
     ]
   },

@@ -100,12 +100,18 @@
     projects: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
     approach: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
     experience: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>',
+    badge: '<circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/>',
+    pin: '<path d="M12 16v6"/><path d="M9 3h6l-1 6 3.5 3.5V15h-11v-2.5L10 9z"/>',
+    prev: '<path d="M15 5l-7 7 7 7"/>',
+    next: '<path d="M9 5l7 7-7 7"/>',
     skills: '<path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/><path d="M14 4l-4 16"/>',
     reviews: '<path d="M4 5h16v11H9l-5 4z"/>',
     contact: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
     mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
     linkedin: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v6"/><path d="M8 7.5v.01"/><path d="M12 16v-6"/><path d="M12 12.5c0-1.5 1-2.5 2.5-2.5S17 11 17 12.5V16"/>',
     copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',
+    flow: '<rect x="3" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="16" width="7" height="5" rx="1.5"/><path d="M6.5 8v4.5a2 2 0 0 0 2 2H14"/><path d="M12 12.5l2 2-2 2"/>',
+    close: '<path d="M6 6l12 12"/><path d="M18 6L6 18"/>',
     download: '<path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/>'
   };
   function icon(name) {
@@ -119,21 +125,10 @@
   });
   nav.appendChild(ul);
 
-  /* Resume: download the PDF straight from its file URL (no GitHub page in between) */
+  /* Resume: the PDF is served from this site, so the download attribute saves it directly */
   var resumeName = decodeURIComponent(P.resume.split('/').pop().split('?')[0]) || 'resume.pdf';
   var resumeLink = el('a', { class: 'btn primary sm nav-resume', href: P.resume, download: resumeName,
     'aria-label': 'Download resume (PDF)' }, icon('download'), el('span', { class: 'lbl' }, 'Resume'));
-  resumeLink.addEventListener('click', function (e) {
-    if (!window.fetch || !window.URL) return;            /* fall back to the plain link */
-    e.preventDefault();
-    fetch(P.resume).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); })
-      .then(function (blob) {
-        var u = URL.createObjectURL(blob), a = document.createElement('a');
-        a.href = u; a.download = resumeName; document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(function () { URL.revokeObjectURL(u); }, 2000);
-      })
-      .catch(function () { window.location.href = P.resume; });   /* the file URL still downloads */
-  });
   nav.appendChild(resumeLink);
 
   var main = document.getElementById('main');
@@ -143,19 +138,19 @@
   main.appendChild(el('div', { class: 'hero', id: 'top' },
     el('div', { class: 'wrap hero-grid' },
       el('div', null,
-        el('p', { class: 'eyebrow' }, H.eyebrow),
-        el('h1', null, H.titleStart, el('em', null, H.titleHighlight)),
-        el('p', { class: 'lead' }, H.lead),
-        el('div', { class: 'cta' },
+        el('p', { class: 'eyebrow hero-in', style: '--i:0' }, H.eyebrow),
+        el('h1', { class: 'hero-in', style: '--i:1' }, H.titleStart, el('em', null, H.titleHighlight)),
+        el('p', { class: 'lead hero-in', style: '--i:2' }, H.lead),
+        el('div', { class: 'cta hero-in', style: '--i:3' },
           el('a', { class: 'btn primary', href: H.primaryButton.href }, H.primaryButton.label),
           el('a', { class: 'btn ghost', href: H.secondaryButton.href }, H.secondaryButton.label))),
-      el('div', { class: 'hero-visual' },
+      el('div', { class: 'hero-visual hero-in', style: '--i:2' },
         code(H.code),
         el('span', { class: 'orb orb-a', 'aria-hidden': 'true', 'data-glass': 'circle' }),
         el('span', { class: 'orb orb-b', 'aria-hidden': 'true', 'data-glass': 'circle' })))));
 
   /* experience */
-  var tl = el('ol', { class: 'tl rv' });
+  var tl = el('ol', { class: 'tl stagger' });
   S.experience.jobs.forEach(function (j) {
     tl.appendChild(el('li', null,
       el('h3', null, j.role + ' · ' + j.company),
@@ -165,9 +160,63 @@
   main.appendChild(section('experience', 'alt', [heading(S.experience.title, S.experience.sub), tl]));
 
   /* approach */
-  var steps = el('ol', { class: 'steps rv' });
+  var steps = el('ol', { class: 'steps stagger' });
   S.approach.steps.forEach(function (s) { steps.appendChild(el('li', null, el('h3', null, s.title), el('p', null, s.text))); });
   main.appendChild(section('approach', '', [heading(S.approach.title, S.approach.sub), steps]));
+
+  /* project workflow: a diagram card stacked behind the project card; click to bring it forward, click again to hide */
+  var wfCount = 0;
+  function workflowStack(p, card, links) {
+    var id = 'wf-' + (++wfCount);
+    var openB = el('button', { type: 'button', class: 'wf-open', 'aria-expanded': 'false', 'aria-controls': id }, icon('flow'), 'View workflow');
+    var closeB = el('button', { type: 'button', class: 'wf-close', 'aria-label': 'Hide workflow' }, icon('close'));
+    var body = el('div', { class: 'wc-body' });
+    var wcard = el('div', { class: 'wcard', id: id, role: 'region', 'aria-label': p.title + ': workflow' },
+      el('div', { class: 'wc-head' }, el('span', { class: 'tag' }, 'Workflow'), el('span', { class: 'wc-hint' }, 'Click to hide'), closeB),
+      body);
+    var stack = el('div', { class: 'pstack' }, wcard, card);
+    links.appendChild(openB);
+    wcard.inert = true;
+    card.setAttribute('title', 'Click to see the workflow');
+    var loaded = false, busy;
+
+    function load() {
+      if (loaded) return;
+      loaded = true;
+      /* phones get the taller layout with bigger text (<name>-narrow.svg), falling back to the wide one */
+      var narrow = stack.clientWidth < 420 ? p.workflow.replace(/\.svg$/, '-narrow.svg') : null;
+      function get(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }); }
+      (narrow ? get(narrow).catch(function () { return get(p.workflow); }) : get(p.workflow))
+        .then(function (svg) {
+          body.innerHTML = svg;
+          var g = body.querySelector('svg');
+          if (g && window.matchMedia('(prefers-reduced-motion: reduce)').matches && g.pauseAnimations) g.pauseAnimations();
+        })
+        .catch(function () { loaded = false; body.textContent = 'The workflow diagram could not be loaded.'; });
+    }
+    function set(open, keyboard) {
+      if (open === stack.classList.contains('open')) return;
+      if (open) load();
+      clearTimeout(busy);
+      stack.classList.remove('opening', 'closing');
+      void stack.offsetWidth;                                /* restart the shuffle animation */
+      stack.classList.toggle('open', open);
+      stack.classList.add(open ? 'opening' : 'closing');
+      busy = setTimeout(function () { stack.classList.remove('opening', 'closing'); }, 650);
+      wcard.inert = !open; card.inert = open;
+      openB.setAttribute('aria-expanded', String(open));
+      if (keyboard) (open ? closeB : openB).focus({ preventScroll: true });   /* keep keyboard users in place */
+    }
+    card.addEventListener('click', function (e) {
+      if (e.target.closest('a, button') && !e.target.closest('.wf-open')) return;   /* links keep working */
+      if (String(window.getSelection && window.getSelection())) return;            /* selecting text */
+      set(true, e.detail === 0);
+    });
+    wcard.addEventListener('click', function (e) { set(false, e.detail === 0); });
+    wcard.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false, true); });
+    openB.addEventListener('mouseenter', load, { once: true });
+    return stack;
+  }
 
   /* projects */
   main.appendChild(section('projects', 'alt', [
@@ -175,22 +224,44 @@
     S.projects.items.filter(function (p) { return !p.hidden; }).map(function (p) {
       var links = el('p', { class: 'links' });
       p.links.forEach(function (l) {
+        if (l.hidden) return;                       /* hidden: true keeps a link in content.js without showing it */
         links.appendChild(l.pending ? el('span', { class: 'pending' }, l.pending)
                                     : el('a', { href: l.href }, l.label));
       });
-      return el('article', { class: 'project rv' },
-        code(p.code, 'visual'),
-        el('div', null,
-          el('span', { class: 'tag' }, p.tag),
-          el('h3', null, p.title),
-          el('p', null, p.text),
-          p.bullets.length ? el('ul', null, p.bullets.map(function (b) { return el('li', null, b); })) : null,
-          links));
+      var card = el('div', { class: 'pcard' },
+        el('span', { class: 'tag' }, p.tag),
+        el('h3', null, p.title),
+        el('p', null, p.text),
+        p.bullets.length ? el('ul', null, p.bullets.map(function (b) { return el('li', null, b); })) : null,
+        links);
+      return el('article', { class: 'project rv' }, code(p.code, 'visual'), p.workflow ? workflowStack(p, card, links) : card);
     })
   ]));
 
+  /* certifications: a wall of badges (official badge picture, or the issuer's logo on a glass medallion) */
+  var C = S.certifications;
+  if (C && C.items.length) {
+    var wall = el('ul', { class: 'badges stagger' });
+    C.items.forEach(function (c) {
+      var face = c.image
+        ? el('img', { class: 'bface pic', src: c.image, alt: '', width: '480', height: '480', loading: 'lazy' })
+        : el('span', { class: 'bface logo', style: c.color ? '--brand:' + c.color : '' },
+            el('img', { src: c.logo, alt: '', width: '64', height: '64', loading: 'lazy' }));
+      var body = [el('span', { class: 'medal' }, face),
+                  el('strong', { class: 'bt' }, c.title),
+                  el('span', { class: 'bi' }, c.issuer)];
+      if (c.issued) body.push(el('span', { class: 'bi when' }, 'Issued ' + c.issued));
+      if (c.href) body.push(el('span', { class: 'bv' }, 'Verify badge ↗'));
+      var card = c.href
+        ? el('a', { class: 'badge', href: c.href, target: '_blank', rel: 'noopener', 'aria-label': c.title + ', ' + c.issuer + ' (opens verification page)' }, body)
+        : el('div', { class: 'badge' }, body);
+      wall.appendChild(el('li', null, card));
+    });
+    main.appendChild(section('certifications', 'alt', [heading(C.title, C.sub), wall]));
+  }
+
   /* skills */
-  var sk = el('div', { class: 'skills rv' });
+  var sk = el('div', { class: 'skills stagger' });
   S.skills.groups.forEach(function (g) {
     var chips = el('ul', { class: 'chips' });
     g.items.forEach(function (i) { chips.appendChild(el('li', null, i)); });
@@ -198,12 +269,65 @@
   });
   main.appendChild(section('skills', '', [heading(S.skills.title, S.skills.sub), sk]));
 
-  /* testimonials */
-  var qs = el('div', { class: 'quotes rv' });
-  S.testimonials.items.forEach(function (t) {
-    qs.appendChild(el('blockquote', null, el('p', null, t.quote), el('footer', null, el('strong', null, t.name), el('span', { class: 'role' }, t.jobTitle))));
+  /* testimonials: pinned ones by default, "Show all" reveals the rest; arrows when more than fit */
+  var T = S.testimonials.items;
+  var pinnedN = T.filter(function (t) { return t.pinned; }).length;
+  var canToggle = pinnedN > 0 && pinnedN < T.length;       /* with no pins at all, everything shows */
+  var showAll = !canToggle;
+  var qs = el('div', { class: 'quotes stagger', tabindex: '0', role: 'region', 'aria-label': 'Recommendations' });
+  T.forEach(function (t) {
+    var q = el('blockquote', t.pinned ? { class: 'is-pinned' } : null,
+      t.pinned ? el('span', { class: 'pin', role: 'img', 'aria-label': 'Pinned recommendation', title: 'Pinned' }, icon('pin')) : null,
+      el('p', null, '“' + (t.summary || t.quote) + '”'),   /* the approved summary; the original quote stays in content.js */
+      el('footer', null, el('strong', null, t.name), el('span', { class: 'role' }, t.jobTitle)));
+    if (!t.pinned && !showAll) q.hidden = true;
+    qs.appendChild(q);
   });
-  main.appendChild(section('testimonials', 'alt', [heading(S.testimonials.title, S.testimonials.sub, 't-h'), qs], { 'aria-labelledby': 't-h' }));
+  var prevB = el('button', { type: 'button', class: 'qnav prev', 'aria-label': 'Previous recommendations' }, icon('prev'));
+  var nextB = el('button', { type: 'button', class: 'qnav next', 'aria-label': 'Next recommendations' }, icon('next'));
+  var qwrap = el('div', { class: 'qwrap' }, qs, prevB, nextB);
+  var qParts = [heading(S.testimonials.title, S.testimonials.sub, 't-h'), qwrap];
+  var allB = null;
+  if (canToggle) {
+    allB = el('button', { type: 'button', class: 'btn ghost sm', 'aria-expanded': 'false' }, 'Show all');
+    qwrap.appendChild(el('div', { class: 'qmore' }, allB));
+  }
+  main.appendChild(section('testimonials', 'alt', qParts, { 'aria-labelledby': 't-h' }));
+
+  function qStep() {                                       /* one card plus the gap */
+    var cards = [].filter.call(qs.children, function (c) { return !c.hidden; });
+    return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : qs.clientWidth;
+  }
+  function qUpdate() {
+    var max = qs.scrollWidth - qs.clientWidth;
+    var overflow = max > 2;
+    prevB.hidden = nextB.hidden = !overflow;
+    prevB.disabled = qs.scrollLeft <= 2;
+    nextB.disabled = qs.scrollLeft >= max - 2;
+  }
+  var snapTimer;
+  function qGo(dir) {
+    var st = qStep(), max = qs.scrollWidth - qs.clientWidth;
+    var target = Math.max(0, Math.min(max, (Math.round(qs.scrollLeft / st) + dir) * st));
+    /* snapping is paused while the arrow animation runs (smooth scroll and mandatory snap fight each other) */
+    qs.style.scrollSnapType = 'none';
+    clearTimeout(snapTimer);
+    snapTimer = setTimeout(function () { qs.style.scrollSnapType = ''; }, 700);
+    qs.scrollTo({ left: target, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  prevB.addEventListener('click', function () { qGo(-1); });
+  nextB.addEventListener('click', function () { qGo(1); });
+  qs.addEventListener('scroll', qUpdate, { passive: true });
+  window.addEventListener('resize', qUpdate);
+  if (allB) allB.addEventListener('click', function () {
+    showAll = !showAll;
+    [].forEach.call(qs.children, function (c, i) { c.hidden = !showAll && !T[i].pinned; });
+    allB.textContent = showAll ? 'Show pinned only' : 'Show all';
+    allB.setAttribute('aria-expanded', String(showAll));
+    qs.scrollLeft = 0;
+    qUpdate();
+  });
+  setTimeout(qUpdate, 0);
 
   /* contact rows: icon + label on the left, value on the right (email also has a Copy button) */
   function contactRow(ic, label, href, text, copy) {
@@ -244,6 +368,8 @@
   toTop.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>';
   toTop.addEventListener('click', function () { window.scrollTo({ top: 0 }); toTop.blur(); });
   document.body.appendChild(toTop);
+  var progress = el('div', { class: 'progress', 'aria-hidden': 'true' });
+  document.body.appendChild(progress);
 
   /* scroll spy: highlight the nav item for the section currently in view */
   var links = [].slice.call(nav.querySelectorAll('ul a'));
@@ -256,6 +382,8 @@
     spy.forEach(function (x) { if (x.s.getBoundingClientRect().top <= line) cur = x; });
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = spy[spy.length - 1];
     toTop.classList.toggle('show', window.scrollY > 500);
+    var maxY = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = 'scaleX(' + (maxY > 0 ? Math.min(1, window.scrollY / maxY) : 0) + ')';
     spy.forEach(function (x) {
       var on = x === cur;
       x.a.classList.toggle('active', on);
@@ -274,15 +402,75 @@
   window.addEventListener('resize', updateSpy);
   updateSpy();
 
-  /* scroll reveal */
+  /* motion: skipped entirely for visitors who asked for reduced motion */
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var TILT = '.steps li, .skill, blockquote, .tl li, .badges > li, .project > .pcard, .project > .pstack';
+
+  /* scroll reveal: grid children appear one after another */
+  document.querySelectorAll('.stagger').forEach(function (c) {
+    [].forEach.call(c.children, function (k, i) { k.classList.add('rv'); k.style.setProperty('--d', (i * 90) + 'ms'); });
+  });
   var els = document.querySelectorAll('.rv');
+  function settle(n) {                                   /* after the reveal: drop the delay, allow tilt */
+    var d = parseInt(n.style.getPropertyValue('--d'), 10) || 0;
+    setTimeout(function () {
+      n.style.removeProperty('--d');
+      if (fine && !calm && n.matches(TILT)) n.classList.add('tilt');
+    }, d + 800);
+  }
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); settle(e.target); io.unobserve(e.target); } });
     }, { threshold: 0.12 });
     els.forEach(function (n) { io.observe(n); });
   } else {
     els.forEach(function (n) { n.classList.add('in'); });
+  }
+  if (fine && !calm) {
+    document.querySelectorAll('.project > .pcard, .project > .pstack').forEach(function (n) { n.classList.add('tilt'); });
+
+    /* cards: a light follows the pointer and the card tilts a few degrees toward it */
+    var cur = null, pending = null, queued = false;
+    function clear(n) { ['--mx', '--my', '--rx', '--ry', '--lift'].forEach(function (p) { n.style.removeProperty(p); }); }
+    document.addEventListener('pointermove', function (e) {
+      pending = e;
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () {
+        queued = false;
+        var t = pending.target.closest && pending.target.closest('.tilt');
+        if (cur && cur !== t) { clear(cur); cur = null; }
+        if (!t) return;
+        var r = t.getBoundingClientRect(), x = pending.clientX - r.left, y = pending.clientY - r.top;
+        t.style.setProperty('--mx', x + 'px'); t.style.setProperty('--my', y + 'px');
+        t.style.setProperty('--ry', ((x / r.width - .5) * 5).toFixed(2) + 'deg');
+        t.style.setProperty('--rx', ((.5 - y / r.height) * 5).toFixed(2) + 'deg');
+        t.style.setProperty('--lift', '-4px');
+        cur = t;
+      });
+    }, { passive: true });
+    document.addEventListener('pointerleave', function () { if (cur) { clear(cur); cur = null; } });
+  }
+
+  /* hero depth: code panel and orbs drift with the pointer and the scroll, eased each frame */
+  var hv = document.querySelector('.hero-visual');
+  if (hv && !calm) {
+    var tx = 0, ty = 0, sx = 0, sy = 0, tsy = 0, running = false;
+    function heroScroll() { tsy = Math.max(0, Math.min(1, window.scrollY / (window.innerHeight * 0.9))); }
+    function step() {
+      sx += (tx - sx) * .08; sy += (ty - sy) * .08; scy += (tsy - scy) * .12;
+      hv.style.setProperty('--dx', sx.toFixed(3)); hv.style.setProperty('--dy', sy.toFixed(3));
+      hv.style.setProperty('--sy', scy.toFixed(3));
+      if (Math.abs(tx - sx) + Math.abs(ty - sy) + Math.abs(tsy - scy) > .002) requestAnimationFrame(step); else running = false;
+    }
+    var scy = 0;
+    function kick() { if (!running) { running = true; requestAnimationFrame(step); } }
+    window.addEventListener('scroll', function () { heroScroll(); kick(); }, { passive: true });
+    if (fine) window.addEventListener('pointermove', function (e) {
+      if (window.scrollY > window.innerHeight) return;
+      tx = (e.clientX / window.innerWidth - .5) * 2; ty = (e.clientY / window.innerHeight - .5) * 2; kick();
+    }, { passive: true });
   }
 })();
 </script>
@@ -304,6 +492,15 @@
 
   var built = [], lastWidth = window.innerWidth;
 
+  /* The glass snapshots the whole page once. html2canvas shifts that picture by however far the
+     page is scrolled at that moment, so a snapshot taken mid-scroll (reload with a restored scroll
+     position, a resize, or scrolling during the first second) leaves the hero area empty and the
+     orbs render black. Always snapshot as if the page were at the top. */
+  var snap = window.html2canvas;
+  window.html2canvas = function (el, opts) {
+    return snap(el, Object.assign({}, opts, { scrollX: 0, scrollY: 0 }));
+  };
+
   function build() {
     document.querySelectorAll('[data-glass]').forEach(function (host) {
       if (host.offsetParent === null) return;            /* hidden (e.g. orbs on phones) */
@@ -323,7 +520,7 @@
   }
 
   /* wait until the page is fully laid out, then snapshot it once */
-  function start() { (window.requestIdleCallback || function (f) { setTimeout(f, 300); })(build, { timeout: 1500 }); }
+  function start() { setTimeout(function () { (window.requestIdleCallback || function (f) { f(); })(build, { timeout: 1500 }); }, 1400); }
   if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
 
   /* the snapshot is tied to the layout, so rebuild if the width changes */
