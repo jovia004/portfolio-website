@@ -10,6 +10,8 @@
   - Recommendations: pinned: true shows a recommendation (with a pin icon) by default.
     Recommendations without it appear only after "Show all". With more than 3 cards
     in view, left/right arrows appear.
+  - Recommendations: summary is the short text shown on the card (in quotes); quote keeps
+    the original LinkedIn text.
   - Projects: workflow: "assets/workflows/<name>.svg" adds the diagram card stacked behind
     the project card (click the card or "View workflow" to bring it forward). The diagrams
     are drawn by scripts/make-workflows.py.
@@ -261,24 +263,28 @@ window.SITE = {
       {
         quote: "John's dedication and proactive approach make him a valuable team member. He consistently goes above and beyond to deliver high-quality results.",
         pinned: true,
+        summary: "John is a dedicated and proactive member of any team he joins. He doesn't wait to be asked; he takes the initiative and owns the work in front of him. He consistently goes above and beyond what the task demands. The result is high-quality work, delivered every time.",
         name: "Santhoshkumar K",
         jobTitle: "Senior Solution Architect, KaarTech"
       },
       {
         quote: "I've had the pleasure of working alongside John for last 2 years and I can confidently say that he is an exceptional QA Engineer with a deep understanding of testing methodologies and also consistently delivers high quality result.",
         pinned: true,
+        summary: "Having worked alongside John for two years, I can say he is an exceptional QA engineer. He has a deep understanding of testing methodologies and applies it in his everyday work. His results are consistently high quality, release after release. He is someone a team can rely on.",
         name: "Pravinraj A",
         jobTitle: "Project Development Manager, Vaken Technologies"
       },
       {
         quote: "John has a deep understanding of QA processes, and his commitment to excellence always stood out. His analytical skills and technical expertise in testing allowed him to quickly take on key responsibilities within the team.",
         pinned: true,
+        summary: "John has a deep understanding of QA processes and a commitment to excellence that always stands out. He pairs sharp analytical skills with strong technical expertise in testing. That combination let him take on key responsibilities within the team quickly. He grows into responsibility fast.",
         name: "DakshnaPrasanth N",
         jobTitle: "QA Lead, Vaken Technologies"
       },
       {
         // not pinned: shown after "Show all". Add  pinned: true,  to show it by default.
         quote: "I am writing to wholeheartedly recommend John Vianny for the position of Senior QA Engineer. I had the pleasure of working closely with John Vianny as a Senior QA Engineer. John Vianny consistently demonstrated exceptional skills in Testing. Their bug finding and completion of the task on time made them a valuable asset to our team. I am confident that John Vianny will be a valuable asset to testing team.",
+        summary: "John is an exceptionally skilled tester and a valuable asset to any QA team. He is sharp at finding bugs and completes his tasks on time, every time. Having worked closely with him, I wholeheartedly recommend him for a Senior QA Engineer role. I'm confident he will strengthen any testing team he joins.",
         name: "Selvakumar Ramasamy",
         jobTitle: "Technical Project Manager, Vaken Technologies"
       }

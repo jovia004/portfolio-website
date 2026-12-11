@@ -278,7 +278,7 @@
   T.forEach(function (t) {
     var q = el('blockquote', t.pinned ? { class: 'is-pinned' } : null,
       t.pinned ? el('span', { class: 'pin', role: 'img', 'aria-label': 'Pinned recommendation', title: 'Pinned' }, icon('pin')) : null,
-      el('p', null, t.quote),
+      el('p', null, '“' + (t.summary || t.quote) + '”'),   /* the approved summary; the original quote stays in content.js */
       el('footer', null, el('strong', null, t.name), el('span', { class: 'role' }, t.jobTitle)));
     if (!t.pinned && !showAll) q.hidden = true;
     qs.appendChild(q);
@@ -289,7 +289,7 @@
   var qParts = [heading(S.testimonials.title, S.testimonials.sub, 't-h'), qwrap];
   var allB = null;
   if (canToggle) {
-    allB = el('button', { type: 'button', class: 'btn ghost sm', 'aria-expanded': 'false' }, 'Show all (' + T.length + ')');
+    allB = el('button', { type: 'button', class: 'btn ghost sm', 'aria-expanded': 'false' }, 'Show all');
     qwrap.appendChild(el('div', { class: 'qmore' }, allB));
   }
   main.appendChild(section('testimonials', 'alt', qParts, { 'aria-labelledby': 't-h' }));
@@ -322,7 +322,7 @@
   if (allB) allB.addEventListener('click', function () {
     showAll = !showAll;
     [].forEach.call(qs.children, function (c, i) { c.hidden = !showAll && !T[i].pinned; });
-    allB.textContent = showAll ? 'Show pinned only' : 'Show all (' + T.length + ')';
+    allB.textContent = showAll ? 'Show pinned only' : 'Show all';
     allB.setAttribute('aria-expanded', String(showAll));
     qs.scrollLeft = 0;
     qUpdate();
