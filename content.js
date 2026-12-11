@@ -34,8 +34,8 @@ window.SITE = {
     linkedin: "https://www.linkedin.com/in/johnvianny4",
     github: "https://github.com/jovia004",
     location: "Chennai, Tamil Nadu, India",
-    // Direct file link: the Resume button downloads this PDF instead of opening GitHub.
-    resume: "https://raw.githubusercontent.com/jovia004/resume/main/master/John_Vianny_Resume.pdf"
+    // The Resume button downloads this file from the site itself (replace the PDF in resume/ to update it).
+    resume: "resume/John_Vianny_Resume.pdf"
   },
 
   // icon names: person, projects, approach, experience, skills, thumbsup, send (also: home, reviews, contact, star)

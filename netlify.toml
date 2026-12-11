@@ -3,7 +3,7 @@
 # Build: writes the link-preview tags (Netlify provides the site address in the URL variable),
 # then copies only the files the site needs into dist/ so scripts, README and git files are not published.
 [build]
-  command = "node scripts/build-meta.js && rm -rf dist && mkdir dist && cp -R index.html content.js style.css og-image.png vendor assets dist/"
+  command = "node scripts/build-meta.js && rm -rf dist && mkdir dist && cp -R index.html content.js style.css og-image.png vendor assets resume dist/"
   publish = "dist"
 
 [build.environment]
