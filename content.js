@@ -98,7 +98,7 @@ window.SITE = {
       },
       {
         tag: "AI agents · QA pipeline",
-        title: "Jarvis: an AI assistant for ticket testing",
+        title: "Jarvis: AI assistant for ticket testing",
         text: "A Python assistant on the Claude Agent SDK that takes a ticket through a fixed pipeline: read the ticket and the code of its merge requests, write and review test cases, automate API specs in a separate Playwright project, run them and draft the result comment. Code computes the facts, agents judge, code validates.",
         bullets: [
           "Every claim about the code must quote text that code can find again, or it is dropped",
@@ -295,21 +295,21 @@ window.SITE = {
         pinned: true,
         summary: "Having worked alongside John for two years, I can say he is an exceptional QA engineer. He has a deep understanding of testing methodologies and applies it in his everyday work. His results are consistently high quality, release after release. He is someone a team can rely on.",
         name: "Pravinraj A",
-        jobTitle: "Project Development Manager, Vaken Technologies"
+        jobTitle: "Project Development Manager, Vaken"
       },
       {
         quote: "John has a deep understanding of QA processes, and his commitment to excellence always stood out. His analytical skills and technical expertise in testing allowed him to quickly take on key responsibilities within the team.",
         pinned: true,
         summary: "John has a deep understanding of QA processes and a commitment to excellence that always stands out. He pairs sharp analytical skills with strong technical expertise in testing. That combination let him take on key responsibilities within the team quickly. He grows into responsibility fast.",
         name: "DakshnaPrasanth N",
-        jobTitle: "QA Lead, Vaken Technologies"
+        jobTitle: "QA Lead, Vaken"
       },
       {
         // not pinned: shown after "Show all". Add  pinned: true,  to show it by default.
         quote: "I am writing to wholeheartedly recommend John Vianny for the position of Senior QA Engineer. I had the pleasure of working closely with John Vianny as a Senior QA Engineer. John Vianny consistently demonstrated exceptional skills in Testing. Their bug finding and completion of the task on time made them a valuable asset to our team. I am confident that John Vianny will be a valuable asset to testing team.",
         summary: "John is an exceptionally skilled tester and a valuable asset to any QA team. He is sharp at finding bugs and completes his tasks on time, every time. Having worked closely with him, I wholeheartedly recommend him for a Senior QA Engineer role. I'm confident he will strengthen any testing team he joins.",
         name: "Selvakumar Ramasamy",
-        jobTitle: "Technical Project Manager, Vaken Technologies"
+        jobTitle: "Technical Project Manager, Vaken"
       }
     ]
   },
