@@ -312,6 +312,13 @@ window.SITE = {
         summary: "John is an exceptionally skilled tester and a valuable asset to any QA team. He is sharp at finding bugs and completes his tasks on time, every time. Having worked closely with him, I wholeheartedly recommend him for a Senior QA Engineer role. I'm confident he will strengthen any testing team he joins.",
         name: "Selvakumar Ramasamy",
         jobTitle: "Technical Project Manager, Vaken"
+      },
+      {
+        quote: "John was a key part of our Loyalty team at Liven. He owned quality across our services and stepped up as Incident Commander during critical incidents, handling them with calm, clear coordination. He's a reliable, proactive QA and automation engineer, and any team would be lucky to have him.",
+        summary: "John was a key part of the Loyalty team at Liven, owning quality across our services. During critical incidents he stepped up as Incident Commander, coordinating the response calmly and clearly. He is a reliable, proactive QA and automation engineer. Any team would be lucky to have him.",
+        pinned: true,
+        name: "Harish Nikhil",
+        jobTitle: "Senior Product Manager, Liven"
       }
     ]
   },
