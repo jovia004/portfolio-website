@@ -377,7 +377,21 @@
       resumeRow())
   ]));
 
-  /* footer */
+  /* in-page links (menu, hero buttons, skip link) scroll to their section without adding #section to the address bar.
+     Shared links such as /#projects still land on the section; modified clicks (new tab etc.) behave as normal. */
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    var target = id && document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');   /* keyboard and screen-reader focus follows */
+    target.focus({ preventScroll: true });
+  });
+
   /* footer: copyright on the left, icon links on the right (label shows on hover) */
   function footLink(ic, label, href, ext) {
     var a = el('a', { class: 'ficon', href: href, 'aria-label': label }, icon(ic), el('span', { class: 'tip', 'aria-hidden': 'true' }, label));

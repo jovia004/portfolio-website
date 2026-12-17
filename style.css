@@ -27,6 +27,7 @@ body{margin:0;position:relative;color:var(--text);
   -webkit-font-smoothing:antialiased}
 a{color:var(--accent)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+[tabindex="-1"]:focus{outline:none}   /* sections focused by in-page links show no ring */
 .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
 .skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--accent-ink);padding:10px 14px;border-radius:10px;z-index:100}
 .skip:focus{left:8px}
