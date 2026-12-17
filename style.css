@@ -495,8 +495,13 @@ section.xp{padding-top:8px}
 }
 /* Copy / Download: icon-only square buttons; the word shows as a tooltip on hover or focus */
 .crow-copy{position:relative;flex:none;width:56px;min-width:56px;padding:0;justify-content:center}
-.crow-copy .tip{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translate(-50%,4px);white-space:nowrap;
+.crow-copy .tip{position:absolute;top:50%;left:calc(100% + 12px);transform:translate(-4px,-50%);white-space:nowrap;
   padding:6px 10px;border-radius:8px;background:var(--text);color:#fff;font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;
   letter-spacing:.04em;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
-.crow-copy .tip::after{content:"";position:absolute;top:100%;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:var(--text)}
-.crow-copy:hover .tip,.crow-copy:focus-visible .tip,.crow-copy.show-tip .tip{opacity:1;transform:translate(-50%,0)}
+.crow-copy .tip::after{content:"";position:absolute;right:100%;top:50%;margin-top:-5px;border:5px solid transparent;border-right-color:var(--text)}
+.crow-copy:hover .tip,.crow-copy:focus-visible .tip,.crow-copy.show-tip .tip{opacity:1;transform:translate(0,-50%)}
+/* phones: no room on the right, so the label sits to the left of the button */
+@media (max-width:560px){
+  .crow-copy .tip{left:auto;right:calc(100% + 12px);transform:translate(4px,-50%)}
+  .crow-copy .tip::after{right:auto;left:100%;border-right-color:transparent;border-left-color:var(--text)}
+}
