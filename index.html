@@ -118,6 +118,7 @@
     copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',
     flow: '<rect x="3" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="16" width="7" height="5" rx="1.5"/><path d="M6.5 8v4.5a2 2 0 0 0 2 2H14"/><path d="M12 12.5l2 2-2 2"/>',
     close: '<path d="M6 6l12 12"/><path d="M18 6L6 18"/>',
+    doc: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/>',
     download: '<path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/>',
     monitor: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/>',
     plug: '<circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.3 11l9.4-4"/><path d="M7.3 13l9.4 4"/>',
@@ -357,11 +358,21 @@
     return row;
   }
 
+  /* resume row: the row opens the PDF in a new tab, the side button downloads it */
+  function resumeRow() {
+    var view = el('a', { class: 'crow-link', href: P.resume, target: '_blank', rel: 'noopener', 'aria-label': 'View resume (PDF, opens in a new tab)' },
+      el('span', { class: 'crow-label' }, icon('doc'), 'Resume'), el('span', { class: 'crow-value' }, 'View PDF \u2197'));
+    var dl = el('a', { class: 'crow-copy', href: P.resume, download: resumeName, 'aria-label': 'Download resume (PDF)' },
+      icon('download'), el('span', null, 'Download'));
+    return el('div', { class: 'crow' }, view, dl);
+  }
+
   /* final call to action */
   main.appendChild(section('contact', 'final', [
     heading(S.contact.title, S.contact.sub),
     el('div', { class: 'contact rv' }, contactRow('mail', 'Email', 'mailto:' + P.email, P.email, true),
-      contactRow('linkedin', 'LinkedIn', P.linkedin, P.linkedin.replace(/^https?:\/\/(www\.)?/, '')))
+      contactRow('linkedin', 'LinkedIn', P.linkedin, P.linkedin.replace(/^https?:\/\/(www\.)?/, '')),
+      resumeRow())
   ]));
 
   /* footer */
