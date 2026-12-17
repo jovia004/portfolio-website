@@ -495,3 +495,9 @@ section.xp{padding-top:8px}
   .skillbox{padding:4px 18px}
   .srow{grid-template-columns:1fr;gap:10px;padding:14px 0}
 }
+/* contact values all start at the same column (labels take a fixed width) */
+@media (min-width:561px){
+  .crow-link{justify-content:flex-start}
+  .crow-label{width:118px}
+  .crow-value{text-align:left}
+}
