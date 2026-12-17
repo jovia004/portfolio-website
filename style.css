@@ -271,9 +271,13 @@ a.badge:hover .bv{text-decoration:underline}
 
 /* ---------- testimonials ---------- */
 /* one row scrolling right to left; paused on hover / keyboard focus / tap */
-.marquee{position:relative;overflow:hidden;padding:16px 0 40px;margin:-16px 0 -40px;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
-          mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+/* the row runs the full width of the page (beside the nav rail), not just the text column */
+body{--rail:84px}
+#testimonials{overflow-x:clip}
+.marquee{position:relative;overflow:hidden;padding:16px 0 40px;
+  width:calc(100vw - var(--rail));margin:-16px 0 -40px calc(50% - (100vw - var(--rail)) / 2);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 120px,#000 calc(100% - 120px),transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 120px,#000 calc(100% - 120px),transparent)}
 .mq-track{display:flex;align-items:stretch;gap:18px;padding-right:18px;width:max-content;
   animation:mq-scroll var(--mq-dur,56s) linear infinite}
 .marquee:hover .mq-track,.marquee:focus-within .mq-track,.marquee.paused .mq-track{animation-play-state:paused}
@@ -285,7 +289,13 @@ a.badge:hover .bv{text-decoration:underline}
 .marquee blockquote p{flex:1}
 .marquee blockquote.tilt:hover{box-shadow:0 12px 28px rgba(29,53,87,.16),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35)}
 blockquote{margin:0;border-radius:var(--radius);padding:26px}
-@media (max-width:560px){.marquee blockquote{width:282px;padding:22px}}
+@media (max-width:860px){body{--rail:64px}}
+@media (max-width:560px){
+  body{--rail:0px}
+  .marquee blockquote{width:282px;padding:22px}
+  .marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);
+                   mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+}
 /* reduced motion: no movement; the row scrolls by hand instead */
 @media (prefers-reduced-motion:reduce){
   .marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
