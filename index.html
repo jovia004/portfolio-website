@@ -318,7 +318,8 @@
   });
   main.appendChild(section('skills', '', [heading(S.skills.title, S.skills.sub), sk]));
 
-  /* testimonials: one row scrolling right to left; it pauses while the mouse is over it (a tap pauses it on phones).
+  /* testimonials: one row scrolling right to left. It pauses while the mouse is over it (a tap pauses it on phones),
+     and can be moved by hand: trackpad swipe, Shift + mouse wheel, dragging with the mouse, or touch.
      The cards are drawn twice so the loop is seamless; the copy is hidden from screen readers and the keyboard. */
   var T = S.testimonials.items;
   var track = el('div', { class: 'mq-track' });
@@ -331,12 +332,69 @@
   }
   T.forEach(function (t) { track.appendChild(quoteCard(t)); });
   T.forEach(function (t) { track.appendChild(quoteCard(t, true)); });
-  track.style.setProperty('--mq-dur', (T.length * 7) + 's');          /* about 7 seconds per card */
   var mq = el('div', { class: 'marquee rv', role: 'region', 'aria-label': 'Recommendations' }, track);
-  if (window.matchMedia('(hover: none)').matches) {
-    mq.addEventListener('click', function () { mq.classList.toggle('paused'); });
-  }
   main.appendChild(section('testimonials', 'alt', [heading(S.testimonials.title, S.testimonials.sub, 't-h'), mq], { 'aria-labelledby': 't-h' }));
+  (function () {
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;   /* no auto-scroll, no copies: a plain scroller */
+    var hovered = false, tapPaused = false, dragging = false, onScreen = true;
+    var pos = 0, last = 0, setByUs = -1;
+    function half() { return track.scrollWidth / 2; }                     /* width of one full set of cards (incl. gap) */
+    function speed() { return half() / (T.length * 7); }                  /* about 7 seconds per card, in px per second */
+    function wrap() {                                                     /* keep the position inside the first set */
+      if (still) return;
+      var h = half();
+      if (mq.scrollLeft >= h) mq.scrollLeft -= h;
+      else if (mq.scrollLeft <= 0 && h) mq.scrollLeft += h;
+    }
+    mq.addEventListener('scroll', function () {
+      if (Math.abs(mq.scrollLeft - setByUs) > 1) { wrap(); pos = mq.scrollLeft; }   /* moved by the visitor: follow them */
+    }, { passive: true });
+    function tick(t) {
+      var dt = last ? Math.min(t - last, 64) / 1000 : 0;
+      last = t;
+      if (!hovered && !tapPaused && !dragging && onScreen && !document.hidden) {
+        pos += speed() * dt;
+        var h = half();
+        if (pos >= h) pos -= h;
+        mq.scrollLeft = pos;
+        setByUs = mq.scrollLeft;
+      }
+      requestAnimationFrame(tick);
+    }
+    if (!still) requestAnimationFrame(tick);
+    mq.addEventListener('mouseenter', function () { hovered = true; });
+    mq.addEventListener('mouseleave', function () { hovered = false; });
+    mq.addEventListener('focusin', function () { hovered = true; });
+    mq.addEventListener('focusout', function () { hovered = false; });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { onScreen = en[0].isIntersecting; }).observe(mq);
+    }
+    /* drag with the mouse (touch already swipes natively) */
+    var startX = 0, startLeft = 0, moved = false;
+    mq.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      dragging = true; moved = false; startX = e.clientX; startLeft = mq.scrollLeft;
+      mq.setPointerCapture(e.pointerId);
+    });
+    mq.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - startX;
+      if (Math.abs(dx) > 3) { moved = true; mq.classList.add('dragging'); }
+      if (moved) { mq.scrollLeft = startLeft - dx; wrap(); startLeft = mq.scrollLeft + dx; pos = mq.scrollLeft; }
+    });
+    function endDrag() { dragging = false; mq.classList.remove('dragging'); }
+    mq.addEventListener('pointerup', endDrag);
+    mq.addEventListener('pointercancel', endDrag);
+    mq.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    /* phones: a tap pauses or resumes */
+    if (window.matchMedia('(hover: none)').matches) {
+      mq.addEventListener('click', function () { tapPaused = !tapPaused; });
+    }
+    /* Shift + mouse wheel scrolls sideways in every browser */
+    mq.addEventListener('wheel', function (e) {
+      if (e.shiftKey && !e.deltaX && e.deltaY) { e.preventDefault(); mq.scrollLeft += e.deltaY; }
+    }, { passive: false });
+  })();
 
   /* contact rows: icon + label on the left, value on the right (email also has a Copy button) */
   function contactRow(ic, label, href, text, copy) {

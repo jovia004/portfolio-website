@@ -242,8 +242,8 @@ window.SITE = {
     sub: "Where I add the most to a QA team.",
     items: [
       { icon: "monitor",  title: "UI automation",       tools: "Playwright · Selenium · TypeScript",       text: "Stable suites with traces and videos on failure." },
-      { icon: "plug",     title: "API & microservices", tools: "API automation · Schema checks · Postman", text: "Contract drift fails with the exact field." },
-      { icon: "approach", title: "AI & agents",         tools: "Claude Agent SDK · MCP agents · LLM evals", text: "Agents draft, code verifies, I approve." },
+      { icon: "plug",     title: "API & microservices", tools: "API automation\nSchema checks · Postman", text: "Contract drift fails with the exact field." },
+      { icon: "approach", title: "AI & agents",         tools: "Claude Agent SDK\nMCP agents · LLM evals", text: "Agents draft, code verifies, I approve." },
       { icon: "gauge",    title: "Performance",         tools: "JMeter · k6",                              text: "Bottlenecks found before production." },
       { icon: "db",       title: "Data validation",     tools: "Python · SQL",                             text: "API and report output checked against the database." },
       { icon: "ci",       title: "CI/CD",               tools: "GitLab · Jenkins · GitHub Actions",        text: "Tests gate every push and release." },
@@ -260,8 +260,8 @@ window.SITE = {
         role: "Quality Assurance Lead",
         company: "Nomni (previously Liven)",
         period: "2024 – Present",
-        text: "Own end-to-end quality for a microservices team and lead QA process improvement. I built API automation frameworks, performance testing with JMeter and k6, CI/CD quality gates, and custom AI agents that remove repetitive QA work.",
-        stack: ["Playwright", "Python", "API automation", "JMeter", "k6", "GitLab", "Jenkins", "GCP Logs", "Claude Agent SDK"]
+        text: "Own end-to-end quality for a microservices team and lead QA process improvement. I built API automation frameworks, performance testing with JMeter, CI/CD quality gates, and custom AI agents that remove repetitive QA work.",
+        stack: ["Playwright", "Python", "API automation", "JMeter", "GitLab", "Jenkins", "GCP Logs", "Claude Agent SDK"]
       },
       {
         role: "Senior QA Engineer",
