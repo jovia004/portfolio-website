@@ -344,11 +344,12 @@
                   el('span', { class: 'crow-value' }, text));
     var row = el('div', { class: 'crow' }, link);
     if (copy) {
-      var b = el('button', { type: 'button', class: 'crow-copy', 'aria-label': 'Copy email address' }, icon('copy'), el('span', null, 'Copy'));
+      var b = el('button', { type: 'button', class: 'crow-copy', 'aria-label': 'Copy email address' }, icon('copy'), el('span', { class: 'tip', 'aria-hidden': 'true' }, 'Copy'));
       b.addEventListener('click', function () {
         function done(ok) {
           b.lastChild.textContent = ok ? 'Copied' : 'Copy failed';
-          setTimeout(function () { b.lastChild.textContent = 'Copy'; }, 1800);
+          b.classList.add('show-tip');
+          setTimeout(function () { b.lastChild.textContent = 'Copy'; b.classList.remove('show-tip'); }, 1800);
         }
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
         else done(false);
@@ -363,7 +364,7 @@
     var view = el('a', { class: 'crow-link', href: P.resume, target: '_blank', rel: 'noopener', 'aria-label': 'View resume (PDF, opens in a new tab)' },
       el('span', { class: 'crow-label' }, icon('doc'), 'Resume'), el('span', { class: 'crow-value' }, 'View PDF \u2197'));
     var dl = el('a', { class: 'crow-copy', href: P.resume, download: resumeName, 'aria-label': 'Download resume (PDF)' },
-      icon('download'), el('span', null, 'Download'));
+      icon('download'), el('span', { class: 'tip', 'aria-hidden': 'true' }, 'Download'));
     return el('div', { class: 'crow' }, view, dl);
   }
 
