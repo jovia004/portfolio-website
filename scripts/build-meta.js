@@ -47,6 +47,19 @@ if (base) {
   }
 }
 
+// Structured data (JSON-LD): tells search engines who the page is about.
+const person = {
+  '@context': 'https://schema.org', '@type': 'Person',
+  name: P.name, jobTitle: P.role, description: M.description,
+  address: { '@type': 'PostalAddress', addressLocality: (P.location || '').split(',')[0], addressCountry: 'IN' },
+  sameAs: [P.linkedin, P.github].filter(Boolean),
+  knowsAbout: [].concat.apply([], (S.skills.groups || []).map(g => g.items))
+};
+if (base) person.url = base + '/';
+const E = S.experience && S.experience.education;
+if (E) person.alumniOf = { '@type': 'CollegeOrUniversity', name: E.school };
+tags.push(`<script type="application/ld+json">${JSON.stringify(person).replace(/</g, '\\u003c')}</script>`);
+
 const file = path.join(root, 'index.html');
 let html = fs.readFileSync(file, 'utf8');
 const re = /([ \t]*)<!-- META:START[^]*?-->[^]*?<!-- META:END -->/;

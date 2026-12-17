@@ -15,6 +15,8 @@
   - Projects: workflow: "assets/workflows/<name>.svg" adds the diagram card stacked behind
     the project card (click the card or "View workflow" to bring it forward). The diagrams
     are drawn by scripts/make-workflows.py.
+  - Projects: text is shown as Scope, bullets as Testing, impact as Impact; stack is the
+    row of technology chips. Jobs can have a stack too.
   - To hide a single project link (e.g. Repository), add  hidden: true  inside that link.
   - To hide a project without deleting it, add  hidden: true,  at the top of its
     block. Set it to false, or remove the line, to show it again.
@@ -25,8 +27,8 @@ window.SITE = {
     // Run "node scripts/build-meta.js" after changing anything in this block (see README).
     url: "",                    // your site address once deployed, e.g. "https://yourname.netlify.app"
     image: "og-image.png",      // 1200x630 picture shown in link previews
-    title: "John Vianny | AI-Powered QA Engineer",
-    description: "John Vianny, AI-Powered QA Engineer. Test automation, quality leadership and agentic QA workflows for reliable, faster releases."
+    title: "John Vianny | AI-Powered QA Engineer · QA Lead",
+    description: "John Vianny, AI-Powered QA Engineer and QA Lead. Playwright and API automation, quality leadership and agentic QA workflows for reliable, faster releases."
   },
 
   person: {
@@ -53,12 +55,21 @@ window.SITE = {
   ],
 
   hero: {
+    availability: "Open to QA Lead / SDET roles",   // green pill above the name; the location comes from person.location
     eyebrow: "John Vianny",
     titleStart: "AI-Powered ",
     titleHighlight: "QA Engineer",
+    subtitle: "QA Lead · QA Automation Engineer",
     lead: "I lead quality for product and microservices teams. I build the automation, performance and CI/CD safety nets that let teams ship faster, with fewer surprises in production.",
     primaryButton:   { label: "View projects", href: "#projects" },
     secondaryButton: { label: "Get in touch",  href: "#contact" },
+    // Stats strip under the buttons. count: "certifications" or "recommendations" fills the number in automatically.
+    stats: [
+      { value: "10+", label: "years in QA" },
+      { value: "4",   label: "years leading a QA team" },
+      { count: "certifications",  label: "certifications" },
+      { count: "recommendations", label: "recommendations" }
+    ],
     code: [
       "{c|// every release, automatically}",
       "{k|const} pipeline = {",
@@ -101,9 +112,12 @@ window.SITE = {
         title: "Jarvis: AI assistant for ticket testing",
         text: "A Python assistant on the Claude Agent SDK that takes a ticket through a fixed pipeline: read the ticket and the code of its merge requests, write and review test cases, automate API specs in a separate Playwright project, run them and draft the result comment. Code computes the facts, agents judge, code validates.",
         bullets: [
+          "14 agents across 8 workflows; each agent writes only its own stage's files",
           "Every claim about the code must quote text that code can find again, or it is dropped",
           "Nothing is posted to the tracker or Slack without my approval"
         ],
+        impact: "Takes a ticket from requirements to a drafted QA result, with every code claim verified and a human approving anything that is posted.",
+        stack: ["Python", "Claude Agent SDK", "Playwright", "pytest"],
         workflow: "assets/workflows/jarvis-qa-assistant.svg",
         links: [
           { label: "Repository", href: "https://github.com/jovia004/jarvis-by-john", hidden: true }
@@ -125,6 +139,8 @@ window.SITE = {
           "Replaced manual spot-checks with a repeatable daily run",
           "Configurable column mapping and skip rules"
         ],
+        impact: "Mismatches between the two databases surfaced early in the migration, without manual spot-checks.",
+        stack: ["Python", "SQL", "HTML + PDF reports"],
         workflow: "assets/workflows/cross-db-data-validation.svg",
         links: [
           { label: "Repository", href: "https://github.com/jovia004/cross-db-data-validation", hidden: true }
@@ -145,6 +161,8 @@ window.SITE = {
           "32 tests covering happy paths and error states",
           "Known-defect tests assert correct behaviour and go red if a bug is ever fixed"
         ],
+        impact: "A reference suite where every CI failure comes with its trace and video, ready to debug.",
+        stack: ["TypeScript", "Playwright", "GitHub Actions", "Page objects"],
         workflow: "assets/workflows/playwright-ui-suite.svg",
         links: [
           { label: "Repository", href: "https://github.com/jovia004/playwright-ui-suite", hidden: true }
@@ -167,6 +185,8 @@ window.SITE = {
           "39 tests in 9 files; a smoke subset runs on every pull request",
           "Root-caused a flaky test to a shared cookie jar, then made the CI summary report flakes instead of hiding them"
         ],
+        impact: "Contract drift fails with the exact field, and flaky tests are reported instead of hidden.",
+        stack: ["TypeScript", "Playwright", "Zod schemas", "GitHub Actions"],
         workflow: "assets/workflows/playwright-api-suite.svg",
         links: [
           { label: "Repository", href: "https://github.com/jovia004/playwright-api-suite", hidden: true }
@@ -187,6 +207,8 @@ window.SITE = {
           "Catches both under-refusal and over-refusal",
           "Runs offline on recorded demo responses, or live against the model API"
         ],
+        impact: "A pass-rate gate CI can use to stop a release when the LLM feature regresses.",
+        stack: ["Python", "pytest", "LLM evaluation"],
         workflow: "assets/workflows/llm-eval-harness.svg",
         links: [
           { label: "Repository", href: "https://github.com/jovia004/llm-eval-harness", hidden: true }
@@ -222,27 +244,32 @@ window.SITE = {
         role: "Quality Assurance Lead",
         company: "Nomni (previously Liven)",
         period: "2024 – Present",
-        text: "Own end-to-end quality for a microservices team and lead QA process improvement. I built API automation frameworks, performance testing with JMeter and k6, CI/CD quality gates, and custom AI agents that remove repetitive QA work."
+        text: "Own end-to-end quality for a microservices team and lead QA process improvement. I built API automation frameworks, performance testing with JMeter and k6, CI/CD quality gates, and custom AI agents that remove repetitive QA work.",
+        stack: ["Playwright", "Python", "API automation", "JMeter", "k6", "GitLab", "Jenkins", "GCP Logs", "Claude Agent SDK"]
       },
       {
         role: "Senior QA Engineer",
         company: "Vaken Technologies",
         period: "2020 – 2024",
-        text: "Led a four-person team across the full testing lifecycle. I built Selenium automation that reduced manual regression effort by 30% and added automated suites to the CI/CD pipeline."
+        text: "Led a four-person team across the full testing lifecycle. I built Selenium automation that reduced manual regression effort by 30% and added automated suites to the CI/CD pipeline.",
+        stack: ["Selenium", "Java", "Jenkins", "GitLab", "JIRA"]
       },
       {
         role: "Junior Engineer, QA",
         company: "Infoview Technologies",
         period: "2018 – 2020",
-        text: "Test planning, execution and process improvement on enterprise and mobile device-management projects."
+        text: "Test planning, execution and process improvement on enterprise and mobile device-management projects.",
+        stack: ["Test planning", "Android device management", "Redmine"]
       },
       {
         role: "Engineering Trainee, QA",
         company: "Infoview Technologies",
         period: "2016 – 2018",
-        text: "Functional, regression and cross-browser testing while a desktop product moved to the web."
+        text: "Functional, regression and cross-browser testing while a desktop product moved to the web.",
+        stack: ["Functional testing", "Regression", "Cross-browser"]
       }
-    ]
+    ],
+    education: { degree: "B.E., Electrical & Electronics Engineering", school: "K. Ramakrishnan College of Technology", period: "2012 – 2016" }
   },
 
   // Badge wall. Each item shows a badge: use "image" for the official badge picture, otherwise
