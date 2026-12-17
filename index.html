@@ -342,6 +342,7 @@
   function contactRow(ic, label, href, text, copy) {
     var link = el('a', { class: 'crow-link', href: href }, el('span', { class: 'crow-label' }, icon(ic), label),
                   el('span', { class: 'crow-value' }, text));
+    if (/^https?:/.test(href)) { link.target = '_blank'; link.rel = 'noopener'; }   /* web links (LinkedIn) open in a new tab */
     var row = el('div', { class: 'crow' }, link);
     if (copy) {
       var b = el('button', { type: 'button', class: 'crow-copy', 'aria-label': 'Copy email address' }, icon('copy'), el('span', { class: 'tip', 'aria-hidden': 'true' }, 'Copy'));
