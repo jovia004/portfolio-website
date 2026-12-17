@@ -236,6 +236,22 @@ window.SITE = {
     ]
   },
 
+  // Core expertise: tiles right under the intro. icon names: monitor, plug, approach, gauge, db, ci, logs, team
+  expertise: {
+    title: "Core expertise",
+    sub: "Where I add the most to a QA team.",
+    items: [
+      { icon: "monitor",  title: "UI automation",       tools: "Playwright · Selenium · TypeScript",       text: "Stable suites with traces and videos on failure." },
+      { icon: "plug",     title: "API & microservices", tools: "API automation · Schema checks · Postman", text: "Contract drift fails with the exact field." },
+      { icon: "approach", title: "AI & agents",         tools: "Claude Agent SDK · MCP agents · LLM evals", text: "Agents draft, code verifies, I approve." },
+      { icon: "gauge",    title: "Performance",         tools: "JMeter · k6",                              text: "Bottlenecks found before production." },
+      { icon: "db",       title: "Data validation",     tools: "Python · SQL",                             text: "API and report output checked against the database." },
+      { icon: "ci",       title: "CI/CD",               tools: "GitLab · Jenkins · GitHub Actions",        text: "Tests gate every push and release." },
+      { icon: "logs",     title: "Observability",       tools: "GCP Logs",                                 text: "Production issues investigated from the logs." },
+      { icon: "team",     title: "QA leadership",       tools: "Mentoring · Agile / Scrum · Jira",         text: "Strategy, triage and release sign-off." }
+    ]
+  },
+
   experience: {
     title: "Experience",
     sub: "10+ years across web, API and microservices platforms.",

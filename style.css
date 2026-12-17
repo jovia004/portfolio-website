@@ -54,7 +54,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 .b15{width:700px;height:700px;left:-4%;top:92%}
 
 /* ---------- shared glass surface ---------- */
-nav,.steps li,.skill,blockquote,.tl li,.pcard,.wcard,.badge,.tag,.chips li,.stats>div,.edu,.btn.ghost{
+nav,.steps li,.skill,blockquote,.tl li,.pcard,.wcard,.badge,.tag,.chips li,.stats>div,.edu,.xgrid>li,.btn.ghost{
   /* --mx/--my are set by the script while the pointer is over a card: a soft light follows it */
   --spot:radial-gradient(220px circle at var(--mx,-400px) var(--my,-400px),rgba(255,255,255,.62),rgba(255,255,255,0) 70%);
   background:var(--spot),var(--glass-fill);
@@ -70,10 +70,10 @@ nav::before,.skill::before,blockquote::before,.pcard::before,.wcard::before,.bad
   background:linear-gradient(120deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 40%);
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  nav,.steps li,.skill,blockquote,.tl li,.pcard,.wcard,.badge,.tag,.chips li,.stats>div,.edu,.btn.ghost{background:rgba(255,255,255,.88)}
+  nav,.steps li,.skill,blockquote,.tl li,.pcard,.wcard,.badge,.tag,.chips li,.stats>div,.edu,.xgrid>li,.btn.ghost{background:rgba(255,255,255,.88)}
 }
 @media (prefers-reduced-transparency:reduce){
-  nav,.steps li,.skill,blockquote,.tl li,.pcard,.wcard,.badge,.tag,.chips li,.stats>div,.edu,.btn.ghost{
+  nav,.steps li,.skill,blockquote,.tl li,.pcard,.wcard,.badge,.tag,.chips li,.stats>div,.edu,.xgrid>li,.btn.ghost{
     background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 
@@ -461,3 +461,20 @@ h2::after{width:52px;background:linear-gradient(90deg,var(--red),#f08a92)}
   .tl li::before{left:-30px}
 }
 @media (prefers-reduced-motion:reduce){.avail .dot{animation:none}}
+
+/* ---------- core expertise (under the intro) ---------- */
+section.xp{padding-top:8px}
+.xgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none;margin:0;padding:0}
+.xgrid>li{border-radius:var(--radius);padding:20px 20px 18px}
+.xgrid .ico{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;
+  color:var(--accent);background:rgba(69,123,157,.10);border:1px solid rgba(69,123,157,.18);margin-bottom:12px}
+.xgrid h3{margin:0 0 4px;font-size:17px}
+.xgrid .xtools{margin:0 0 6px;font:600 12px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent)}
+.xgrid p{margin:0;font-size:14px;line-height:1.45;color:var(--muted)}
+@media (max-width:1000px){.xgrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){
+  .xgrid{gap:10px}
+  .xgrid>li{padding:14px 14px 13px}
+  .xgrid .ico{width:34px;height:34px;border-radius:10px;margin-bottom:8px}
+  .xgrid h3{font-size:15px}
+}
