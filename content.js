@@ -37,8 +37,9 @@ window.SITE = {
     linkedin: "https://www.linkedin.com/in/johnvianny4",
     github: "https://github.com/jovia004",
     location: "Chennai, Tamil Nadu, India",
-    // The Resume button downloads this file from the site itself (replace the PDF in resume/ to update it).
-    resume: "resume/John_Vianny_Resume.pdf"
+    // The Resume buttons serve this file from the site itself. To update it, replace the PDF in resume/
+    // AND change the ?v= date, so browsers fetch the new file instead of a cached old copy.
+    resume: "resume/John_Vianny_Resume.pdf?v=2026-12-17"
   },
 
   // icon names: person, projects, approach, experience, skills, thumbsup, send (also: home, reviews, contact, star)

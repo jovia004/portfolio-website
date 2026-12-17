@@ -23,3 +23,9 @@
   for = "/vendor/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# The resume is replaced in place, so browsers must always check for a newer copy.
+[[headers]]
+  for = "/resume/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
