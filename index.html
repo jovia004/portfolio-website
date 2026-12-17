@@ -377,7 +377,7 @@
   ]));
 
   /* footer */
-  /* footer: name + role on the left, icon links on the right (label shows on hover), copyright line below */
+  /* footer: copyright on the left, icon links on the right (label shows on hover) */
   function footLink(ic, label, href, ext) {
     var a = el('a', { class: 'ficon', href: href, 'aria-label': label }, icon(ic), el('span', { class: 'tip', 'aria-hidden': 'true' }, label));
     if (ext) { a.target = '_blank'; a.rel = 'noopener'; }
@@ -385,11 +385,10 @@
   }
   document.getElementById('footer').appendChild(el('div', { class: 'wrap' },
     el('div', { class: 'frow' },
-      el('div', { class: 'fbrand' }, el('strong', null, P.name), el('span', null, S.hero.subtitle || P.role)),
+      el('p', { class: 'fcopy' }, '\u00A9 ' + new Date().getFullYear() + ' ' + P.name + '. All rights reserved.'),
       el('div', { class: 'ficons' },
         footLink('mail', 'Email', 'mailto:' + P.email),
-        footLink('linkedin', 'LinkedIn', P.linkedin, true))),
-    el('p', { class: 'fcopy' }, '\u00A9 ' + new Date().getFullYear() + ' ' + P.name + '. All rights reserved.')));
+        footLink('linkedin', 'LinkedIn', P.linkedin, true)))));
 
   /* back-to-top button, bottom right, shown once the page is scrolled */
   var toTop = el('button', { class: 'totop', type: 'button', 'aria-label': 'Back to top', title: 'Back to top' });
