@@ -7,14 +7,15 @@
     {s|text} (string), {c|text} (comment) or {a|text} (highlight).
   - To add or remove a project, job, skill group or testimonial, copy or delete
     one whole { ... } block inside its list.
-  - Recommendations: pinned: true shows a recommendation (with a pin icon) by default.
-    Recommendations without it appear only after "Show all". With more than 3 cards
-    in view, left/right arrows appear.
+  - Recommendations scroll right to left in one row and pause while the mouse is over a card
+    (a tap pauses them on phones). Their order here is the order they scroll in.
   - Recommendations: summary is the short text shown on the card (in quotes); quote keeps
     the original LinkedIn text.
   - Projects: workflow: "assets/workflows/<name>.svg" adds the diagram card stacked behind
     the project card (click the card or "View workflow" to bring it forward). The diagrams
     are drawn by scripts/make-workflows.py.
+  - Projects: text is shown as Scope, bullets as Testing, impact as Impact; stack is the
+    row of technology chips. Jobs can have a stack too.
   - To hide a single project link (e.g. Repository), add  hidden: true  inside that link.
   - To hide a project without deleting it, add  hidden: true,  at the top of its
     block. Set it to false, or remove the line, to show it again.
@@ -25,8 +26,8 @@ window.SITE = {
     // Run "node scripts/build-meta.js" after changing anything in this block (see README).
     url: "",                    // your site address once deployed, e.g. "https://yourname.netlify.app"
     image: "og-image.png",      // 1200x630 picture shown in link previews
-    title: "John Vianny | AI-Powered QA Engineer",
-    description: "John Vianny, AI-Powered QA Engineer. Test automation, quality leadership and agentic QA workflows for reliable, faster releases."
+    title: "John Vianny | AI-Powered QA Engineer · QA Lead",
+    description: "John Vianny, AI-Powered QA Engineer and QA Lead. Playwright and API automation, quality leadership and agentic QA workflows for reliable, faster releases."
   },
 
   person: {
@@ -36,7 +37,8 @@ window.SITE = {
     linkedin: "https://www.linkedin.com/in/johnvianny4",
     github: "https://github.com/jovia004",
     location: "Chennai, Tamil Nadu, India",
-    // The Resume button downloads this file from the site itself (replace the PDF in resume/ to update it).
+    // The Resume buttons serve this file from the site itself (replace the PDF in resume/ to update it).
+    // netlify.toml tells browsers to check for a newer copy each time, so no version tag is needed.
     resume: "resume/John_Vianny_Resume.pdf"
   },
 
@@ -53,12 +55,21 @@ window.SITE = {
   ],
 
   hero: {
+    availability: "Open to QA Lead / SDET roles",   // green pill above the name; the location comes from person.location
     eyebrow: "John Vianny",
     titleStart: "AI-Powered ",
     titleHighlight: "QA Engineer",
+    subtitle: "QA Lead · QA Automation Engineer",
     lead: "I lead quality for product and microservices teams. I build the automation, performance and CI/CD safety nets that let teams ship faster, with fewer surprises in production.",
     primaryButton:   { label: "View projects", href: "#projects" },
     secondaryButton: { label: "Get in touch",  href: "#contact" },
+    // Stats strip under the buttons. count: "certifications" or "recommendations" fills the number in automatically.
+    stats: [
+      { value: "10+", label: "years in QA" },
+      { value: "5+",  label: "years leading a QA team" },
+      { count: "certifications",  label: "certifications" },
+      { count: "recommendations", label: "recommendations" }
+    ],
     code: [
       "{c|// every release, automatically}",
       "{k|const} pipeline = {",
@@ -101,9 +112,12 @@ window.SITE = {
         title: "Jarvis: AI assistant for ticket testing",
         text: "A Python assistant on the Claude Agent SDK that takes a ticket through a fixed pipeline: read the ticket and the code of its merge requests, write and review test cases, automate API specs in a separate Playwright project, run them and draft the result comment. Code computes the facts, agents judge, code validates.",
         bullets: [
+          "14 agents across 8 workflows; each agent writes only its own stage's files",
           "Every claim about the code must quote text that code can find again, or it is dropped",
           "Nothing is posted to the tracker or Slack without my approval"
         ],
+        impact: "Takes a ticket from requirements to a drafted QA result, with every code claim verified and a human approving anything that is posted.",
+        stack: ["Python", "Claude Agent SDK", "Playwright", "pytest"],
         workflow: "assets/workflows/jarvis-qa-assistant.svg",
         links: [
           { label: "Repository", href: "https://github.com/jovia004/jarvis-by-john", hidden: true }
@@ -125,6 +139,8 @@ window.SITE = {
           "Replaced manual spot-checks with a repeatable daily run",
           "Configurable column mapping and skip rules"
         ],
+        impact: "Mismatches between the two databases surfaced early in the migration, without manual spot-checks.",
+        stack: ["Python", "SQL", "HTML + PDF reports"],
         workflow: "assets/workflows/cross-db-data-validation.svg",
         links: [
           { label: "Repository", href: "https://github.com/jovia004/cross-db-data-validation", hidden: true }
@@ -145,17 +161,19 @@ window.SITE = {
           "32 tests covering happy paths and error states",
           "Known-defect tests assert correct behaviour and go red if a bug is ever fixed"
         ],
+        impact: "A reference suite where every CI failure comes with its trace and video, ready to debug.",
+        stack: ["TypeScript", "Playwright", "GitHub Actions", "Page objects"],
         workflow: "assets/workflows/playwright-ui-suite.svg",
         links: [
           { label: "Repository", href: "https://github.com/jovia004/playwright-ui-suite", hidden: true }
         ],
         code: [
-          "{c|// log in once, seed the cart, test checkout}",
+          "{c|// log in once, seed cart, test checkout}",
           "test.use({ user: {s|'standard'} })",
-          "test({s|'rejects a missing postal code'}, {k|async} () => {",
+          "test({s|'no postal code'}, {k|async} () => {",
           "  {k|await} seedCart(page, [{s|'bolt-t-shirt'}])",
-          "  {k|await} checkout.continueWith(noPostalCode)",
-          "  {k|await} expect(checkout.error).toBeVisible()",
+          "  {k|await} checkout.submit(noPostalCode)",
+          "  {k|await} expect(error).toBeVisible()",
           "})"
         ]
       },
@@ -167,13 +185,15 @@ window.SITE = {
           "39 tests in 9 files; a smoke subset runs on every pull request",
           "Root-caused a flaky test to a shared cookie jar, then made the CI summary report flakes instead of hiding them"
         ],
+        impact: "Contract drift fails with the exact field, and flaky tests are reported instead of hidden.",
+        stack: ["TypeScript", "Playwright", "Zod schemas", "GitHub Actions"],
         workflow: "assets/workflows/playwright-api-suite.svg",
         links: [
           { label: "Repository", href: "https://github.com/jovia004/playwright-api-suite", hidden: true }
         ],
         code: [
-          "{c|// every body is checked against a schema}",
-          "{k|const} res = {k|await} bookings.create(booking)",
+          "{c|// every body checked against a schema}",
+          "{k|const} res = {k|await} api.create(booking)",
           "expectStatus(res, {a|200})",
           "BookingSchema.parse({k|await} res.json())",
           "{c|// teardown deletes what the test made}"
@@ -187,6 +207,8 @@ window.SITE = {
           "Catches both under-refusal and over-refusal",
           "Runs offline on recorded demo responses, or live against the model API"
         ],
+        impact: "A pass-rate gate CI can use to stop a release when the LLM feature regresses.",
+        stack: ["Python", "pytest", "LLM evaluation"],
         workflow: "assets/workflows/llm-eval-harness.svg",
         links: [
           { label: "Repository", href: "https://github.com/jovia004/llm-eval-harness", hidden: true }
@@ -214,6 +236,22 @@ window.SITE = {
     ]
   },
 
+  // Core expertise: tiles right under the intro. icon names: monitor, plug, approach, gauge, db, ci, logs, team
+  expertise: {
+    title: "Core expertise",
+    sub: "Where I add the most to a QA team.",
+    items: [
+      { icon: "monitor",  title: "UI automation",       tools: "Playwright · Selenium · TypeScript",       text: "Stable suites with traces and videos on failure." },
+      { icon: "plug",     title: "API & microservices", tools: "API automation\nSchema checks · Postman", text: "Contract drift fails with the exact field." },
+      { icon: "approach", title: "AI & agents",         tools: "Claude Agent SDK\nMCP agents · LLM evals", text: "Agents draft, code verifies, I approve." },
+      { icon: "gauge",    title: "Performance",         tools: "JMeter · k6",                              text: "Bottlenecks found before production." },
+      { icon: "db",       title: "Data validation",     tools: "Python · SQL",                             text: "API and report output checked against the database." },
+      { icon: "ci",       title: "CI/CD",               tools: "GitLab · Jenkins · GitHub Actions",        text: "Tests gate every push and release." },
+      { icon: "logs",     title: "Observability",       tools: "GCP Logs",                                 text: "Production issues investigated from the logs." },
+      { icon: "team",     title: "QA leadership",       tools: "Mentoring · Agile / Scrum · Jira",         text: "Strategy, triage and release sign-off." }
+    ]
+  },
+
   experience: {
     title: "Experience",
     sub: "10+ years across web, API and microservices platforms.",
@@ -222,27 +260,32 @@ window.SITE = {
         role: "Quality Assurance Lead",
         company: "Nomni (previously Liven)",
         period: "2024 – Present",
-        text: "Own end-to-end quality for a microservices team and lead QA process improvement. I built API automation frameworks, performance testing with JMeter and k6, CI/CD quality gates, and custom AI agents that remove repetitive QA work."
+        text: "Own end-to-end quality for a microservices team and lead QA process improvement. I built API automation frameworks, performance testing with JMeter, CI/CD quality gates, and custom AI agents that remove repetitive QA work.",
+        stack: ["Playwright", "Python", "API automation", "JMeter", "GitLab", "Jenkins", "GCP Logs", "Claude Agent SDK"]
       },
       {
         role: "Senior QA Engineer",
         company: "Vaken Technologies",
         period: "2020 – 2024",
-        text: "Led a four-person team across the full testing lifecycle. I built Selenium automation that reduced manual regression effort by 30% and added automated suites to the CI/CD pipeline."
+        text: "Led a four-person team across the full testing lifecycle. I built Selenium automation that reduced manual regression effort by 30% and added automated suites to the CI/CD pipeline.",
+        stack: ["Selenium", "Java", "Jenkins", "GitLab", "Jira"]
       },
       {
         role: "Junior Engineer, QA",
         company: "Infoview Technologies",
         period: "2018 – 2020",
-        text: "Test planning, execution and process improvement on enterprise and mobile device-management projects."
+        text: "Test planning, execution and process improvement on enterprise and mobile device-management projects.",
+        stack: ["Test planning", "Android device management", "Redmine"]
       },
       {
         role: "Engineering Trainee, QA",
         company: "Infoview Technologies",
         period: "2016 – 2018",
-        text: "Functional, regression and cross-browser testing while a desktop product moved to the web."
+        text: "Functional, regression and cross-browser testing while a desktop product moved to the web.",
+        stack: ["Functional testing", "Regression", "Cross-browser"]
       }
-    ]
+    ],
+    education: { degree: "B.E., Electrical & Electronics Engineering", school: "K. Ramakrishnan College of Technology", period: "2012 – 2016" }
   },
 
   // Badge wall. Each item shows a badge: use "image" for the official badge picture, otherwise
@@ -259,6 +302,8 @@ window.SITE = {
         issued: "Dec 2026", href: "https://academy.claude.com/verify/1fcb6379052a16acb2104fbbf7aed330" },
       { title: "AI Fluency: Framework and Foundations", issuer: "Anthropic", image: "assets/badges/ai-fluency-framework-foundations.webp",
         issued: "Dec 2026", href: "https://academy.claude.com/verify/260be1fb2f580a57d8c3dd865ae6830e" },
+      { title: "Introduction to Model Context Protocol", issuer: "Anthropic", image: "assets/badges/introduction-to-mcp.webp",
+        issued: "Dec 2026", href: "https://academy.claude.com/verify/c595fa039cd1e2235cb866eb1aca46d9" },
       { title: "AI Foundations", issuer: "OpenAI Academy", image: "assets/badges/openai-ai-foundations.webp" },
       { title: "Atlassian Agile Project Management Professional Certificate", issuer: "Atlassian", logo: "assets/logos/atlassian.svg", color: "#0052CC" },
       { title: "Software Testing Foundations: Integrating AI into the Quality Process", issuer: "LinkedIn Learning", logo: "assets/logos/linkedin.svg", color: "#0A66C2" },
@@ -266,16 +311,26 @@ window.SITE = {
     ]
   },
 
+  // Skills: one panel, a row per group. An item is plain text, or { name, logo } where logo is a file
+  // name in assets/logos/skills/ (official logos, coloured in their brand colour).
   skills: {
     title: "Skills",
-    sub: "Automation and leadership first.",
+    sub: "Tools and disciplines I work with.",
     groups: [
-      { title: "Test automation",      items: ["Playwright","Typescript", "Selenium", "API Automation"] },
-      { title: "Performance & CI/CD",  items: ["JMeter", "k6", "GitLab", "Jenkins", "GCP logs"] },
-      { title: "AI-assisted QA",       items: ["LLM test design", "Custom MCP agents", "Eval harnesses"] },
-      { title: "Quality leadership",   items: ["Test strategy", "Mentoring", "Release validation", "Defect triage"] },
-      { title: "Process",              items: ["Agile / Scrum", "Jira", "Reporting & metrics"] },
-      { title: "Languages",            items: ["JavaScript", "Python", "Java"] }
+      { title: "Automation & AI", items: [
+        { name: "Playwright", logo: "playwright" }, { name: "Selenium", logo: "selenium" }, "API automation",
+        { name: "Claude Agent SDK", logo: "claude" }, { name: "MCP agents", logo: "mcp" }, "LLM test design", "Eval harnesses"] },
+      { title: "API & performance", items: [
+        { name: "Postman", logo: "postman" }, "Schema / contract checks",
+        { name: "JMeter", logo: "apachejmeter" }, { name: "k6", logo: "k6" }] },
+      { title: "CI/CD & tooling", items: [
+        { name: "GitLab", logo: "gitlab" }, { name: "Jenkins", logo: "jenkins" }, { name: "GitHub Actions", logo: "githubactions" },
+        { name: "GCP Logs", logo: "googlecloud" }, { name: "Jira", logo: "jira" }] },
+      { title: "Languages & data", items: [
+        { name: "TypeScript", logo: "typescript" }, { name: "JavaScript", logo: "javascript" }, { name: "Python", logo: "python" },
+        { name: "Java", logo: "openjdk" }, { name: "pytest", logo: "pytest" }, "SQL"] },
+      { title: "Leadership & process", items: [
+        "Test strategy", "Mentoring", "Release validation", "Defect triage", "Agile / Scrum", "Reporting & metrics"] }
     ]
   },
 
@@ -284,28 +339,45 @@ window.SITE = {
     sub: "Recommendations from my LinkedIn profile",
     items: [
       {
+        quote: "John was a key part of our Loyalty team at Liven. He owned quality across our services and stepped up as Incident Commander during critical incidents, handling them with calm, clear coordination. He's a reliable, proactive QA and automation engineer, and any team would be lucky to have him.",
+        summary: "John was a key part of the Loyalty team at Liven, owning quality across our services. During critical incidents he stepped up as Incident Commander, coordinating the response calmly and clearly. He is a reliable, proactive QA and automation engineer. Any team would be lucky to have him.",
+        name: "Harish Nikhil",
+        jobTitle: "Senior Product Manager, Nomni"
+      },
+      {
+        quote: "I had the pleasure of working with John in QA, and he is someone you can truly rely on. He has a sharp eye for detail, brings strong testing and automation skills, and stays calm when issues come up. He is always ready to help his teammates, and I would happily recommend him to any team that cares about quality.",
+        name: "Shwetha RM",
+        jobTitle: "Senior QA Engineer, Nomni"
+      },
+      {
+        quote: "I had the pleasure of working with John on multiple Ordering Services projects, tickets, and releases. He is a collaborative and dependable team player who communicates effectively with developers and consistently demonstrates a strong commitment to delivering quality work. I highly recommend John for his professionalism, teamwork, and dedication.",
+        name: "Amit Karmacharya",
+        jobTitle: "Senior Full-Stack Engineer, Nomni"
+      },
+      {
+        quote: "John was a good QA to work with at Liven. He is detail-oriented, dependable, and consistently supportive of the team, making collaboration seamless and keeping quality standards high. I highly recommend John to any team looking for a dedicated QA.",
+        name: "Yudha Maulana Ahmad",
+        jobTitle: "SDET, Nomni"
+      },
+      {
         quote: "John's dedication and proactive approach make him a valuable team member. He consistently goes above and beyond to deliver high-quality results.",
-        pinned: true,
         summary: "John is a dedicated and proactive member of any team he joins. He doesn't wait to be asked; he takes the initiative and owns the work in front of him. He consistently goes above and beyond what the task demands. The result is high-quality work, delivered every time.",
         name: "Santhoshkumar K",
         jobTitle: "Senior Solution Architect, KaarTech"
       },
       {
         quote: "I've had the pleasure of working alongside John for last 2 years and I can confidently say that he is an exceptional QA Engineer with a deep understanding of testing methodologies and also consistently delivers high quality result.",
-        pinned: true,
         summary: "Having worked alongside John for two years, I can say he is an exceptional QA engineer. He has a deep understanding of testing methodologies and applies it in his everyday work. His results are consistently high quality, release after release. He is someone a team can rely on.",
         name: "Pravinraj A",
         jobTitle: "Project Development Manager, Vaken"
       },
       {
         quote: "John has a deep understanding of QA processes, and his commitment to excellence always stood out. His analytical skills and technical expertise in testing allowed him to quickly take on key responsibilities within the team.",
-        pinned: true,
         summary: "John has a deep understanding of QA processes and a commitment to excellence that always stands out. He pairs sharp analytical skills with strong technical expertise in testing. That combination let him take on key responsibilities within the team quickly. He grows into responsibility fast.",
         name: "DakshnaPrasanth N",
         jobTitle: "QA Lead, Vaken"
       },
       {
-        // not pinned: shown after "Show all". Add  pinned: true,  to show it by default.
         quote: "I am writing to wholeheartedly recommend John Vianny for the position of Senior QA Engineer. I had the pleasure of working closely with John Vianny as a Senior QA Engineer. John Vianny consistently demonstrated exceptional skills in Testing. Their bug finding and completion of the task on time made them a valuable asset to our team. I am confident that John Vianny will be a valuable asset to testing team.",
         summary: "John is an exceptionally skilled tester and a valuable asset to any QA team. He is sharp at finding bugs and completes his tasks on time, every time. Having worked closely with him, I wholeheartedly recommend him for a Senior QA Engineer role. I'm confident he will strengthen any testing team he joins.",
         name: "Selvakumar Ramasamy",

@@ -3,7 +3,7 @@
 # Build: writes the link-preview tags (Netlify provides the site address in the URL variable),
 # then copies only the files the site needs into dist/ so scripts, README and git files are not published.
 [build]
-  command = "node scripts/build-meta.js && rm -rf dist && mkdir dist && cp -R index.html content.js style.css og-image.png vendor assets resume dist/"
+  command = "node scripts/build-meta.js && rm -rf dist && mkdir dist && cp -R index.html 404.html app.js glass.js content.js style.css og-image.png favicon.svg favicon.ico apple-touch-icon.png robots.txt sitemap.xml vendor assets resume dist/"
   publish = "dist"
 
 [build.environment]
@@ -17,9 +17,18 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "DENY"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    # Scripts only from this site (no inline scripts). Inline style attributes are needed by the page and the glass effect;
+    # data:/blob: images are used by the glass snapshot. Tested locally with this exact policy: no violations.
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
 
 # Third-party libraries never change in place, so they can be cached for a long time.
 [[headers]]
   for = "/vendor/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# The resume is replaced in place, so browsers must always check for a newer copy.
+[[headers]]
+  for = "/resume/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
