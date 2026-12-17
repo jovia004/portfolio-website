@@ -168,12 +168,12 @@ window.SITE = {
           { label: "Repository", href: "https://github.com/jovia004/playwright-ui-suite", hidden: true }
         ],
         code: [
-          "{c|// log in once, seed the cart, test checkout}",
+          "{c|// log in once, seed cart, test checkout}",
           "test.use({ user: {s|'standard'} })",
-          "test({s|'rejects a missing postal code'}, {k|async} () => {",
+          "test({s|'no postal code'}, {k|async} () => {",
           "  {k|await} seedCart(page, [{s|'bolt-t-shirt'}])",
-          "  {k|await} checkout.continueWith(noPostalCode)",
-          "  {k|await} expect(checkout.error).toBeVisible()",
+          "  {k|await} checkout.submit(noPostalCode)",
+          "  {k|await} expect(error).toBeVisible()",
           "})"
         ]
       },
@@ -192,8 +192,8 @@ window.SITE = {
           { label: "Repository", href: "https://github.com/jovia004/playwright-api-suite", hidden: true }
         ],
         code: [
-          "{c|// every body is checked against a schema}",
-          "{k|const} res = {k|await} bookings.create(booking)",
+          "{c|// every body checked against a schema}",
+          "{k|const} res = {k|await} api.create(booking)",
           "expectStatus(res, {a|200})",
           "BookingSchema.parse({k|await} res.json())",
           "{c|// teardown deletes what the test made}"

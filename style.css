@@ -157,6 +157,7 @@ h1 em{font-style:normal;color:var(--accent);
 .code .bar i:nth-child(2){background:#a8dadc}
 .code .bar i:nth-child(3){background:#457b9d}
 .code pre{margin:0;padding:16px 20px;overflow-x:auto;color:#dcebf0}
+.project .code pre{font-size:13px;padding:16px 18px}   /* the project panels are narrower than the card beside them */
 .k{color:#a8dadc}.s{color:#d8f0cf}.c{color:#9db8d0}.a{color:#ff9aa2}
 
 section{padding:72px 0}
@@ -166,7 +167,8 @@ h2::after{content:"";display:block;width:44px;height:4px;border-radius:4px;backg
 .sub{color:var(--muted);max-width:640px;margin:0 0 40px}
 
 /* ---------- projects: alternating grid ---------- */
-.project{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-bottom:56px}
+.project{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:40px;align-items:center;margin-bottom:56px}
+.project:nth-child(even){grid-template-columns:minmax(0,1.28fr) minmax(0,.72fr)}   /* code panel narrower, card wider, on either side */
 .project:nth-child(even) .visual{order:2}
 .pcard,.wcard{padding:30px;border-radius:var(--radius)}
 .tag{display:inline-block;font:600 12px/1 ui-monospace,Menlo,monospace;color:var(--accent);padding:7px 12px;border-radius:99px;margin-bottom:14px}
@@ -400,6 +402,7 @@ h2::after{width:52px;background:linear-gradient(90deg,var(--red),#f08a92)}
 .hero-grid>*,.project>*{min-width:0}   /* let wide code lines scroll inside their panel instead of widening the page */
 @media (max-width:860px){
   .hero-grid,.project{grid-template-columns:1fr;gap:28px}
+  .project:nth-child(even){grid-template-columns:1fr}
   .project:nth-child(even) .visual{order:0}
   .pcard,.wcard{padding:24px}
   .steps{grid-template-columns:1fr 1fr}
