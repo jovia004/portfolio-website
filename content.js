@@ -311,16 +311,26 @@ window.SITE = {
     ]
   },
 
+  // Skills: one panel, a row per group. An item is plain text, or { name, logo } where logo is a file
+  // name in assets/logos/skills/ (official logos, coloured in their brand colour).
   skills: {
     title: "Skills",
-    sub: "Automation and leadership first.",
+    sub: "Tools and disciplines I work with.",
     groups: [
-      { title: "Test automation",      items: ["Playwright","Typescript", "Selenium", "API Automation"] },
-      { title: "Performance & CI/CD",  items: ["JMeter", "k6", "GitLab", "Jenkins", "GCP logs"] },
-      { title: "AI-assisted QA",       items: ["LLM test design", "Custom MCP agents", "Eval harnesses"] },
-      { title: "Quality leadership",   items: ["Test strategy", "Mentoring", "Release validation", "Defect triage"] },
-      { title: "Process",              items: ["Agile / Scrum", "Jira", "Reporting & metrics"] },
-      { title: "Languages",            items: ["JavaScript", "Python", "Java"] }
+      { title: "Automation & AI", items: [
+        { name: "Playwright", logo: "playwright" }, { name: "Selenium", logo: "selenium" }, "API automation",
+        { name: "Claude Agent SDK", logo: "claude" }, { name: "MCP agents", logo: "mcp" }, "LLM test design", "Eval harnesses"] },
+      { title: "API & performance", items: [
+        { name: "Postman", logo: "postman" }, "Schema / contract checks",
+        { name: "JMeter", logo: "apachejmeter" }, { name: "k6", logo: "k6" }] },
+      { title: "CI/CD & tooling", items: [
+        { name: "GitLab", logo: "gitlab" }, { name: "Jenkins", logo: "jenkins" }, { name: "GitHub Actions", logo: "githubactions" },
+        { name: "GCP Logs", logo: "googlecloud" }, { name: "Jira", logo: "jira" }] },
+      { title: "Languages & data", items: [
+        { name: "TypeScript", logo: "typescript" }, { name: "JavaScript", logo: "javascript" }, { name: "Python", logo: "python" },
+        { name: "Java", logo: "openjdk" }, { name: "pytest", logo: "pytest" }, "SQL"] },
+      { title: "Leadership & process", items: [
+        "Test strategy", "Mentoring", "Release validation", "Defect triage", "Agile / Scrum", "Reporting & metrics"] }
     ]
   },
 

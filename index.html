@@ -14,7 +14,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="John Vianny | AI-Powered QA Engineer · QA Lead">
   <meta name="twitter:description" content="John Vianny, AI-Powered QA Engineer and QA Lead. Playwright and API automation, quality leadership and agentic QA workflows for reliable, faster releases.">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"John Vianny","jobTitle":"QA Lead","description":"John Vianny, AI-Powered QA Engineer and QA Lead. Playwright and API automation, quality leadership and agentic QA workflows for reliable, faster releases.","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/in/johnvianny4","https://github.com/jovia004"],"knowsAbout":["Playwright","Typescript","Selenium","API Automation","JMeter","k6","GitLab","Jenkins","GCP logs","LLM test design","Custom MCP agents","Eval harnesses","Test strategy","Mentoring","Release validation","Defect triage","Agile / Scrum","Jira","Reporting & metrics","JavaScript","Python","Java"],"alumniOf":{"@type":"CollegeOrUniversity","name":"K. Ramakrishnan College of Technology"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"John Vianny","jobTitle":"QA Lead","description":"John Vianny, AI-Powered QA Engineer and QA Lead. Playwright and API automation, quality leadership and agentic QA workflows for reliable, faster releases.","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/in/johnvianny4","https://github.com/jovia004"],"knowsAbout":["Playwright","Selenium","API automation","Claude Agent SDK","MCP agents","LLM test design","Eval harnesses","Postman","Schema / contract checks","JMeter","k6","GitLab","Jenkins","GitHub Actions","GCP Logs","Jira","TypeScript","JavaScript","Python","Java","pytest","SQL","Test strategy","Mentoring","Release validation","Defect triage","Agile / Scrum","Reporting & metrics"],"alumniOf":{"@type":"CollegeOrUniversity","name":"K. Ramakrishnan College of Technology"}}</script>
   <!-- META:END -->
 <meta name="theme-color" content="#f1faee">
 <link rel="stylesheet" href="style.css">
@@ -306,12 +306,17 @@
     main.appendChild(section('certifications', 'alt', [heading(C.title, C.sub), wall]));
   }
 
-  /* skills */
-  var sk = el('div', { class: 'skills stagger' });
+  /* skills: one panel, a row per group (label left, logo chips right) */
+  var sk = el('div', { class: 'skillbox rv' });
   S.skills.groups.forEach(function (g) {
     var chips = el('ul', { class: 'chips' });
-    g.items.forEach(function (i) { chips.appendChild(el('li', null, i)); });
-    sk.appendChild(el('div', { class: 'skill' }, el('h3', null, g.title), chips));
+    g.items.forEach(function (i) {
+      var name = typeof i === 'string' ? i : i.name;
+      chips.appendChild(el('li', null,
+        i.logo ? el('img', { src: 'assets/logos/skills/' + i.logo + '.svg', alt: '', width: '14', height: '14', loading: 'lazy' }) : null,
+        name));
+    });
+    sk.appendChild(el('div', { class: 'srow' }, el('h3', null, g.title), chips));
   });
   main.appendChild(section('skills', '', [heading(S.skills.title, S.skills.sub), sk]));
 

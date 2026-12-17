@@ -53,7 +53,7 @@ const person = {
   name: P.name, jobTitle: P.role, description: M.description,
   address: { '@type': 'PostalAddress', addressLocality: (P.location || '').split(',')[0], addressCountry: 'IN' },
   sameAs: [P.linkedin, P.github].filter(Boolean),
-  knowsAbout: [].concat.apply([], (S.skills.groups || []).map(g => g.items))
+  knowsAbout: [].concat.apply([], (S.skills.groups || []).map(g => g.items.map(i => typeof i === 'string' ? i : i.name)))
 };
 if (base) person.url = base + '/';
 const E = S.experience && S.experience.education;
