@@ -51,8 +51,11 @@ This repo is the source of my portfolio website. It is a plain static site. The 
 |---|---|
 | `content.js` | All text and links. This is the only file I edit to update the site. |
 | `style.css` | Colours, fonts and layout. The palette is the variables at the top. |
-| `index.html` | The page skeleton and the small script that builds the page from `content.js`. |
-| `scripts/` | `build-meta.js` writes the link-preview tags into `index.html`; `make-og-image.py` draws `og-image.png`. |
+| `index.html` | The page skeleton. `app.js` builds the page from `content.js`; `glass.js` adds the liquid-glass effect. (Scripts live in their own files so the Content-Security-Policy can allow only this site's scripts.) |
+| `404.html`, `robots.txt`, `sitemap.xml` | Not-found page, crawler rules and sitemap. If the site address changes, update it in `robots.txt` and `sitemap.xml`. |
+| `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Site icons, drawn by `scripts/make-favicon.py`. |
+| `docs/` | QA reports. Not published to the site. |
+| `scripts/` | `build-meta.js` writes the link-preview tags and the no-JavaScript fallback into `index.html`; `make-og-image.py` draws `og-image.png`; `make-favicon.py` draws the site icons. |
 | `og-image.png` | The 1200x630 picture shown when the site link is shared. |
 | `vendor/` | Third-party libraries for the liquid-glass effect ([liquid-glass-js](https://github.com/dashersw/liquid-glass-js) and html2canvas, both MIT). See `vendor/README.md`. |
 

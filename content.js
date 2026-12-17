@@ -66,7 +66,7 @@ window.SITE = {
     // Stats strip under the buttons. count: "certifications" or "recommendations" fills the number in automatically.
     stats: [
       { value: "10+", label: "years in QA" },
-      { value: "4",   label: "years leading a QA team" },
+      { value: "5+",  label: "years leading a QA team" },
       { count: "certifications",  label: "certifications" },
       { count: "recommendations", label: "recommendations" }
     ],
@@ -268,7 +268,7 @@ window.SITE = {
         company: "Vaken Technologies",
         period: "2020 – 2024",
         text: "Led a four-person team across the full testing lifecycle. I built Selenium automation that reduced manual regression effort by 30% and added automated suites to the CI/CD pipeline.",
-        stack: ["Selenium", "Java", "Jenkins", "GitLab", "JIRA"]
+        stack: ["Selenium", "Java", "Jenkins", "GitLab", "Jira"]
       },
       {
         role: "Junior Engineer, QA",
@@ -342,17 +342,15 @@ window.SITE = {
         quote: "John was a key part of our Loyalty team at Liven. He owned quality across our services and stepped up as Incident Commander during critical incidents, handling them with calm, clear coordination. He's a reliable, proactive QA and automation engineer, and any team would be lucky to have him.",
         summary: "John was a key part of the Loyalty team at Liven, owning quality across our services. During critical incidents he stepped up as Incident Commander, coordinating the response calmly and clearly. He is a reliable, proactive QA and automation engineer. Any team would be lucky to have him.",
         name: "Harish Nikhil",
-        jobTitle: "Senior Product Manager, Liven"
+        jobTitle: "Senior Product Manager, Nomni"
       },
       {
         quote: "I had the pleasure of working with John in QA, and he is someone you can truly rely on. He has a sharp eye for detail, brings strong testing and automation skills, and stays calm when issues come up. He is always ready to help his teammates, and I would happily recommend him to any team that cares about quality.",
         name: "Shwetha RM",
-        jobTitle: "Sr. QA Engineer, Nomni"
+        jobTitle: "Senior QA Engineer, Nomni"
       },
       {
         quote: "I had the pleasure of working with John on multiple Ordering Services projects, tickets, and releases. He is a collaborative and dependable team player who communicates effectively with developers and consistently demonstrates a strong commitment to delivering quality work. I highly recommend John for his professionalism, teamwork, and dedication.",
-        // the card leaves out the internal team name; everything else is his wording
-        summary: "I had the pleasure of working with John on multiple projects, tickets, and releases. He is a collaborative and dependable team player who communicates effectively with developers and consistently demonstrates a strong commitment to delivering quality work. I highly recommend John for his professionalism, teamwork, and dedication.",
         name: "Amit Karmacharya",
         jobTitle: "Senior Full-Stack Engineer, Nomni"
       },
