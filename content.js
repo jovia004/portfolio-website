@@ -355,6 +355,11 @@ window.SITE = {
         jobTitle: "Senior Full-Stack Engineer, Nomni"
       },
       {
+        quote: "I had the pleasure of working closely with John on the Ordering Services project. He consistently demonstrated exceptional attention to detail, identifying edge cases early and communicating findings clearly to the development team. His thoroughness and commitment to quality directly contributed to smoother, more reliable releases, and he comes highly recommended for any engineering organization.",
+        name: "Sushil Shrestha",
+        jobTitle: "Senior Software Engineer, Nomni"
+      },
+      {
         quote: "John was a good QA to work with at Liven. He is detail-oriented, dependable, and consistently supportive of the team, making collaboration seamless and keeping quality standards high. I highly recommend John to any team looking for a dedicated QA.",
         name: "Yudha Maulana Ahmad",
         jobTitle: "SDET, Nomni"
