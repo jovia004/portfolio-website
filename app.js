@@ -282,8 +282,9 @@
   });
   main.appendChild(section('skills', '', [heading(S.skills.title, S.skills.sub), sk]));
 
-  /* testimonials: one row scrolling right to left. It pauses while the mouse is over it (a tap pauses it on phones),
-     and can be moved by hand: trackpad swipe, Shift + mouse wheel, dragging with the mouse, or touch.
+  /* testimonials: one row scrolling right to left. It keeps moving while the mouse is over it (a tap pauses it on phones),
+     and can be moved by hand: trackpad swipe, Shift + mouse wheel, dragging with the mouse, or touch. While the visitor
+     moves it, the auto-scroll lets go, then carries on from where they left it about a second later.
      The cards are drawn twice so the loop is seamless; the copy is hidden from screen readers and the keyboard. */
   var T = S.testimonials.items;
   var track = el('div', { class: 'mq-track' });
@@ -300,7 +301,10 @@
   main.appendChild(section('testimonials', 'alt', [heading(S.testimonials.title, S.testimonials.sub, 't-h'), mq], { 'aria-labelledby': 't-h' }));
   (function () {
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;   /* no auto-scroll, no copies: a plain scroller */
-    var hovered = false, tapPaused = false, dragging = false, onScreen = true;
+    var kbFocus = false, tapPaused = false, dragging = false, touching = false, onScreen = true;
+    var handUntil = 0;                                                    /* auto-scroll waits until this time after a manual move */
+    var RESUME_MS = 1000;
+    function byHand() { handUntil = performance.now() + RESUME_MS; }
     var pos = 0, last = 0, setByUs = -1;
     function half() { return track.scrollWidth / 2; }                     /* width of one full set of cards (incl. gap) */
     function speed() { return half() / (T.length * 7); }                  /* about 7 seconds per card, in px per second */
@@ -311,12 +315,12 @@
       else if (mq.scrollLeft <= 0 && h) mq.scrollLeft += h;
     }
     mq.addEventListener('scroll', function () {
-      if (Math.abs(mq.scrollLeft - setByUs) > 1) { wrap(); pos = mq.scrollLeft; }   /* moved by the visitor: follow them */
+      if (Math.abs(mq.scrollLeft - setByUs) > 1) { wrap(); pos = mq.scrollLeft; byHand(); }   /* moved by the visitor: follow them */
     }, { passive: true });
     function tick(t) {
       var dt = last ? Math.min(t - last, 64) / 1000 : 0;
       last = t;
-      if (!hovered && !tapPaused && !dragging && onScreen && !document.hidden) {
+      if (!kbFocus && !tapPaused && !dragging && !touching && t > handUntil && onScreen && !document.hidden) {
         pos += speed() * dt;
         var h = half();
         if (pos >= h) pos -= h;
@@ -326,10 +330,14 @@
       requestAnimationFrame(tick);
     }
     if (!still) requestAnimationFrame(tick);
-    mq.addEventListener('mouseenter', function () { hovered = true; });
-    mq.addEventListener('mouseleave', function () { hovered = false; });
-    mq.addEventListener('focusin', function () { hovered = true; });
-    mq.addEventListener('focusout', function () { hovered = false; });
+    /* keyboard users who tab to the row get it held still so they can read and arrow through it */
+    mq.addEventListener('focusin', function () { kbFocus = mq.matches(':focus-visible'); });
+    mq.addEventListener('focusout', function () { kbFocus = false; });
+    /* touch: let the finger (and the glide after it) move the row without the auto-scroll pulling against it */
+    mq.addEventListener('touchstart', function () { touching = true; }, { passive: true });
+    function endTouch() { touching = false; byHand(); }
+    mq.addEventListener('touchend', endTouch, { passive: true });
+    mq.addEventListener('touchcancel', endTouch, { passive: true });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (en) { onScreen = en[0].isIntersecting; }).observe(mq);
     }
@@ -346,7 +354,7 @@
       if (Math.abs(dx) > 3) { moved = true; mq.classList.add('dragging'); }
       if (moved) { mq.scrollLeft = startLeft - dx; wrap(); startLeft = mq.scrollLeft + dx; pos = mq.scrollLeft; }
     });
-    function endDrag() { dragging = false; mq.classList.remove('dragging'); }
+    function endDrag() { if (dragging && moved) byHand(); dragging = false; mq.classList.remove('dragging'); }
     mq.addEventListener('pointerup', endDrag);
     mq.addEventListener('pointercancel', endDrag);
     mq.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
@@ -356,7 +364,7 @@
     }
     /* Shift + mouse wheel scrolls sideways in every browser */
     mq.addEventListener('wheel', function (e) {
-      if (e.shiftKey && !e.deltaX && e.deltaY) { e.preventDefault(); mq.scrollLeft += e.deltaY; }
+      if (e.shiftKey && !e.deltaX && e.deltaY) { e.preventDefault(); byHand(); mq.scrollLeft += e.deltaY; }
     }, { passive: false });
   })();
 
