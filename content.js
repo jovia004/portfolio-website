@@ -345,6 +345,11 @@ window.SITE = {
         jobTitle: "Senior Product Manager, Nomni"
       },
       {
+        quote: "John is one of the most dependable and thorough QA professionals I have worked with. In fast-paced product environments dealing with complex POS integrations and ordering services, John consistently delivers rigorous testing, catches subtle edge cases early, and communicates issues clearly with engineering and product leads. His attention to detail, reliability during critical releases, and collaborative spirit make him an indispensable asset to any software team.",
+        name: "Vivek Sharma",
+        jobTitle: "Director of Product, Nomni"
+      },
+      {
         quote: "I had the pleasure of working with John in QA, and he is someone you can truly rely on. He has a sharp eye for detail, brings strong testing and automation skills, and stays calm when issues come up. He is always ready to help his teammates, and I would happily recommend him to any team that cares about quality.",
         name: "Shwetha RM",
         jobTitle: "Senior QA Engineer, Nomni"
