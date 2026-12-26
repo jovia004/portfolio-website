@@ -63,12 +63,13 @@ window.SITE = {
     lead: "I lead quality for product and microservices teams. I build the automation, performance and CI/CD safety nets that let teams ship faster, with fewer surprises in production.",
     primaryButton:   { label: "View projects", href: "#projects" },
     secondaryButton: { label: "Get in touch",  href: "#contact" },
-    // Stats strip under the buttons. count: "certifications" or "recommendations" fills the number in automatically.
+    // Stats strip under the buttons. count: "certifications" or "recommendations" fills the number in automatically;
+    // value: a fixed figure you change by hand (recommendations is fixed at "8+" and only updated when you choose).
     stats: [
       { value: "10+", label: "years in QA" },
       { value: "5+",  label: "years leading a QA team" },
       { count: "certifications",  label: "certifications" },
-      { count: "recommendations", label: "recommendations" }
+      { value: "8+", label: "recommendations" }
     ],
     code: [
       "{c|// every release, automatically}",
