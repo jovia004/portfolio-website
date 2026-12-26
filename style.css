@@ -262,7 +262,7 @@ h2::after{content:"";display:block;width:44px;height:4px;border-radius:4px;backg
 .bface.logo::after{content:"";position:absolute;inset:7px;border-radius:50%;border:1.5px dashed currentColor;opacity:.38}
 .bface.logo img{width:54px;height:54px;object-fit:contain}
 /* official badge picture */
-.bface.pic{object-fit:cover;border:4px solid #fff}
+.bface.pic{object-fit:cover}   /* no white ring: the badge picture sits on its own */
 .bt{font-size:16px;line-height:1.35}
 .bi{color:var(--muted);font-size:14px;line-height:1.4}
 .bv{margin-top:6px;font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;color:var(--accent)}
