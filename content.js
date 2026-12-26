@@ -304,6 +304,8 @@ window.SITE = {
         issued: "Dec 2026", href: "https://academy.claude.com/verify/260be1fb2f580a57d8c3dd865ae6830e" },
       { title: "Introduction to Model Context Protocol", issuer: "Anthropic", image: "assets/badges/introduction-to-mcp.webp",
         issued: "Dec 2026", href: "https://academy.claude.com/verify/c595fa039cd1e2235cb866eb1aca46d9" },
+      { title: "Generative AI Fundamentals", issuer: "Databricks Academy", image: "assets/badges/databricks-generative-ai-fundamentals.webp",
+        issued: "Dec 2026", href: "https://www.credential.net/6eb6a96c-65f9-4ce7-9d1d-70b4d407d7f2" },
       { title: "AI Foundations", issuer: "OpenAI Academy", image: "assets/badges/openai-ai-foundations.webp" },
       { title: "Atlassian Agile Project Management Professional Certificate", issuer: "Atlassian", logo: "assets/logos/atlassian.svg", color: "#0052CC" },
       { title: "Software Testing Foundations: Integrating AI into the Quality Process", issuer: "LinkedIn Learning", logo: "assets/logos/linkedin.svg", color: "#0A66C2" },
