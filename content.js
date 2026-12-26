@@ -291,6 +291,7 @@ window.SITE = {
 
   // Badge wall. Each item shows a badge: use "image" for the official badge picture, otherwise
   // "logo" (the issuer's logo, in assets/logos/). "href" (optional) links to the verification page.
+  // "shaped: true" for a badge picture that isn't round (e.g. a shield): shown whole, with a shadow that follows its shape.
   certifications: {
     title: "Certifications",
     sub: "Courses and certificates I have completed.",
@@ -305,7 +306,7 @@ window.SITE = {
         issued: "Dec 2026", href: "https://academy.claude.com/verify/260be1fb2f580a57d8c3dd865ae6830e" },
       { title: "Introduction to Model Context Protocol", issuer: "Anthropic", image: "assets/badges/introduction-to-mcp.webp",
         issued: "Dec 2026", href: "https://academy.claude.com/verify/c595fa039cd1e2235cb866eb1aca46d9" },
-      { title: "Generative AI Fundamentals", issuer: "Databricks Academy", image: "assets/badges/databricks-generative-ai-fundamentals.webp",
+      { title: "Generative AI Fundamentals", issuer: "Databricks Academy", image: "assets/badges/databricks-generative-ai-fundamentals.webp", shaped: true,
         issued: "Dec 2026", href: "https://www.credential.net/6eb6a96c-65f9-4ce7-9d1d-70b4d407d7f2" },
       { title: "AI Foundations", issuer: "OpenAI Academy", image: "assets/badges/openai-ai-foundations.webp",
         issued: "Dec 2026", href: "https://www.credential.net/e03585fc-56ce-4f51-881c-9371435f9670" },

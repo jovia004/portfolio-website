@@ -252,7 +252,7 @@
     var wall = el('ul', { class: 'badges stagger' });
     C.items.forEach(function (c) {
       var face = c.image
-        ? el('img', { class: 'bface pic', src: c.image, alt: '', width: '480', height: '480', loading: 'lazy' })
+        ? el('img', { class: 'bface pic' + (c.shaped ? ' shaped' : ''), src: c.image, alt: '', width: '480', height: '480', loading: 'lazy' })
         : el('span', { class: 'bface logo', style: c.color ? '--brand:' + c.color : '' },
             el('img', { src: c.logo, alt: '', width: '64', height: '64', loading: 'lazy' }));
       var body = [el('span', { class: 'medal' }, face),
