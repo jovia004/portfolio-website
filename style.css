@@ -262,7 +262,9 @@ h2::after{content:"";display:block;width:44px;height:4px;border-radius:4px;backg
 .bface.logo::after{content:"";position:absolute;inset:7px;border-radius:50%;border:1.5px dashed currentColor;opacity:.38}
 .bface.logo img{width:54px;height:54px;object-fit:contain}
 /* official badge picture */
-.bface.pic{object-fit:cover;border:4px solid #fff}
+.bface.pic{object-fit:cover}   /* no white ring: the badge picture sits on its own */
+/* a badge that isn't round (e.g. a shield, transparent background): shown whole, shadow follows its outline */
+.bface.pic.shaped{border-radius:0;object-fit:contain;box-shadow:none;filter:drop-shadow(0 10px 12px rgba(29,53,87,.22))}
 .bt{font-size:16px;line-height:1.35}
 .bi{color:var(--muted);font-size:14px;line-height:1.4}
 .bv{margin-top:6px;font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;color:var(--accent)}
@@ -348,6 +350,10 @@ footer.site .wrap{padding-right:76px}            /* clear of the floating back-t
   background:var(--text);color:#fff;font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
 .ficon .tip::after{content:"";position:absolute;top:100%;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:var(--text)}
 .ficon:hover .tip,.ficon:focus-visible .tip{opacity:1;transform:translate(-50%,0)}
+/* the last footer icon sits at the right edge: its label lines up with the icon's right side so it never sticks out */
+.ficons .ficon:last-child .tip{left:auto;right:0;transform:translate(0,4px)}
+.ficons .ficon:last-child .tip::after{left:auto;right:16px;margin-left:0}
+.ficons .ficon:last-child:hover .tip,.ficons .ficon:last-child:focus-visible .tip{transform:translate(0,0)}
 .fcopy{margin:0;font-size:14px;letter-spacing:.01em}
 @media (max-width:560px){footer.site .wrap{padding-right:14px}.fcopy{font-size:13px}}
 
@@ -510,8 +516,8 @@ section.xp{padding-top:8px}
   letter-spacing:.04em;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
 .crow-copy .tip::after{content:"";position:absolute;right:100%;top:50%;margin-top:-5px;border:5px solid transparent;border-right-color:var(--text)}
 .crow-copy:hover .tip,.crow-copy:focus-visible .tip,.crow-copy.show-tip .tip{opacity:1;transform:translate(0,-50%)}
-/* phones: no room on the right, so the label sits to the left of the button */
-@media (max-width:560px){
+/* phones and narrow windows (up to 860px): no room on the right, so the label sits to the left of the button */
+@media (max-width:860px){
   .crow-copy .tip{left:auto;right:calc(100% + 12px);transform:translate(4px,-50%)}
   .crow-copy .tip::after{right:auto;left:100%;border-right-color:transparent;border-left-color:var(--text)}
 }

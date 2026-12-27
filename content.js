@@ -63,12 +63,13 @@ window.SITE = {
     lead: "I lead quality for product and microservices teams. I build the automation, performance and CI/CD safety nets that let teams ship faster, with fewer surprises in production.",
     primaryButton:   { label: "View projects", href: "#projects" },
     secondaryButton: { label: "Get in touch",  href: "#contact" },
-    // Stats strip under the buttons. count: "certifications" or "recommendations" fills the number in automatically.
+    // Stats strip under the buttons. count: "certifications" or "recommendations" fills the number in automatically;
+    // value: a fixed figure you change by hand (recommendations is fixed at "8+" and only updated when you choose).
     stats: [
       { value: "10+", label: "years in QA" },
       { value: "5+",  label: "years leading a QA team" },
       { count: "certifications",  label: "certifications" },
-      { count: "recommendations", label: "recommendations" }
+      { value: "8+", label: "recommendations" }
     ],
     code: [
       "{c|// every release, automatically}",
@@ -290,6 +291,7 @@ window.SITE = {
 
   // Badge wall. Each item shows a badge: use "image" for the official badge picture, otherwise
   // "logo" (the issuer's logo, in assets/logos/). "href" (optional) links to the verification page.
+  // "shaped: true" for a badge picture that isn't round (e.g. a shield): shown whole, with a shadow that follows its shape.
   certifications: {
     title: "Certifications",
     sub: "Courses and certificates I have completed.",
@@ -304,7 +306,10 @@ window.SITE = {
         issued: "Dec 2026", href: "https://academy.claude.com/verify/260be1fb2f580a57d8c3dd865ae6830e" },
       { title: "Introduction to Model Context Protocol", issuer: "Anthropic", image: "assets/badges/introduction-to-mcp.webp",
         issued: "Dec 2026", href: "https://academy.claude.com/verify/c595fa039cd1e2235cb866eb1aca46d9" },
-      { title: "AI Foundations", issuer: "OpenAI Academy", image: "assets/badges/openai-ai-foundations.webp" },
+      { title: "Generative AI Fundamentals", issuer: "Databricks Academy", image: "assets/badges/databricks-generative-ai-fundamentals.webp", shaped: true,
+        issued: "Dec 2026", href: "https://www.credential.net/6eb6a96c-65f9-4ce7-9d1d-70b4d407d7f2" },
+      { title: "AI Foundations", issuer: "OpenAI Academy", image: "assets/badges/openai-ai-foundations.webp",
+        issued: "Dec 2026", href: "https://www.credential.net/e03585fc-56ce-4f51-881c-9371435f9670" },
       { title: "Atlassian Agile Project Management Professional Certificate", issuer: "Atlassian", logo: "assets/logos/atlassian.svg", color: "#0052CC" },
       { title: "Software Testing Foundations: Integrating AI into the Quality Process", issuer: "LinkedIn Learning", logo: "assets/logos/linkedin.svg", color: "#0A66C2" },
       { title: "Programming in Java", issuer: "Oracle", logo: "assets/logos/oracle.svg", color: "#C74634" }
@@ -334,20 +339,20 @@ window.SITE = {
     ]
   },
 
+  // Recommendations show in this order, newest first: add a new one at the top of the list.
   testimonials: {
     title: "What colleagues say",
     sub: "Recommendations from my LinkedIn profile",
     items: [
       {
-        quote: "John was a key part of our Loyalty team at Liven. He owned quality across our services and stepped up as Incident Commander during critical incidents, handling them with calm, clear coordination. He's a reliable, proactive QA and automation engineer, and any team would be lucky to have him.",
-        summary: "John was a key part of the Loyalty team at Liven, owning quality across our services. During critical incidents he stepped up as Incident Commander, coordinating the response calmly and clearly. He is a reliable, proactive QA and automation engineer. Any team would be lucky to have him.",
-        name: "Harish Nikhil",
-        jobTitle: "Senior Product Manager, Nomni"
+        quote: "John is one of the most dependable and thorough QA professionals I have worked with. In fast-paced product environments dealing with complex POS integrations and ordering services, John consistently delivers rigorous testing, catches subtle edge cases early, and communicates issues clearly with engineering and product leads. His attention to detail, reliability during critical releases, and collaborative spirit make him an indispensable asset to any software team.",
+        name: "Vivek Sharma",
+        jobTitle: "Director of Product, Nomni"
       },
       {
-        quote: "I had the pleasure of working with John in QA, and he is someone you can truly rely on. He has a sharp eye for detail, brings strong testing and automation skills, and stays calm when issues come up. He is always ready to help his teammates, and I would happily recommend him to any team that cares about quality.",
-        name: "Shwetha RM",
-        jobTitle: "Senior QA Engineer, Nomni"
+        quote: "I had the pleasure of working closely with John on the Ordering Services project. He consistently demonstrated exceptional attention to detail, identifying edge cases early and communicating findings clearly to the development team. His thoroughness and commitment to quality directly contributed to smoother, more reliable releases, and he comes highly recommended for any engineering organization.",
+        name: "Sushil Shrestha",
+        jobTitle: "Senior Software Engineer, Nomni"
       },
       {
         quote: "I had the pleasure of working with John on multiple Ordering Services projects, tickets, and releases. He is a collaborative and dependable team player who communicates effectively with developers and consistently demonstrates a strong commitment to delivering quality work. I highly recommend John for his professionalism, teamwork, and dedication.",
@@ -358,6 +363,17 @@ window.SITE = {
         quote: "John was a good QA to work with at Liven. He is detail-oriented, dependable, and consistently supportive of the team, making collaboration seamless and keeping quality standards high. I highly recommend John to any team looking for a dedicated QA.",
         name: "Yudha Maulana Ahmad",
         jobTitle: "SDET, Nomni"
+      },
+      {
+        quote: "I had the pleasure of working with John in QA, and he is someone you can truly rely on. He has a sharp eye for detail, brings strong testing and automation skills, and stays calm when issues come up. He is always ready to help his teammates, and I would happily recommend him to any team that cares about quality.",
+        name: "Shwetha RM",
+        jobTitle: "Senior QA Engineer, Nomni"
+      },
+      {
+        quote: "John was a key part of our Loyalty team at Liven. He owned quality across our services and stepped up as Incident Commander during critical incidents, handling them with calm, clear coordination. He's a reliable, proactive QA and automation engineer, and any team would be lucky to have him.",
+        summary: "John was a key part of the Loyalty team at Liven, owning quality across our services. During critical incidents he stepped up as Incident Commander, coordinating the response calmly and clearly. He is a reliable, proactive QA and automation engineer. Any team would be lucky to have him.",
+        name: "Harish Nikhil",
+        jobTitle: "Senior Product Manager, Nomni"
       },
       {
         quote: "John's dedication and proactive approach make him a valuable team member. He consistently goes above and beyond to deliver high-quality results.",
