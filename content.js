@@ -339,30 +339,15 @@ window.SITE = {
     ]
   },
 
+  // Recommendations show in this order, newest first: add a new one at the top of the list.
   testimonials: {
     title: "What colleagues say",
     sub: "Recommendations from my LinkedIn profile",
     items: [
       {
-        quote: "John was a key part of our Loyalty team at Liven. He owned quality across our services and stepped up as Incident Commander during critical incidents, handling them with calm, clear coordination. He's a reliable, proactive QA and automation engineer, and any team would be lucky to have him.",
-        summary: "John was a key part of the Loyalty team at Liven, owning quality across our services. During critical incidents he stepped up as Incident Commander, coordinating the response calmly and clearly. He is a reliable, proactive QA and automation engineer. Any team would be lucky to have him.",
-        name: "Harish Nikhil",
-        jobTitle: "Senior Product Manager, Nomni"
-      },
-      {
         quote: "John is one of the most dependable and thorough QA professionals I have worked with. In fast-paced product environments dealing with complex POS integrations and ordering services, John consistently delivers rigorous testing, catches subtle edge cases early, and communicates issues clearly with engineering and product leads. His attention to detail, reliability during critical releases, and collaborative spirit make him an indispensable asset to any software team.",
         name: "Vivek Sharma",
         jobTitle: "Director of Product, Nomni"
-      },
-      {
-        quote: "I had the pleasure of working with John in QA, and he is someone you can truly rely on. He has a sharp eye for detail, brings strong testing and automation skills, and stays calm when issues come up. He is always ready to help his teammates, and I would happily recommend him to any team that cares about quality.",
-        name: "Shwetha RM",
-        jobTitle: "Senior QA Engineer, Nomni"
-      },
-      {
-        quote: "I had the pleasure of working with John on multiple Ordering Services projects, tickets, and releases. He is a collaborative and dependable team player who communicates effectively with developers and consistently demonstrates a strong commitment to delivering quality work. I highly recommend John for his professionalism, teamwork, and dedication.",
-        name: "Amit Karmacharya",
-        jobTitle: "Senior Full-Stack Engineer, Nomni"
       },
       {
         quote: "I had the pleasure of working closely with John on the Ordering Services project. He consistently demonstrated exceptional attention to detail, identifying edge cases early and communicating findings clearly to the development team. His thoroughness and commitment to quality directly contributed to smoother, more reliable releases, and he comes highly recommended for any engineering organization.",
@@ -370,9 +355,25 @@ window.SITE = {
         jobTitle: "Senior Software Engineer, Nomni"
       },
       {
+        quote: "I had the pleasure of working with John on multiple Ordering Services projects, tickets, and releases. He is a collaborative and dependable team player who communicates effectively with developers and consistently demonstrates a strong commitment to delivering quality work. I highly recommend John for his professionalism, teamwork, and dedication.",
+        name: "Amit Karmacharya",
+        jobTitle: "Senior Full-Stack Engineer, Nomni"
+      },
+      {
         quote: "John was a good QA to work with at Liven. He is detail-oriented, dependable, and consistently supportive of the team, making collaboration seamless and keeping quality standards high. I highly recommend John to any team looking for a dedicated QA.",
         name: "Yudha Maulana Ahmad",
         jobTitle: "SDET, Nomni"
+      },
+      {
+        quote: "I had the pleasure of working with John in QA, and he is someone you can truly rely on. He has a sharp eye for detail, brings strong testing and automation skills, and stays calm when issues come up. He is always ready to help his teammates, and I would happily recommend him to any team that cares about quality.",
+        name: "Shwetha RM",
+        jobTitle: "Senior QA Engineer, Nomni"
+      },
+      {
+        quote: "John was a key part of our Loyalty team at Liven. He owned quality across our services and stepped up as Incident Commander during critical incidents, handling them with calm, clear coordination. He's a reliable, proactive QA and automation engineer, and any team would be lucky to have him.",
+        summary: "John was a key part of the Loyalty team at Liven, owning quality across our services. During critical incidents he stepped up as Incident Commander, coordinating the response calmly and clearly. He is a reliable, proactive QA and automation engineer. Any team would be lucky to have him.",
+        name: "Harish Nikhil",
+        jobTitle: "Senior Product Manager, Nomni"
       },
       {
         quote: "John's dedication and proactive approach make him a valuable team member. He consistently goes above and beyond to deliver high-quality results.",
