@@ -293,6 +293,7 @@ window.SITE = {
   // "logo" (the issuer's logo, in assets/logos/). "href" (optional) links to the verification page.
   // "shaped: true" for a badge picture that isn't round (e.g. a shield): shown whole, with a shadow that follows its shape.
   certifications: {
+    showIssued: false,   // true shows the "Issued <date>" line on every card; the dates stay in the list below
     title: "Certifications",
     sub: "Courses and certificates I have completed.",
     items: [
@@ -310,6 +311,8 @@ window.SITE = {
         issued: "Dec 2026", href: "https://academy.claude.com/verify/77b7acb03e175bca15ee364c034b30fb" },
       { title: "Generative AI Fundamentals", issuer: "Databricks Academy", image: "assets/badges/databricks-generative-ai-fundamentals.webp", shaped: true,
         issued: "Dec 2026", href: "https://www.credential.net/6eb6a96c-65f9-4ce7-9d1d-70b4d407d7f2" },
+      { title: "AI Agent Fundamentals", issuer: "Databricks Academy", image: "assets/badges/databricks-ai-agent-fundamentals.webp", shaped: true,
+        issued: "Dec 2026", href: "https://www.credential.net/c21c4211-ed05-4bb5-8549-dda50863a343" },
       { title: "AI Foundations", issuer: "OpenAI Academy", image: "assets/badges/openai-ai-foundations.webp",
         issued: "Dec 2026", href: "https://www.credential.net/e03585fc-56ce-4f51-881c-9371435f9670" },
       { title: "Atlassian Agile Project Management Professional Certificate", issuer: "Atlassian", logo: "assets/logos/atlassian.svg", color: "#0052CC" },

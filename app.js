@@ -258,7 +258,7 @@
       var body = [el('span', { class: 'medal' }, face),
                   el('strong', { class: 'bt' }, c.title),
                   el('span', { class: 'bi' }, c.issuer)];
-      if (c.issued) body.push(el('span', { class: 'bi when' }, 'Issued ' + c.issued));
+      if (c.issued && C.showIssued) body.push(el('span', { class: 'bi when' }, 'Issued ' + c.issued));
       if (c.href) body.push(el('span', { class: 'bv' }, 'Verify badge ↗'));
       var card = c.href
         ? el('a', { class: 'badge', href: c.href, target: '_blank', rel: 'noopener', 'aria-label': c.title + ', ' + c.issuer + ' (opens verification page)' }, body)
