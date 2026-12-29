@@ -483,14 +483,17 @@
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   /* stats count-up: each figure climbs from its own low starting point, at its own pace, a beat apart */
   if (!calm && window.requestAnimationFrame) {
+    var used = {};
     document.querySelectorAll('.stats .num').forEach(function (n, i) {
       var m = /^(\d+)(.*)$/.exec(n.getAttribute('data-to'));
       if (!m) return;
       var to = +m[1], rest = m[2];
       if (to < 4) return;                                          /* too small to be worth counting */
       var from = Math.max(2, Math.round(to * (0.25 + Math.random() * 0.3)));   /* about a quarter to a half of the way */
-      var wait = 520 + i * 140 + Math.random() * 120;              /* starts as the strip rises in */
-      var dur = 900 + Math.random() * 700;
+      while (used[from] && from < to - 1) from++;                 /* no two figures start on the same number */
+      used[from] = true;
+      var wait = 300 + i * 100 + Math.random() * 60;               /* starts as the strip rises in */
+      var dur = 600 + Math.random() * 200;                         /* all four done within 1.5 s of load */
       n.textContent = from + rest;
       setTimeout(function () {
         var t0 = performance.now();
