@@ -130,7 +130,11 @@
           /* count: fills the number from the lists below, so it never goes stale */
           var v = st.count === 'certifications' ? S.certifications.items.length
                 : st.count === 'recommendations' ? S.testimonials.items.length : st.value;
-          return el('div', null, el('dt', null, String(v)), el('dd', null, st.label));
+          /* screen readers get the final figure; the visible copy counts up to it (see "stats count-up" below) */
+          return el('div', null, el('dt', null,
+            el('span', { class: 'sr' }, String(v)),
+            el('span', { class: 'num', 'aria-hidden': 'true', 'data-to': String(v) }, String(v))),
+            el('dd', null, st.label));
         })) : null),
       el('div', { class: 'hero-visual hero-in', style: '--i:2' },
         code(H.code),
@@ -477,6 +481,28 @@
   /* motion: skipped entirely for visitors who asked for reduced motion */
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  /* stats count-up: each figure climbs from its own low starting point, at its own pace, a beat apart */
+  if (!calm && window.requestAnimationFrame) {
+    document.querySelectorAll('.stats .num').forEach(function (n, i) {
+      var m = /^(\d+)(.*)$/.exec(n.getAttribute('data-to'));
+      if (!m) return;
+      var to = +m[1], rest = m[2];
+      if (to < 4) return;                                          /* too small to be worth counting */
+      var from = Math.max(2, Math.round(to * (0.25 + Math.random() * 0.3)));   /* about a quarter to a half of the way */
+      var wait = 520 + i * 140 + Math.random() * 120;              /* starts as the strip rises in */
+      var dur = 900 + Math.random() * 700;
+      n.textContent = from + rest;
+      setTimeout(function () {
+        var t0 = performance.now();
+        (function step(now) {
+          var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);   /* eases out: quick, then settling */
+          n.textContent = Math.round(from + (to - from) * e) + rest;
+          if (k < 1) requestAnimationFrame(step);
+        })(t0);
+      }, wait);
+    });
+  }
+
   var TILT = '.xgrid > li, .steps li, .skill, blockquote, .tl li, .badges > li, .project > .pcard, .project > .pstack';
 
   /* scroll reveal: grid children appear one after another */
