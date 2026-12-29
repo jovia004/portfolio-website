@@ -482,28 +482,38 @@
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   /* stats count-up: each figure climbs from its own low starting point, at its own pace, a beat apart */
-  if (!calm && window.requestAnimationFrame) {
-    var used = {};
+  if (!calm) {
+    var figs = [], used = {};
     document.querySelectorAll('.stats .num').forEach(function (n, i) {
       var m = /^(\d+)(.*)$/.exec(n.getAttribute('data-to'));
-      if (!m) return;
-      var to = +m[1], rest = m[2];
-      if (to < 4) return;                                          /* too small to be worth counting */
-      var from = Math.max(2, Math.round(to * (0.25 + Math.random() * 0.3)));   /* about a quarter to a half of the way */
-      while (used[from] && from < to - 1) from++;                 /* no two figures start on the same number */
-      used[from] = true;
-      var wait = 300 + i * 100 + Math.random() * 60;               /* starts as the strip rises in */
-      var dur = 600 + Math.random() * 200;                         /* all four done within 1.5 s of load */
-      n.textContent = from + rest;
-      setTimeout(function () {
-        var t0 = performance.now();
-        (function step(now) {
-          var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);   /* eases out: quick, then settling */
-          n.textContent = Math.round(from + (to - from) * e) + rest;
-          if (k < 1) requestAnimationFrame(step);
-        })(t0);
-      }, wait);
+      if (m && +m[1] >= 5) figs.push({ n: n, i: i, to: +m[1], rest: m[2] });   /* smaller figures just show */
     });
+    /* starting points: smallest figure picks first, so every figure gets its own number */
+    figs.slice().sort(function (a, b) { return a.to - b.to; }).forEach(function (f) {
+      /* start low but leave at least 3 numbers to show before the final one (never 0 or 1) */
+      var top = f.to - 3, from = Math.max(2, Math.min(top, Math.round(f.to * (0.25 + Math.random() * 0.3))));
+      while (used[from] && from < top) from++;
+      while (used[from] && from > 2) from--;
+      used[from] = true;
+      f.from = from;
+    });
+    function run() {
+      figs.forEach(function (f) {
+        /* a beat apart, each at its own pace; the last one lands about 0.85 s after the strip starts to appear */
+        var wait = 150 + f.i * 50 + Math.random() * 30, dur = 480 + Math.random() * 60, steps = f.to - f.from;
+        for (var k = 1; k <= steps; k++) {                         /* every number is shown; the last steps linger a little */
+          (function (v, at) { setTimeout(function () { f.n.textContent = v + f.rest; }, at); })(f.from + k, wait + dur * Math.pow(k / steps, 1.15));
+        }
+      });
+    }
+    figs.forEach(function (f) { f.n.textContent = f.from + f.rest; });
+    /* count only once the strip is fading in, so the first numbers are actually seen */
+    var strip = document.querySelector('.stats'), started = false;
+    function go() { if (!started) { started = true; run(); } }
+    if (strip && figs.length) {
+      strip.addEventListener('animationstart', function (e) { if (e.target === strip) go(); });
+      setTimeout(go, 1000);                                        /* fallback if the fade-in never runs */
+    }
   }
 
   var TILT = '.xgrid > li, .steps li, .skill, blockquote, .tl li, .badges > li, .project > .pcard, .project > .pstack';
